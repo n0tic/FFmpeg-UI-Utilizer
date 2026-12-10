@@ -21,7 +21,6 @@ FFmpeg Utilizer is a portable Windows app for encoding, cutting, merging, and no
 - [Requirements](#requirements)
 - [Install](#install)
 - [Chromium extension](#chromium-extension)
-- [Build and test](#build-and-test)
 - [Issues](#issues)
 - [To do](#to-do)
 - [Disclaimer](#disclaimer)
@@ -73,12 +72,6 @@ The Manifest V3 Media Detector finds video, audio, and HLS URLs in the current t
 
 When available, the extension reuses the media request's Referer and User-Agent. Cookie and Authorization forwarding is on by default and can be turned off for the current site in the popup's **Settings**. Captured credentials are held in browser session storage, and the desktop app passes them to FFmpeg or ffplay as process arguments. Some sites may still fail if a URL expires or playback depends on a browser-only session.
 
-## Build and test
-
-- Open `FFmpeg Utilizer.sln` in Visual Studio with the **.NET desktop development** workload and the .NET Framework 4.8 targeting pack. Build the solution.
-- For extension tests, run `npm install` in the Chrome Extension folder, then run `npm test` for unit tests and `npm run lint` for lint checks. Run `npx playwright install chromium` before `npm run test:integration`. The integration tests open a Chromium window and use local test fixtures.
-- See the [extension README](FFmpeg%20Utilizer/Chrome%20Extension/README.md) for its architecture and development commands.
-
 ## Issues
 
 Templates to use
@@ -88,7 +81,7 @@ Templates to use
 
 ## To do
 
-- [ ] Add a **Check for app updates** button that compares the running desktop version with the latest published GitHub release and opens the release page when a newer build is available.
+- [ ] Add a desktop app self-updater. Check GitHub Releases for a newer build, download and verify the release archive, then unpack it into a staging folder. After active jobs finish and the app closes, have an updater helper replace the app files and restart FFmpeg Utilizer. Keep a backup so a failed update can restore the previous build.
 
 ## Disclaimer
 
