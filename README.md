@@ -6,17 +6,13 @@
     <br />
     <img src="https://img.shields.io/github/repo-size/n0tic/FFmpeg-UI-Utilizer?label=Repo%20Size" alt="Repo Size Badge">
     <img src="https://img.shields.io/github/license/n0tic/FFmpeg-UI-Utilizer" alt="License Badge">
-    <img src="https://img.shields.io/maintenance/YES/2025" alt="Maintained Badge">
     <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/n0tic/FFmpeg-UI-Utilizer/total?color=orange&label=downloads">
   <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fn0tic%2FFFmpeg-UI-Utilizer"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fgithub.com%2Fn0tic%2FFFmpeg-UI-Utilizer&countColor=%23263759&style=flat-square" /></a>
 </p>
 
-WIP!
+# FFmpeg Utilizer
 
-FFMPEG Utilizer is a user-friendly UI software that executes commands based on user input, by utilizing external ffmpeg (FFMPEG GUI/UI). Its primary aim is to be highly portable and lightweight. Furthermore, the integration of a Chrome extension facilitates the exchange of information between the browser and the software, thus enhancing the efficiency.
-
-FFMPEG Utilizer is NOT affiliated, associated, endorsed by, or in any way officially connected with FFmpeg.
-[FFmpeg](https://ffmpeg.org/) itself is a complete, cross-platform solution to record, convert and stream audio and video. 
+FFmpeg Utilizer is a portable Windows app for encoding, cutting, merging, and normalizing media with [FFmpeg](https://ffmpeg.org/). Its optional Chromium extension detects media and sends links to the desktop app for download or preview.
 
 ## Table of Contents
 
@@ -24,12 +20,13 @@ FFMPEG Utilizer is NOT affiliated, associated, endorsed by, or in any way offici
 - [Features](#features)
 - [Requirements](#requirements)
 - [Install](#install)
-- [Bugs](#bugs)
+- [Chromium extension](#chromium-extension)
+- [Build and test](#build-and-test)
 - [Issues](#issues)
 - [To do](#to-do)
-- [Disclamer](#disclamer)
+- [Disclaimer](#disclaimer)
 - [License](#license)
-- More previews at the bottom...
+- [Screenshots](#screenshots)
 
 ## Preview 
 
@@ -39,128 +36,48 @@ UI & Styling may change.
 
 ## Features
 
-NOTE: THIS IS A WORK IN PROGRESS AND THESE ARE THE PLANNED FEATURES. EVERYTHING IS NOT FUNCTIONAL!
+| Desktop tab | What it does |
+| --- | --- |
+| **Encoder** | Convert video and audio, copy streams, or change resolution and frame rate. Supports CPU encoders and AMD AMF or NVIDIA NVENC for H.264, HEVC, and AV1 where the GPU, driver, and FFmpeg build support them. |
+| **Normalize Audio** | Normalize each audio track to an editable target of −24 LUFS by default. Optional two-pass processing measures tracks first. Copies video and preserves compatible subtitles and chapters. Can export one FLAC file per track and adds a suffix when the output filename is taken. |
+| **Cut / Merge** | Cut clips between start and end timestamps with millisecond precision, or join compatible files in the order you choose. |
+| **M3U8** | Add HLS URLs, preview with ffplay, and download to MP4. Failed or cancelled downloads appear in red. Hover over a row for the output path or failure details. |
+| **Arguments** | Inspect, edit, copy, or run FFmpeg arguments. In Encoder, select a file and click **View Command** to open its arguments with the actual input and output paths. |
+| **Updates** | Check for and download Gyan's FFmpeg and ffplay binaries. Desktop app releases are published separately. |
 
-* FFMPEG Gyan auto version checker/updater.
-* Encode files using library presets.
-	* options
-      * Auto Overwrite
-      * Video Encoder Library
-      * Audio Encoder Library
-      * Quality & Speed (Interlinked)
-      * Tuner (Type preset of best settings)
-      * 
-      		* Overriders:
-            Video Resolution (Size)
-            Video FPS (Frames Per Second)
-            Video Max Bufsize (Bitrate) (To be added)
-            File Exstension / Type
-* Normalize Audio
-	* Adjusts each audio track to an editable loudness target (default: −24 LUFS). Optional two-pass normalization measures each track first.
-	* Copies video and compatible subtitles and chapters. Selects audio encoding based on the output format, with an option to export one FLAC file per track.
-	* Keeps existing files and adds a suffix when an output filename is already taken.
-* Cut and Merge files
-    * Cut
-    	* This feature will extract video/audio from user timestamps.
-	   * Provide timestamps as start and end.
-	   * You can set video / Audio codecs.
-	   * Speed / Quality
-	      * This can be specifiec with an additional crf quality. Lower = better | Higher = worse.
-    * Merge
-    	* This feature will merge multiple video/audio files using a ordered list.
-* M3U8
-	* This feature is intended to download and merge segmented HLS/M3U8 video/Audio streaming files.
-    	* Standard Add and Remove features are available.
-     	* Asynchronous parallel download available.
-        * Video Preview button is available.
-      * 
-      		 URI Listener is working with this feature of the software.
-* Stream Recorder
-	* Captures live M3U8/HLS streams into a continuous system file.
-		* Supports segmentation into smaller files.
-  		* Uses crash-resistant TS format.
-		* Asynchronous parallel download available.
-* Arguments
-	* This feature offers the user a way to see the generated argument or run their own custom argument.
-* URI Listener
-	* *Manual (initial) Start Required! - (In Settings tab)*
-```
-This feature is supposed to filter connections and limit to browser requests.
-It checks if the request match our specific GET request for adding a URL to our software. 
-If the request is satisfactory the request will be handled and the data added to our software. 
-The idea is intended to work hand in hand with the browser extension. (Chromium based extension)
-```
-```
-For now, this inputs work:
-http://127.0.0.1:{PORT}?addName=BigBuckBunny&addURL=https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
-This will add the required information automatically to our software.
+In Encoder, Normalize Audio, Cut, Merge, and M3U8, use **Ctrl+click** to select individual rows or **Shift+click** to select a range. Press **Delete** to remove the selected entries from an idle list. Source files stay on disk.
 
-For testing purposes, this also works:
-http://127.0.0.1:288?addName=TEST&addURL=TEST
+See the [changelog](CHANGELOG.md) for recent changes.
 
-Port 288 is default.
-```
-Query Headers - Bad Request
-```
-GET /?add=Some+Invalid+Query HTTP/1.1
-Host: 127.0.0.1:288
-
-HTTP/1.1 400 Bad Request
-Server: FFmpeg Utilizer 0.1.8 Alpha
-Content-Type: text/html
-Accept-Ranges: bytes
-Content-Length: 0
-```
-Query Headers - 202 Accepted Request
-```
-GET /?add=http://127.0.0.1:288?addName=GoogleTestHLS&addURL=http://google.se/hls.m3u8 HTTP/1.1
-Host: 127.0.0.1:288
-
-HTTP/1.1 202 Accepted
-accept-ranges: bytes
-content-length: 0
-content-type: text/html
-server: FFmpeg Utilizer 0.1.8 Alpha
-```
 ## Requirements
 
-To run FFMPEG Utilizer you will need:
+- Windows with [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48).
+- `ffmpeg.exe` for processing and `ffplay.exe` for previews. Set their paths in **Settings**, or have the app download the [Gyan Essentials build](https://www.gyan.dev/ffmpeg/builds/).
+- A Chromium browser for the optional Media Detector extension. Internet access is needed for remote streams and tool downloads.
 
-```
-.Net Framework 4.8 
-```
-
------
-
-For full functionallity:
-- [.Net Framework 4.8]([https://www.microsoft.com/en-US/download/details.aspx?id=48130](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48))
-- Internet Connection (Turns off Internet features if not available)
-- ffmpeg.exe (Download feature included. Requires Internet Connection)
-- ffplay.exe (Download feature included. Requires Internet Connection)
-
-This software needs .NET Framework 4.8 minumum to run.
-The software itself will need ffmpeg and ffplay to be able to execute requested commands. The software has a built-in feature to automatically download and unpack the latest build from Gyan.
-```
-https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip
-```
-[See Source URL](FFmpeg%20Utilizer/Core/Core.cs#L243) - [Check out Gyan.dev](https://www.gyan.dev/ffmpeg/builds/)
 ## Install
 
-Needs .NET Famework 4.8 and you can find the download at this URL: [https://www.microsoft.com/en-US/download/details.aspx?id=48130](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48)
+1. Download and unpack a Windows build from [GitHub Releases](https://github.com/n0tic/FFmpeg-UI-Utilizer/releases).
+2. Run `FFmpeg Utilizer.exe`.
+3. Configure the FFmpeg and ffplay paths in **Settings**, or use the app's built-in tool downloader.
 
+## Chromium extension
 
-The software itself is portable and does not need to be installed. Make sure you have .Net Framework installed and simply unpack and run "FFmpeg Utilizer.exe".
+The Manifest V3 Media Detector finds video, audio, and HLS URLs in the current tab and sends selected items to the running desktop app.
 
-## Bugs
+1. In desktop **Settings**, switch the URI listener to **Active**. The default port is `288`. Enable **Auto Start** if you want the listener to start with the app, then save the settings.
+2. Open `chrome://extensions` in Chromium, enable **Developer mode**, and use **Load unpacked** to select the [Chrome Extension folder](FFmpeg%20Utilizer/Chrome%20Extension). Use the extension and desktop build from the same checkout when testing the latest features.
+3. Play the media on the page, then open the extension popup. Use **Scan** if the listener is not found. The popup verifies the app's identity and protocol version before sending a request.
+4. For an HLS master playlist, click **Choose quality** and select **Auto** or a listed variant. The choice applies to **Send** and **Preview in ffplay**.
+5. Click **Send** to add the item to the desktop M3U8 queue, then start the download in the app. **Preview in ffplay** opens the stream immediately through the desktop app. The download result appears in the desktop queue.
 
-First off, this project is a work in progress (WIP) and will have unfinished features scattered.
-I am no pro when it comes to using FFmpeg so the arguments FFmpeg Utilizer generates may not be working well with all codecs.
-So the results of the process may not be 100% satsfactory. Please leave your feedback and or information regarding features you feel are missing or wrong.
+When available, the extension reuses the media request's Referer and User-Agent. Cookie and Authorization forwarding is on by default and can be turned off for the current site in the popup's **Settings**. Captured credentials are held in browser session storage, and the desktop app passes them to FFmpeg or ffplay as process arguments. Some sites may still fail if a URL expires or playback depends on a browser-only session.
 
-~ Protytyping first, polishing later.
+## Build and test
 
-- **⚠️ File Name Issues**  
-  If a file has an illegal name, the program will be unable to locate it after processing and will mark the file in red. Check the output folder to verify whether the operation was successful. (Looking into this issue when I get some time over)
+- Open `FFmpeg Utilizer.sln` in Visual Studio with the **.NET desktop development** workload and the .NET Framework 4.8 targeting pack. Build the solution.
+- For extension tests, run `npm install` in the Chrome Extension folder, then run `npm test` for unit tests and `npm run lint` for lint checks. Run `npx playwright install chromium` before `npm run test:integration`. The integration tests open a Chromium window and use local test fixtures.
+- See the [extension README](FFmpeg%20Utilizer/Chrome%20Extension/README.md) for its architecture and development commands.
 
 ## Issues
 
@@ -173,7 +90,7 @@ Templates to use
 
 - [ ] Add a **Check for app updates** button that compares the running desktop version with the latest published GitHub release and opens the release page when a newer build is available.
 
-## Disclamer
+## Disclaimer
 
 Gyan FFmpeg:
 All content is for educational purposes only.
@@ -189,15 +106,10 @@ FFmpeg Utilizer was created by **N0tiC**. Copyright © 2020 N0tiC.
 
 The desktop application is released under the [MIT License](LICENSE). Copies and substantial portions must retain the copyright and permission notices. External FFmpeg and ffplay binaries are covered by their own [license terms](https://ffmpeg.org/legal.html).
 
-## Previews
-
-# FFmpeg Utilizer
-
-Below are screenshots showcasing the features of FFmpeg Utilizer:
-
 ## Screenshots
 
-### Encoder
+Screenshots are from earlier builds. The Stream Recorder screenshot shows a work-in-progress screen.
+
 ![Encoder](FFmpeg%20Utilizer/Screenshots/Encoder.png)
 ![Cut](FFmpeg%20Utilizer/Screenshots/Cut.png)
 ![Merge](FFmpeg%20Utilizer/Screenshots/Merge.png)
