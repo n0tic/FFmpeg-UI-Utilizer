@@ -117,8 +117,12 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <None Include="Chrome Extension\icon\FFmpegUtilizer Chrome extension icon.psd" />
     <None Include="Chrome Extension\manifest.json" />
+    <None Include="Chrome Extension\package.json" />
+    <None Include="Chrome Extension\README.md" />
+    <None Include="Chrome Extension\eslint.config.js" />
+    <None Include="Chrome Extension\playwright.config.js" />
+    <None Include="Chrome Extension\tests\**\*.js" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -200,15 +204,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Chrome Extension\css\popup.css" />
-    <Content Include="Chrome Extension\icon\FFmpegUtilizer Chrome extension icon FoundVideo.png" />
-    <Content Include="Chrome Extension\icon\FFmpegUtilizer Chrome extension icon.png" />
-    <Content Include="Chrome Extension\icon\icon128.png" />
-    <Content Include="Chrome Extension\icon\icon128_V.png" />
-    <Content Include="Chrome Extension\icon\icon16.png" />
-    <Content Include="Chrome Extension\icon\icon32.png" />
-    <Content Include="Chrome Extension\icon\icon48.png" />
-    <Content Include="Chrome Extension\js\background.js" />
-    <Content Include="Chrome Extension\js\popup.js" />
+    <Content Include="Chrome Extension\icons\*.png" />
+    <Content Include="Chrome Extension\js\**\*.js" />
     <Content Include="Chrome Extension\popup.html" />
     <Content Include="FFmpegUtilizerIcon.ico" />
     <Content Include="LICENSE.txt">

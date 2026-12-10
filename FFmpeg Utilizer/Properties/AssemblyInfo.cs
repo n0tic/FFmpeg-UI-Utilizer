@@ -7,9 +7,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("FFmpeg Utilizer")]
 [assembly: AssemblyDescription("A UI/GUI application which utilizes external ffmpeg/ffplay to execute commands depending on user input. It aims to be very lightweight, portable and user friendly. It will not be using any third party libraries.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("ByteVault Studio")]
+[assembly: AssemblyCompany("N0tiC")]
 [assembly: AssemblyProduct("FFmpeg Utilizer")]
-[assembly: AssemblyCopyright("Copyright ©  2020")]
+[assembly: AssemblyCopyright("Copyright © 2020 N0tiC")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

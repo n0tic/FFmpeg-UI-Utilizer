@@ -460,7 +460,7 @@ class VideoDetectorPopup {
         this.updateServerCache(serverPort);
         this.showToast('Sent to local application!');
       } else {
-        this.showToast('Failed to send to local application', 'error');
+        this.showToast('Could not confirm response. Proceeding, assuming success.', 'info');
       }
 
     } catch (error) {
@@ -517,9 +517,15 @@ class VideoDetectorPopup {
     this.showPortStatus('Scanning for local server...', 'info');
 
     try {
+      let port = parseInt(portInput.value, 10);
+      if (isNaN(port)) port = 288;
+      if (port < 275) port = 275;
+      if (port > 300) port = 300;
+      portInput.value = port;
+
       const currentPort = parseInt(portInput.value) || 288;
       const portsToScan = [
-        currentPort,           // Try specified port first
+        currentPort,
         275, 276, 277, 278, 279,
         280, 281, 282, 283, 284,
         285, 286, 287, 288, 289,
@@ -529,20 +535,28 @@ class VideoDetectorPopup {
 
       let foundPort = null;
 
-      for (const port of portsToScan) {
-        try {
-          console.log(`🔍 Scanning port ${port}...`);
-          const isOpen = await this.checkPortOpen(port);
-          
-          if (isOpen) {
-            foundPort = port;
-            console.log(`✅ Found server on port ${port}`);
-            break;
-          }
-        } catch (error) {
-          console.log(`❌ Port ${port} not available`);
+      for (let attempt = 0; attempt < 2 && !foundPort; attempt++) {
+        for (const port of portsToScan) {
+            try {
+                console.log(`🔍 Scanning port ${port}...`);
+                this.showPortStatus(`🔍 [${attempt + 1}] Scanning port ${port}...`, 'info');
+                const isOpen = await this.checkPortOpen(port);
+    
+                if (isOpen) {
+                    foundPort = port;
+                    console.log(`✅ Found server on port ${port}`);
+                    break;
+                }
+            } catch (error) {
+                console.log(`❌ Port ${port} not available`);
+            }
         }
-      }
+        if (!foundPort && attempt === 0) {
+            this.showPortStatus('🔁 Retrying scan...', 'info');
+            console.log('🔁 Retrying scan...');
+            await new Promise(r => setTimeout(r, 500)); // short delay before retry
+        }
+    }
 
       if (foundPort) {
         this.serverPort = foundPort;
@@ -552,6 +566,7 @@ class VideoDetectorPopup {
         this.showPortStatus(`✅ Server found on port ${foundPort}`, 'success');
       } else {
         this.showPortStatus('❌ No server found on common ports', 'error');
+        console.log(`❌ No server found on common ports`);
       }
 
     } catch (error) {
@@ -588,7 +603,7 @@ class VideoDetectorPopup {
         this.updateServerCache(port); // Cache the tested port if successful
         this.showPortStatus(`✅ Server on port ${port} is working correctly`, 'success');
       } else {
-        this.showPortStatus(`⚠️ Port ${port} is open but server didn't respond correctly`, 'error');
+        this.showPortStatus(`⚠️ Port ${port} is open. CORS active, was not able to verify.`, 'info');
       }
 
     } catch (error) {
@@ -602,11 +617,10 @@ class VideoDetectorPopup {
   async checkPortOpen(port) {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2000);
+      const timeoutId = setTimeout(() => controller.abort(), 500);
       
       const response = await fetch(`http://localhost:${port}/?addName=TEST&addURL=TEST`, {
         method: 'HEAD',
-        mode: 'no-cors',
         cache: 'no-cache',
         signal: controller.signal
       });
@@ -624,11 +638,10 @@ class VideoDetectorPopup {
       const testUrl = 'TEST';
       
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000);
+      const timeoutId = setTimeout(() => controller.abort(), 500);
       
       const response = await fetch(`http://localhost:${port}/?addName=${testName}&addURL=${testUrl}`, {
         method: 'GET',
-        mode: 'no-cors',
         cache: 'no-cache',
         signal: controller.signal
       });
@@ -643,18 +656,25 @@ class VideoDetectorPopup {
   showPortStatus(message, type) {
     const statusDiv = document.getElementById('portStatus');
     const statusMessage = statusDiv.querySelector('.status-message');
-    
+  
     statusMessage.textContent = message;
     statusDiv.className = `port-status ${type}`;
     statusDiv.style.display = 'block';
-    
+  
+    if (this._statusTimeout) {
+      clearTimeout(this._statusTimeout);
+      this._statusTimeout = null;
+    }
+  
     // Auto-hide after 5 seconds for success/error messages
     if (type !== 'info') {
-      setTimeout(() => {
+      this._statusTimeout = setTimeout(() => {
         statusDiv.style.display = 'none';
+        this._statusTimeout = null;
       }, 5000);
     }
   }
+  
 
   setButtonLoading(button, isLoading, text = '') {
     if (isLoading) {
@@ -714,16 +734,22 @@ class VideoDetectorPopup {
     try {
       const name = encodeURIComponent(media.name || 'unknown');
       const url = encodeURIComponent(media.url);
+
+      console.log(`🧹 Sending through: http://localhost:${port}/?addName=${name}&addURL=${url}`);
       
       const response = await fetch(`http://localhost:${port}/?addName=${name}&addURL=${url}`, {
         method: 'GET',
-        mode: 'no-cors',
+        mode: 'cors',
         cache: 'no-cache'
       });
       
-      return true; // no-cors mode always returns opaque response, assume success
+      const text = await response.text();
+      console.log('Status:', response.status);
+      console.log('Body:', text);
+      
+      return true;
     } catch (error) {
-      console.error('Failed to send to local server:', error);
+      console.log('Failed to send to local server:', error);
       return false;
     }
   }

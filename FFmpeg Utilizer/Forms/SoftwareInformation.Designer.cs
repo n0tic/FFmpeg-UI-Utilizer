@@ -33,12 +33,8 @@
             this.CloseButton = new System.Windows.Forms.Label();
             this.TopLogo = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.ContactLabel = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.SoftwareGithubRepoLabel = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.SoftwareCompanyWebsite = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
             this.SoftwareAuthorLabel = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.SoftwareVersionLabel = new System.Windows.Forms.Label();
@@ -114,12 +110,8 @@
             this.panel1.Controls.Add(this.label8);
             this.panel1.Controls.Add(this.PackCreator);
             this.panel1.Controls.Add(this.label4);
-            this.panel1.Controls.Add(this.ContactLabel);
-            this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.SoftwareGithubRepoLabel);
             this.panel1.Controls.Add(this.label9);
-            this.panel1.Controls.Add(this.SoftwareCompanyWebsite);
-            this.panel1.Controls.Add(this.label7);
             this.panel1.Controls.Add(this.SoftwareAuthorLabel);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.SoftwareVersionLabel);
@@ -129,35 +121,14 @@
             this.panel1.Controls.Add(this.TopPanel);
             this.panel1.Location = new System.Drawing.Point(1, 1);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(344, 183);
+            this.panel1.Size = new System.Drawing.Size(344, 149);
             this.panel1.TabIndex = 4;
-            // 
-            // ContactLabel
-            // 
-            this.ContactLabel.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.ContactLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.ContactLabel.Location = new System.Drawing.Point(124, 114);
-            this.ContactLabel.Name = "ContactLabel";
-            this.ContactLabel.Size = new System.Drawing.Size(217, 16);
-            this.ContactLabel.TabIndex = 89;
-            this.ContactLabel.Text = "-";
-            this.ContactLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label2
-            // 
-            this.label2.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(3, 113);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(115, 16);
-            this.label2.TabIndex = 88;
-            this.label2.Text = "Contact:";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // SoftwareGithubRepoLabel
             // 
             this.SoftwareGithubRepoLabel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SoftwareGithubRepoLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.SoftwareGithubRepoLabel.Location = new System.Drawing.Point(124, 98);
+            this.SoftwareGithubRepoLabel.Location = new System.Drawing.Point(124, 81);
             this.SoftwareGithubRepoLabel.Name = "SoftwareGithubRepoLabel";
             this.SoftwareGithubRepoLabel.Size = new System.Drawing.Size(217, 16);
             this.SoftwareGithubRepoLabel.TabIndex = 87;
@@ -168,34 +139,12 @@
             // label9
             // 
             this.label9.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(3, 97);
+            this.label9.Location = new System.Drawing.Point(3, 80);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(115, 16);
             this.label9.TabIndex = 86;
             this.label9.Text = "Github Repository:";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // SoftwareCompanyWebsite
-            // 
-            this.SoftwareCompanyWebsite.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.SoftwareCompanyWebsite.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.SoftwareCompanyWebsite.Location = new System.Drawing.Point(124, 81);
-            this.SoftwareCompanyWebsite.Name = "SoftwareCompanyWebsite";
-            this.SoftwareCompanyWebsite.Size = new System.Drawing.Size(217, 16);
-            this.SoftwareCompanyWebsite.TabIndex = 85;
-            this.SoftwareCompanyWebsite.Text = "-";
-            this.SoftwareCompanyWebsite.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.SoftwareCompanyWebsite.Click += new System.EventHandler(this.SoftwareCompanyWebsite_Click);
-            // 
-            // label7
-            // 
-            this.label7.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(3, 80);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(115, 16);
-            this.label7.TabIndex = 84;
-            this.label7.Text = "Company Website:";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // SoftwareAuthorLabel
             // 
@@ -261,7 +210,7 @@
             // 
             this.PackCreator.Cursor = System.Windows.Forms.Cursors.Hand;
             this.PackCreator.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.PackCreator.Location = new System.Drawing.Point(124, 145);
+            this.PackCreator.Location = new System.Drawing.Point(124, 111);
             this.PackCreator.Name = "PackCreator";
             this.PackCreator.Size = new System.Drawing.Size(217, 16);
             this.PackCreator.TabIndex = 91;
@@ -272,7 +221,7 @@
             // label4
             // 
             this.label4.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(3, 144);
+            this.label4.Location = new System.Drawing.Point(3, 110);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(115, 16);
             this.label4.TabIndex = 90;
@@ -283,7 +232,7 @@
             // 
             this.PackURL.Cursor = System.Windows.Forms.Cursors.Hand;
             this.PackURL.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.PackURL.Location = new System.Drawing.Point(124, 162);
+            this.PackURL.Location = new System.Drawing.Point(124, 128);
             this.PackURL.Name = "PackURL";
             this.PackURL.Size = new System.Drawing.Size(209, 16);
             this.PackURL.TabIndex = 93;
@@ -294,7 +243,7 @@
             // label8
             // 
             this.label8.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(3, 161);
+            this.label8.Location = new System.Drawing.Point(3, 127);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(115, 16);
             this.label8.TabIndex = 92;
@@ -306,7 +255,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(124)))), ((int)(((byte)(237)))));
-            this.ClientSize = new System.Drawing.Size(346, 185);
+            this.ClientSize = new System.Drawing.Size(346, 151);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
@@ -340,10 +289,6 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label SoftwareGithubRepoLabel;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label SoftwareCompanyWebsite;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label ContactLabel;
-        private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label PackCreator;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label PackURL;

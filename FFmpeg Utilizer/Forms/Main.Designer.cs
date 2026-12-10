@@ -29,18 +29,157 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
-            "0",
-            "Drag & drop here..."}, -1);
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Main));
             System.Windows.Forms.ListViewItem listViewItem2 = new System.Windows.Forms.ListViewItem(new string[] {
             "Drag and drop a folder or multiple files here...",
             ""}, -1);
             System.Windows.Forms.ListViewItem listViewItem3 = new System.Windows.Forms.ListViewItem(new string[] {
+            "0",
+            "Drag & drop here..."}, -1);
+            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
             "Drag and drop a folder or multiple files here...",
             ""}, -1);
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Main));
             this.FullPanel = new System.Windows.Forms.Panel();
             this.ContainerPanel = new System.Windows.Forms.Panel();
+            this.UpdateMainPanel = new System.Windows.Forms.Panel();
+            this.panel94 = new System.Windows.Forms.Panel();
+            this.label40 = new System.Windows.Forms.Label();
+            this.panel96 = new System.Windows.Forms.Panel();
+            this.label41 = new System.Windows.Forms.Label();
+            this.panel97 = new System.Windows.Forms.Panel();
+            this.pictureBox11 = new System.Windows.Forms.PictureBox();
+            this.panel40 = new System.Windows.Forms.Panel();
+            this.SpeedLabel = new System.Windows.Forms.Label();
+            this.Update_ProgressBar = new System.Windows.Forms.ProgressBar();
+            this.panel42 = new System.Windows.Forms.Panel();
+            this.Update_StatusLabel = new System.Windows.Forms.Label();
+            this.panel71 = new System.Windows.Forms.Panel();
+            this.Update_CheckForUpdateButton = new System.Windows.Forms.Button();
+            this.panel73 = new System.Windows.Forms.Panel();
+            this.label55 = new System.Windows.Forms.Label();
+            this.label78 = new System.Windows.Forms.Label();
+            this.panel74 = new System.Windows.Forms.Panel();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.panel72 = new System.Windows.Forms.Panel();
+            this.panel89 = new System.Windows.Forms.Panel();
+            this.Update_DownloadButton = new System.Windows.Forms.Button();
+            this.panel90 = new System.Windows.Forms.Panel();
+            this.Update_LatestUpdateLabel = new System.Windows.Forms.Label();
+            this.label24 = new System.Windows.Forms.Label();
+            this.panel91 = new System.Windows.Forms.Panel();
+            this.panel92 = new System.Windows.Forms.Panel();
+            this.Update_OnlineVerLabel = new System.Windows.Forms.Label();
+            this.label35 = new System.Windows.Forms.Label();
+            this.panel93 = new System.Windows.Forms.Panel();
+            this.Update_InstalledVersionLabel = new System.Windows.Forms.Label();
+            this.label37 = new System.Windows.Forms.Label();
+            this.panel75 = new System.Windows.Forms.Panel();
+            this.label79 = new System.Windows.Forms.Label();
+            this.panel76 = new System.Windows.Forms.Panel();
+            this.panel77 = new System.Windows.Forms.Panel();
+            this.EncoderMainPanel = new System.Windows.Forms.Panel();
+            this.panel13 = new System.Windows.Forms.Panel();
+            this.label44 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.panel6 = new System.Windows.Forms.Panel();
+            this.Encoder_DefaultOutputButton = new System.Windows.Forms.Button();
+            this.Encoder_OpenDirectoryButton = new System.Windows.Forms.Button();
+            this.Encoder_OutputFolderButton = new System.Windows.Forms.Button();
+            this.Encoder_ProgressBar = new System.Windows.Forms.ProgressBar();
+            this.Encoder_OutputFolderTextBox = new System.Windows.Forms.TextBox();
+            this.Encoder_StartEncodingProcessButton = new System.Windows.Forms.Button();
+            this.Encoder_ViewCommandButton = new System.Windows.Forms.Button();
+            this.panel9 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.panel10 = new System.Windows.Forms.Panel();
+            this.panel23 = new System.Windows.Forms.Panel();
+            this.panel37 = new System.Windows.Forms.Panel();
+            this.Encoder_FilesList = new System.Windows.Forms.ListView();
+            this.ColumnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.ColumnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.Encoder_PlayButton = new System.Windows.Forms.Button();
+            this.label14 = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.label7 = new System.Windows.Forms.Label();
+            this.Encoder_ExtensionBox = new System.Windows.Forms.ComboBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.Encoder_OverwriteBox = new System.Windows.Forms.ComboBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.Encoder_FPSBox = new System.Windows.Forms.ComboBox();
+            this.label32 = new System.Windows.Forms.Label();
+            this.panel47 = new System.Windows.Forms.Panel();
+            this.label39 = new System.Windows.Forms.Label();
+            this.panel48 = new System.Windows.Forms.Panel();
+            this.label4 = new System.Windows.Forms.Label();
+            this.Encoder_AudioCodecBox = new System.Windows.Forms.ComboBox();
+            this.Encoder_ResolutionBox = new System.Windows.Forms.ComboBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.Encoder_TunerBox = new System.Windows.Forms.ComboBox();
+            this.Encoder_VideoCodecBox = new System.Windows.Forms.ComboBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.Encoder_PresetsBox = new System.Windows.Forms.ComboBox();
+            this.Encoder_HideConsoleToggle = new System.Windows.Forms.CheckBox();
+            this.SettingsMainPanel = new System.Windows.Forms.Panel();
+            this.Settings_NetPanel = new System.Windows.Forms.Panel();
+            this.panel27 = new System.Windows.Forms.Panel();
+            this.label20 = new System.Windows.Forms.Label();
+            this.panel28 = new System.Windows.Forms.Panel();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.panel86 = new System.Windows.Forms.Panel();
+            this.panel87 = new System.Windows.Forms.Panel();
+            this.Settings_DownloadButton = new System.Windows.Forms.Button();
+            this.panel88 = new System.Windows.Forms.Panel();
+            this.Settings_LatestUpdateLabel = new System.Windows.Forms.Label();
+            this.label31 = new System.Windows.Forms.Label();
+            this.panel17 = new System.Windows.Forms.Panel();
+            this.panel85 = new System.Windows.Forms.Panel();
+            this.Settings_OnlineVerLabel = new System.Windows.Forms.Label();
+            this.label27 = new System.Windows.Forms.Label();
+            this.panel18 = new System.Windows.Forms.Panel();
+            this.Settings_InstalledVersionLabel = new System.Windows.Forms.Label();
+            this.label16 = new System.Windows.Forms.Label();
+            this.panel82 = new System.Windows.Forms.Panel();
+            this.Settings_URIServerAutoStart = new System.Windows.Forms.CheckBox();
+            this.Settings_URIServerPort = new System.Windows.Forms.NumericUpDown();
+            this.Settings_URIServerIndicator = new System.Windows.Forms.Panel();
+            this.Settings_URIServerCheckbox = new System.Windows.Forms.CheckBox();
+            this.panel83 = new System.Windows.Forms.Panel();
+            this.label19 = new System.Windows.Forms.Label();
+            this.panel84 = new System.Windows.Forms.Panel();
+            this.pictureBox10 = new System.Windows.Forms.PictureBox();
+            this.panel44 = new System.Windows.Forms.Panel();
+            this.Settings_OverwriteDropdown = new System.Windows.Forms.ComboBox();
+            this.label21 = new System.Windows.Forms.Label();
+            this.panel78 = new System.Windows.Forms.Panel();
+            this.label18 = new System.Windows.Forms.Label();
+            this.panel81 = new System.Windows.Forms.Panel();
+            this.Settings_VideoCodecDropdown = new System.Windows.Forms.ComboBox();
+            this.Settings_HideConsoleCheckbox = new System.Windows.Forms.CheckBox();
+            this.label30 = new System.Windows.Forms.Label();
+            this.label28 = new System.Windows.Forms.Label();
+            this.Settings_QualityDropdown = new System.Windows.Forms.ComboBox();
+            this.Settings_AudioCodecDropdown = new System.Windows.Forms.ComboBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.panel43 = new System.Windows.Forms.Panel();
+            this.Settings_OpenDirectoryButton = new System.Windows.Forms.Button();
+            this.Settings_DefaultOutputPathBox = new System.Windows.Forms.TextBox();
+            this.Settings_DefaultOutputButton = new System.Windows.Forms.Button();
+            this.panel79 = new System.Windows.Forms.Panel();
+            this.label25 = new System.Windows.Forms.Label();
+            this.panel80 = new System.Windows.Forms.Panel();
+            this.Settings_FFplayPathBox = new System.Windows.Forms.TextBox();
+            this.Settings_AutoDefaultOutputButton = new System.Windows.Forms.Button();
+            this.Settings_FFmpegPathBox = new System.Windows.Forms.TextBox();
+            this.Settings_FFMPEGLocationButton = new System.Windows.Forms.Button();
+            this.Settings_FFPLAYLocationButton = new System.Windows.Forms.Button();
+            this.Settings_ResetButton = new System.Windows.Forms.Button();
+            this.Settings_SaveButton = new System.Windows.Forms.Button();
+            this.panel21 = new System.Windows.Forms.Panel();
+            this.label54 = new System.Windows.Forms.Label();
+            this.label22 = new System.Windows.Forms.Label();
+            this.panel31 = new System.Windows.Forms.Panel();
             this.MergeMainPanel = new System.Windows.Forms.Panel();
             this.panel54 = new System.Windows.Forms.Panel();
             this.Merge_HideConsoleToggle = new System.Windows.Forms.CheckBox();
@@ -81,50 +220,11 @@
             this.label48 = new System.Windows.Forms.Label();
             this.label56 = new System.Windows.Forms.Label();
             this.panel61 = new System.Windows.Forms.Panel();
-            this.EncoderMainPanel = new System.Windows.Forms.Panel();
-            this.panel13 = new System.Windows.Forms.Panel();
-            this.label44 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.Encoder_DefaultOutputButton = new System.Windows.Forms.Button();
-            this.Encoder_OpenDirectoryButton = new System.Windows.Forms.Button();
-            this.Encoder_OutputFolderButton = new System.Windows.Forms.Button();
-            this.Encoder_ProgressBar = new System.Windows.Forms.ProgressBar();
-            this.Encoder_OutputFolderTextBox = new System.Windows.Forms.TextBox();
-            this.Encoder_StartEncodingProcessButton = new System.Windows.Forms.Button();
-            this.panel9 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.panel10 = new System.Windows.Forms.Panel();
-            this.panel23 = new System.Windows.Forms.Panel();
-            this.panel37 = new System.Windows.Forms.Panel();
-            this.Encoder_FilesList = new System.Windows.Forms.ListView();
-            this.ColumnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.ColumnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.Encoder_PlayButton = new System.Windows.Forms.Button();
-            this.label14 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label7 = new System.Windows.Forms.Label();
-            this.Encoder_ExtensionBox = new System.Windows.Forms.ComboBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.Encoder_OverwriteBox = new System.Windows.Forms.ComboBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.Encoder_FPSBox = new System.Windows.Forms.ComboBox();
-            this.label32 = new System.Windows.Forms.Label();
-            this.panel47 = new System.Windows.Forms.Panel();
-            this.label39 = new System.Windows.Forms.Label();
-            this.panel48 = new System.Windows.Forms.Panel();
-            this.label4 = new System.Windows.Forms.Label();
-            this.Encoder_AudioCodecBox = new System.Windows.Forms.ComboBox();
-            this.Encoder_ResolutionBox = new System.Windows.Forms.ComboBox();
-            this.label13 = new System.Windows.Forms.Label();
-            this.Encoder_TunerBox = new System.Windows.Forms.ComboBox();
-            this.Encoder_VideoCodecBox = new System.Windows.Forms.ComboBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.Encoder_PresetsBox = new System.Windows.Forms.ComboBox();
-            this.Encoder_HideConsoleToggle = new System.Windows.Forms.CheckBox();
             this.NormalizeAudioMainPanel = new System.Windows.Forms.Panel();
+            this.NormalizeAudio_TargetLabel = new System.Windows.Forms.Label();
+            this.NormalizeAudio_Target = new System.Windows.Forms.NumericUpDown();
+            this.NormalizeAudio_TwoPass = new System.Windows.Forms.CheckBox();
+            this.NormalizeAudio_ExportFlac = new System.Windows.Forms.CheckBox();
             this.NormalizeAudio_HideConsoleCheckbox = new System.Windows.Forms.CheckBox();
             this.NormalizeAudio_ListView = new System.Windows.Forms.ListView();
             this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -200,101 +300,6 @@
             this.label46 = new System.Windows.Forms.Label();
             this.panel52 = new System.Windows.Forms.Panel();
             this.panel53 = new System.Windows.Forms.Panel();
-            this.SettingsMainPanel = new System.Windows.Forms.Panel();
-            this.Settings_NetPanel = new System.Windows.Forms.Panel();
-            this.panel27 = new System.Windows.Forms.Panel();
-            this.label20 = new System.Windows.Forms.Label();
-            this.panel28 = new System.Windows.Forms.Panel();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.panel86 = new System.Windows.Forms.Panel();
-            this.panel87 = new System.Windows.Forms.Panel();
-            this.Settings_DownloadButton = new System.Windows.Forms.Button();
-            this.panel88 = new System.Windows.Forms.Panel();
-            this.Settings_LatestUpdateLabel = new System.Windows.Forms.Label();
-            this.label31 = new System.Windows.Forms.Label();
-            this.panel17 = new System.Windows.Forms.Panel();
-            this.panel85 = new System.Windows.Forms.Panel();
-            this.Settings_OnlineVerLabel = new System.Windows.Forms.Label();
-            this.label27 = new System.Windows.Forms.Label();
-            this.panel18 = new System.Windows.Forms.Panel();
-            this.Settings_InstalledVersionLabel = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.panel82 = new System.Windows.Forms.Panel();
-            this.Settings_URIServerAutoStart = new System.Windows.Forms.CheckBox();
-            this.Settings_URIServerPort = new System.Windows.Forms.NumericUpDown();
-            this.Settings_URIServerIndicator = new System.Windows.Forms.Panel();
-            this.Settings_URIServerCheckbox = new System.Windows.Forms.CheckBox();
-            this.panel83 = new System.Windows.Forms.Panel();
-            this.label19 = new System.Windows.Forms.Label();
-            this.panel84 = new System.Windows.Forms.Panel();
-            this.pictureBox10 = new System.Windows.Forms.PictureBox();
-            this.panel44 = new System.Windows.Forms.Panel();
-            this.Settings_OverwriteDropdown = new System.Windows.Forms.ComboBox();
-            this.label21 = new System.Windows.Forms.Label();
-            this.panel78 = new System.Windows.Forms.Panel();
-            this.label18 = new System.Windows.Forms.Label();
-            this.panel81 = new System.Windows.Forms.Panel();
-            this.Settings_VideoCodecDropdown = new System.Windows.Forms.ComboBox();
-            this.Settings_HideConsoleCheckbox = new System.Windows.Forms.CheckBox();
-            this.label30 = new System.Windows.Forms.Label();
-            this.label28 = new System.Windows.Forms.Label();
-            this.Settings_QualityDropdown = new System.Windows.Forms.ComboBox();
-            this.Settings_AudioCodecDropdown = new System.Windows.Forms.ComboBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.panel43 = new System.Windows.Forms.Panel();
-            this.Settings_OpenDirectoryButton = new System.Windows.Forms.Button();
-            this.Settings_DefaultOutputPathBox = new System.Windows.Forms.TextBox();
-            this.Settings_DefaultOutputButton = new System.Windows.Forms.Button();
-            this.panel79 = new System.Windows.Forms.Panel();
-            this.label25 = new System.Windows.Forms.Label();
-            this.panel80 = new System.Windows.Forms.Panel();
-            this.Settings_FFplayPathBox = new System.Windows.Forms.TextBox();
-            this.Settings_AutoDefaultOutputButton = new System.Windows.Forms.Button();
-            this.Settings_FFmpegPathBox = new System.Windows.Forms.TextBox();
-            this.Settings_FFMPEGLocationButton = new System.Windows.Forms.Button();
-            this.Settings_FFPLAYLocationButton = new System.Windows.Forms.Button();
-            this.Settings_ResetButton = new System.Windows.Forms.Button();
-            this.Settings_SaveButton = new System.Windows.Forms.Button();
-            this.panel21 = new System.Windows.Forms.Panel();
-            this.label54 = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
-            this.panel31 = new System.Windows.Forms.Panel();
-            this.UpdateMainPanel = new System.Windows.Forms.Panel();
-            this.panel94 = new System.Windows.Forms.Panel();
-            this.label40 = new System.Windows.Forms.Label();
-            this.panel96 = new System.Windows.Forms.Panel();
-            this.label41 = new System.Windows.Forms.Label();
-            this.panel97 = new System.Windows.Forms.Panel();
-            this.pictureBox11 = new System.Windows.Forms.PictureBox();
-            this.panel40 = new System.Windows.Forms.Panel();
-            this.SpeedLabel = new System.Windows.Forms.Label();
-            this.Update_ProgressBar = new System.Windows.Forms.ProgressBar();
-            this.panel42 = new System.Windows.Forms.Panel();
-            this.Update_StatusLabel = new System.Windows.Forms.Label();
-            this.panel71 = new System.Windows.Forms.Panel();
-            this.Update_CheckForUpdateButton = new System.Windows.Forms.Button();
-            this.panel73 = new System.Windows.Forms.Panel();
-            this.label55 = new System.Windows.Forms.Label();
-            this.label78 = new System.Windows.Forms.Label();
-            this.panel74 = new System.Windows.Forms.Panel();
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.panel72 = new System.Windows.Forms.Panel();
-            this.panel89 = new System.Windows.Forms.Panel();
-            this.Update_DownloadButton = new System.Windows.Forms.Button();
-            this.panel90 = new System.Windows.Forms.Panel();
-            this.Update_LatestUpdateLabel = new System.Windows.Forms.Label();
-            this.label24 = new System.Windows.Forms.Label();
-            this.panel91 = new System.Windows.Forms.Panel();
-            this.panel92 = new System.Windows.Forms.Panel();
-            this.Update_OnlineVerLabel = new System.Windows.Forms.Label();
-            this.label35 = new System.Windows.Forms.Label();
-            this.panel93 = new System.Windows.Forms.Panel();
-            this.Update_InstalledVersionLabel = new System.Windows.Forms.Label();
-            this.label37 = new System.Windows.Forms.Label();
-            this.panel75 = new System.Windows.Forms.Panel();
-            this.label79 = new System.Windows.Forms.Label();
-            this.panel76 = new System.Windows.Forms.Panel();
-            this.panel77 = new System.Windows.Forms.Panel();
             this.CutMainPanel = new System.Windows.Forms.Panel();
             this.panel14 = new System.Windows.Forms.Panel();
             this.label29 = new System.Windows.Forms.Label();
@@ -352,6 +357,7 @@
             this.ArgumentMainPanel = new System.Windows.Forms.Panel();
             this.Argument_ShowRecordStreamTimerButton = new System.Windows.Forms.Button();
             this.Argument_ClearButton = new System.Windows.Forms.Button();
+            this.Argument_CopyCommandButton = new System.Windows.Forms.Button();
             this.Argument_ShowM3U8Button = new System.Windows.Forms.Button();
             this.Argument_ShowMergeButton = new System.Windows.Forms.Button();
             this.Argument_ShowCutButton = new System.Windows.Forms.Button();
@@ -455,34 +461,29 @@
             this.TraySystem = new System.Windows.Forms.NotifyIcon(this.components);
             this.FullPanel.SuspendLayout();
             this.ContainerPanel.SuspendLayout();
-            this.MergeMainPanel.SuspendLayout();
-            this.panel54.SuspendLayout();
-            this.groupBox3.SuspendLayout();
-            this.panel70.SuspendLayout();
-            this.panel55.SuspendLayout();
-            this.panel58.SuspendLayout();
-            this.panel59.SuspendLayout();
-            this.panel57.SuspendLayout();
+            this.UpdateMainPanel.SuspendLayout();
+            this.panel94.SuspendLayout();
+            this.panel96.SuspendLayout();
+            this.panel97.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
+            this.panel40.SuspendLayout();
+            this.panel42.SuspendLayout();
+            this.panel73.SuspendLayout();
+            this.panel74.SuspendLayout();
+            this.groupBox4.SuspendLayout();
+            this.panel72.SuspendLayout();
+            this.panel89.SuspendLayout();
+            this.panel90.SuspendLayout();
+            this.panel91.SuspendLayout();
+            this.panel92.SuspendLayout();
+            this.panel93.SuspendLayout();
+            this.panel75.SuspendLayout();
             this.EncoderMainPanel.SuspendLayout();
             this.panel13.SuspendLayout();
             this.panel6.SuspendLayout();
             this.panel9.SuspendLayout();
             this.panel37.SuspendLayout();
             this.panel47.SuspendLayout();
-            this.NormalizeAudioMainPanel.SuspendLayout();
-            this.panel102.SuspendLayout();
-            this.panel103.SuspendLayout();
-            this.panel104.SuspendLayout();
-            this.StreamRecorderMainPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
-            this.panel99.SuspendLayout();
-            this.panel109.SuspendLayout();
-            this.panel110.SuspendLayout();
-            this.M3U8MainPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.M3U8_NumDownloadsAsync)).BeginInit();
-            this.panel49.SuspendLayout();
-            this.panel50.SuspendLayout();
-            this.panel51.SuspendLayout();
             this.SettingsMainPanel.SuspendLayout();
             this.Settings_NetPanel.SuspendLayout();
             this.panel27.SuspendLayout();
@@ -503,23 +504,29 @@
             this.panel43.SuspendLayout();
             this.panel79.SuspendLayout();
             this.panel21.SuspendLayout();
-            this.UpdateMainPanel.SuspendLayout();
-            this.panel94.SuspendLayout();
-            this.panel96.SuspendLayout();
-            this.panel97.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
-            this.panel40.SuspendLayout();
-            this.panel42.SuspendLayout();
-            this.panel73.SuspendLayout();
-            this.panel74.SuspendLayout();
-            this.groupBox4.SuspendLayout();
-            this.panel72.SuspendLayout();
-            this.panel89.SuspendLayout();
-            this.panel90.SuspendLayout();
-            this.panel91.SuspendLayout();
-            this.panel92.SuspendLayout();
-            this.panel93.SuspendLayout();
-            this.panel75.SuspendLayout();
+            this.MergeMainPanel.SuspendLayout();
+            this.panel54.SuspendLayout();
+            this.groupBox3.SuspendLayout();
+            this.panel70.SuspendLayout();
+            this.panel55.SuspendLayout();
+            this.panel58.SuspendLayout();
+            this.panel59.SuspendLayout();
+            this.panel57.SuspendLayout();
+            this.NormalizeAudioMainPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NormalizeAudio_Target)).BeginInit();
+            this.panel102.SuspendLayout();
+            this.panel103.SuspendLayout();
+            this.panel104.SuspendLayout();
+            this.StreamRecorderMainPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
+            this.panel99.SuspendLayout();
+            this.panel109.SuspendLayout();
+            this.panel110.SuspendLayout();
+            this.M3U8MainPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.M3U8_NumDownloadsAsync)).BeginInit();
+            this.panel49.SuspendLayout();
+            this.panel50.SuspendLayout();
+            this.panel51.SuspendLayout();
             this.CutMainPanel.SuspendLayout();
             this.panel14.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -596,13 +603,13 @@
             // 
             // ContainerPanel
             // 
+            this.ContainerPanel.Controls.Add(this.NormalizeAudioMainPanel);
+            this.ContainerPanel.Controls.Add(this.UpdateMainPanel);
+            this.ContainerPanel.Controls.Add(this.EncoderMainPanel);
             this.ContainerPanel.Controls.Add(this.SettingsMainPanel);
             this.ContainerPanel.Controls.Add(this.MergeMainPanel);
-            this.ContainerPanel.Controls.Add(this.EncoderMainPanel);
-            this.ContainerPanel.Controls.Add(this.NormalizeAudioMainPanel);
             this.ContainerPanel.Controls.Add(this.StreamRecorderMainPanel);
             this.ContainerPanel.Controls.Add(this.M3U8MainPanel);
-            this.ContainerPanel.Controls.Add(this.UpdateMainPanel);
             this.ContainerPanel.Controls.Add(this.CutMainPanel);
             this.ContainerPanel.Controls.Add(this.ArgumentMainPanel);
             this.ContainerPanel.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -611,461 +618,404 @@
             this.ContainerPanel.Size = new System.Drawing.Size(919, 495);
             this.ContainerPanel.TabIndex = 12;
             // 
-            // MergeMainPanel
-            // 
-            this.MergeMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.MergeMainPanel.Controls.Add(this.panel54);
-            this.MergeMainPanel.Controls.Add(this.panel58);
-            this.MergeMainPanel.Controls.Add(this.panel57);
-            this.MergeMainPanel.Controls.Add(this.panel61);
-            this.MergeMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MergeMainPanel.Location = new System.Drawing.Point(0, 0);
-            this.MergeMainPanel.Name = "MergeMainPanel";
-            this.MergeMainPanel.Size = new System.Drawing.Size(919, 495);
-            this.MergeMainPanel.TabIndex = 9;
-            // 
-            // panel54
-            // 
-            this.panel54.BackColor = System.Drawing.Color.White;
-            this.panel54.Controls.Add(this.Merge_HideConsoleToggle);
-            this.panel54.Controls.Add(this.label33);
-            this.panel54.Controls.Add(this.Merge_OutputFileName);
-            this.panel54.Controls.Add(this.button25);
-            this.panel54.Controls.Add(this.Merge_MoveItemDown_Button);
-            this.panel54.Controls.Add(this.Merge_MoveItemUp_Button);
-            this.panel54.Controls.Add(this.groupBox3);
-            this.panel54.Controls.Add(this.Merge_listView);
-            this.panel54.Controls.Add(this.panel55);
-            this.panel54.Location = new System.Drawing.Point(27, 50);
-            this.panel54.Name = "panel54";
-            this.panel54.Size = new System.Drawing.Size(882, 314);
-            this.panel54.TabIndex = 11;
-            // 
-            // Merge_HideConsoleToggle
-            // 
-            this.Merge_HideConsoleToggle.AutoSize = true;
-            this.Merge_HideConsoleToggle.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.Merge_HideConsoleToggle.Location = new System.Drawing.Point(270, 44);
-            this.Merge_HideConsoleToggle.Name = "Merge_HideConsoleToggle";
-            this.Merge_HideConsoleToggle.Size = new System.Drawing.Size(82, 16);
-            this.Merge_HideConsoleToggle.TabIndex = 88;
-            this.Merge_HideConsoleToggle.Text = "Hide Console";
-            this.Merge_HideConsoleToggle.UseVisualStyleBackColor = true;
-            // 
-            // label33
-            // 
-            this.label33.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label33.Location = new System.Drawing.Point(278, 284);
-            this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(217, 25);
-            this.label33.TabIndex = 87;
-            this.label33.Text = "Extension will be the same as the first file in the list.";
-            this.label33.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // Merge_OutputFileName
-            // 
-            this.Merge_OutputFileName.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.Merge_OutputFileName.Location = new System.Drawing.Point(270, 259);
-            this.Merge_OutputFileName.Name = "Merge_OutputFileName";
-            this.Merge_OutputFileName.Size = new System.Drawing.Size(607, 23);
-            this.Merge_OutputFileName.TabIndex = 86;
-            this.Merge_OutputFileName.Text = "OutputFileName";
-            // 
-            // button25
-            // 
-            this.button25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button25.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button25.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button25.Location = new System.Drawing.Point(255, 70);
-            this.button25.Name = "button25";
-            this.button25.Size = new System.Drawing.Size(1, 212);
-            this.button25.TabIndex = 85;
-            this.button25.UseVisualStyleBackColor = false;
-            // 
-            // Merge_MoveItemDown_Button
-            // 
-            this.Merge_MoveItemDown_Button.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.Merge_MoveItemDown_Button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.Merge_MoveItemDown_Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Merge_MoveItemDown_Button.Location = new System.Drawing.Point(246, 288);
-            this.Merge_MoveItemDown_Button.Name = "Merge_MoveItemDown_Button";
-            this.Merge_MoveItemDown_Button.Size = new System.Drawing.Size(20, 20);
-            this.Merge_MoveItemDown_Button.TabIndex = 84;
-            this.Merge_MoveItemDown_Button.Text = "▼";
-            this.toolTip.SetToolTip(this.Merge_MoveItemDown_Button, "Re-Arrange selected file down  in the list.");
-            this.Merge_MoveItemDown_Button.UseVisualStyleBackColor = false;
-            this.Merge_MoveItemDown_Button.Click += new System.EventHandler(this.Merge_MoveItemDown_Button_Click);
-            // 
-            // Merge_MoveItemUp_Button
-            // 
-            this.Merge_MoveItemUp_Button.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.Merge_MoveItemUp_Button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.Merge_MoveItemUp_Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Merge_MoveItemUp_Button.Location = new System.Drawing.Point(246, 44);
-            this.Merge_MoveItemUp_Button.Name = "Merge_MoveItemUp_Button";
-            this.Merge_MoveItemUp_Button.Size = new System.Drawing.Size(20, 20);
-            this.Merge_MoveItemUp_Button.TabIndex = 83;
-            this.Merge_MoveItemUp_Button.Text = "▲";
-            this.toolTip.SetToolTip(this.Merge_MoveItemUp_Button, "Re-Arrange selected file up in the list.");
-            this.Merge_MoveItemUp_Button.UseVisualStyleBackColor = false;
-            this.Merge_MoveItemUp_Button.Click += new System.EventHandler(this.Merge_MoveItemUp_Button_Click);
-            // 
-            // groupBox3
-            // 
-            this.groupBox3.Controls.Add(this.label52);
-            this.groupBox3.Controls.Add(this.Merge_mediaPathLabel);
-            this.groupBox3.Controls.Add(this.Merge_SizeLabel);
-            this.groupBox3.Controls.Add(this.label50);
-            this.groupBox3.Controls.Add(this.label51);
-            this.groupBox3.Controls.Add(this.Merge_mediaExtensionLabel);
-            this.groupBox3.Controls.Add(this.label36);
-            this.groupBox3.Controls.Add(this.Merge_mediaExtensionDescLabel);
-            this.groupBox3.Controls.Add(this.panel70);
-            this.groupBox3.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.groupBox3.Location = new System.Drawing.Point(270, 62);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(606, 191);
-            this.groupBox3.TabIndex = 79;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "Media Details";
-            // 
-            // label52
-            // 
-            this.label52.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label52.Location = new System.Drawing.Point(3, 41);
-            this.label52.Name = "label52";
-            this.label52.Size = new System.Drawing.Size(58, 25);
-            this.label52.TabIndex = 0;
-            this.label52.Text = "Media Path:";
-            this.label52.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // Merge_mediaPathLabel
-            // 
-            this.Merge_mediaPathLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Merge_mediaPathLabel.Cursor = System.Windows.Forms.Cursors.Help;
-            this.Merge_mediaPathLabel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Merge_mediaPathLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.Merge_mediaPathLabel.Location = new System.Drawing.Point(6, 66);
-            this.Merge_mediaPathLabel.Name = "Merge_mediaPathLabel";
-            this.Merge_mediaPathLabel.Size = new System.Drawing.Size(595, 44);
-            this.Merge_mediaPathLabel.TabIndex = 1;
-            this.Merge_mediaPathLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // Merge_SizeLabel
-            // 
-            this.Merge_SizeLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.Merge_SizeLabel.Location = new System.Drawing.Point(36, 105);
-            this.Merge_SizeLabel.Name = "Merge_SizeLabel";
-            this.Merge_SizeLabel.Size = new System.Drawing.Size(564, 25);
-            this.Merge_SizeLabel.TabIndex = 1;
-            this.Merge_SizeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label50
-            // 
-            this.label50.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label50.Location = new System.Drawing.Point(6, 124);
-            this.label50.Name = "label50";
-            this.label50.Size = new System.Drawing.Size(57, 25);
-            this.label50.TabIndex = 0;
-            this.label50.Text = "Extension:";
-            this.label50.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label51
-            // 
-            this.label51.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label51.Location = new System.Drawing.Point(6, 105);
-            this.label51.Name = "label51";
-            this.label51.Size = new System.Drawing.Size(52, 25);
-            this.label51.TabIndex = 0;
-            this.label51.Text = "Size:";
-            this.label51.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // Merge_mediaExtensionLabel
-            // 
-            this.Merge_mediaExtensionLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.Merge_mediaExtensionLabel.Location = new System.Drawing.Point(52, 123);
-            this.Merge_mediaExtensionLabel.Name = "Merge_mediaExtensionLabel";
-            this.Merge_mediaExtensionLabel.Size = new System.Drawing.Size(548, 25);
-            this.Merge_mediaExtensionLabel.TabIndex = 1;
-            this.Merge_mediaExtensionLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label36
-            // 
-            this.label36.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label36.Location = new System.Drawing.Point(6, 145);
-            this.label36.Name = "label36";
-            this.label36.Size = new System.Drawing.Size(104, 25);
-            this.label36.TabIndex = 0;
-            this.label36.Text = "Extension Description:";
-            this.label36.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // Merge_mediaExtensionDescLabel
-            // 
-            this.Merge_mediaExtensionDescLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.Merge_mediaExtensionDescLabel.Location = new System.Drawing.Point(9, 166);
-            this.Merge_mediaExtensionDescLabel.Name = "Merge_mediaExtensionDescLabel";
-            this.Merge_mediaExtensionDescLabel.Size = new System.Drawing.Size(589, 22);
-            this.Merge_mediaExtensionDescLabel.TabIndex = 5;
-            // 
-            // panel70
-            // 
-            this.panel70.Controls.Add(this.Merge_mediaOrderLabel);
-            this.panel70.Controls.Add(this.label53);
-            this.panel70.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel70.Location = new System.Drawing.Point(3, 19);
-            this.panel70.Name = "panel70";
-            this.panel70.Size = new System.Drawing.Size(600, 25);
-            this.panel70.TabIndex = 0;
-            // 
-            // Merge_mediaOrderLabel
-            // 
-            this.Merge_mediaOrderLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Merge_mediaOrderLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.Merge_mediaOrderLabel.Location = new System.Drawing.Point(61, 0);
-            this.Merge_mediaOrderLabel.Name = "Merge_mediaOrderLabel";
-            this.Merge_mediaOrderLabel.Size = new System.Drawing.Size(539, 25);
-            this.Merge_mediaOrderLabel.TabIndex = 1;
-            this.Merge_mediaOrderLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label53
-            // 
-            this.label53.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label53.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label53.Location = new System.Drawing.Point(0, 0);
-            this.label53.Name = "label53";
-            this.label53.Size = new System.Drawing.Size(61, 25);
-            this.label53.TabIndex = 0;
-            this.label53.Text = "Media Order:";
-            this.label53.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // Merge_listView
-            // 
-            this.Merge_listView.AllowDrop = true;
-            this.Merge_listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader9,
-            this.columnHeader10});
-            this.Merge_listView.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.Merge_listView.FullRowSelect = true;
-            this.Merge_listView.GridLines = true;
-            this.Merge_listView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.Merge_listView.HideSelection = false;
-            this.Merge_listView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
-            listViewItem1});
-            this.Merge_listView.Location = new System.Drawing.Point(6, 44);
-            this.Merge_listView.MultiSelect = false;
-            this.Merge_listView.Name = "Merge_listView";
-            this.Merge_listView.Size = new System.Drawing.Size(235, 264);
-            this.Merge_listView.TabIndex = 72;
-            this.Merge_listView.UseCompatibleStateImageBehavior = false;
-            this.Merge_listView.View = System.Windows.Forms.View.Details;
-            this.Merge_listView.SelectedIndexChanged += new System.EventHandler(this.Merge_listView_SelectedIndexChanged);
-            this.Merge_listView.DragDrop += new System.Windows.Forms.DragEventHandler(this.Merge_listView_DragDrop);
-            this.Merge_listView.DragEnter += new System.Windows.Forms.DragEventHandler(this.Merge_listView_DragEnter);
-            this.Merge_listView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Merge_listView_KeyDown);
-            // 
-            // columnHeader9
-            // 
-            this.columnHeader9.Text = "Order";
-            this.columnHeader9.Width = 50;
-            // 
-            // columnHeader10
-            // 
-            this.columnHeader10.Text = "Media";
-            this.columnHeader10.Width = 160;
-            // 
-            // panel55
-            // 
-            this.panel55.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel55.Controls.Add(this.label88);
-            this.panel55.Controls.Add(this.panel56);
-            this.panel55.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel55.Location = new System.Drawing.Point(0, 0);
-            this.panel55.Name = "panel55";
-            this.panel55.Size = new System.Drawing.Size(882, 38);
-            this.panel55.TabIndex = 3;
-            // 
-            // label88
-            // 
-            this.label88.BackColor = System.Drawing.Color.Transparent;
-            this.label88.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label88.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label88.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label88.ForeColor = System.Drawing.Color.White;
-            this.label88.Location = new System.Drawing.Point(55, 0);
-            this.label88.Name = "label88";
-            this.label88.Size = new System.Drawing.Size(447, 38);
-            this.label88.TabIndex = 6;
-            this.label88.Text = "Options";
-            this.label88.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel56
-            // 
-            this.panel56.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel56.Location = new System.Drawing.Point(0, 0);
-            this.panel56.Name = "panel56";
-            this.panel56.Size = new System.Drawing.Size(55, 38);
-            this.panel56.TabIndex = 0;
-            // 
-            // panel58
-            // 
-            this.panel58.BackColor = System.Drawing.Color.White;
-            this.panel58.Controls.Add(this.Merge_DefaultOutputButton);
-            this.panel58.Controls.Add(this.Merge_OpenDirectoryButton);
-            this.panel58.Controls.Add(this.Merge_OutputButton);
-            this.panel58.Controls.Add(this.Merge_ProgressBar);
-            this.panel58.Controls.Add(this.Merge_OutputDirectoryTextbox);
-            this.panel58.Controls.Add(this.Merge_StartButton);
-            this.panel58.Controls.Add(this.panel59);
-            this.panel58.Location = new System.Drawing.Point(27, 377);
-            this.panel58.Name = "panel58";
-            this.panel58.Size = new System.Drawing.Size(885, 106);
-            this.panel58.TabIndex = 10;
-            // 
-            // Merge_DefaultOutputButton
-            // 
-            this.Merge_DefaultOutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.Merge_DefaultOutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.Merge_DefaultOutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Merge_DefaultOutputButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.Merge_DefaultOutputButton.Location = new System.Drawing.Point(749, 44);
-            this.Merge_DefaultOutputButton.Name = "Merge_DefaultOutputButton";
-            this.Merge_DefaultOutputButton.Size = new System.Drawing.Size(19, 23);
-            this.Merge_DefaultOutputButton.TabIndex = 64;
-            this.Merge_DefaultOutputButton.Text = "✓";
-            this.Merge_DefaultOutputButton.UseVisualStyleBackColor = false;
-            this.Merge_DefaultOutputButton.Click += new System.EventHandler(this.Merge_DefaultOutputButton_Click);
-            // 
-            // Merge_OpenDirectoryButton
-            // 
-            this.Merge_OpenDirectoryButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.Merge_OpenDirectoryButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.Merge_OpenDirectoryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Merge_OpenDirectoryButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.Merge_OpenDirectoryButton.Location = new System.Drawing.Point(724, 44);
-            this.Merge_OpenDirectoryButton.Name = "Merge_OpenDirectoryButton";
-            this.Merge_OpenDirectoryButton.Size = new System.Drawing.Size(19, 23);
-            this.Merge_OpenDirectoryButton.TabIndex = 63;
-            this.Merge_OpenDirectoryButton.Text = "▶";
-            this.Merge_OpenDirectoryButton.UseVisualStyleBackColor = false;
-            this.Merge_OpenDirectoryButton.Click += new System.EventHandler(this.Merge_OpenDirectoryButton_Click);
-            // 
-            // Merge_OutputButton
-            // 
-            this.Merge_OutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.Merge_OutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.Merge_OutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Merge_OutputButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.Merge_OutputButton.Location = new System.Drawing.Point(774, 44);
-            this.Merge_OutputButton.Name = "Merge_OutputButton";
-            this.Merge_OutputButton.Size = new System.Drawing.Size(105, 23);
-            this.Merge_OutputButton.TabIndex = 25;
-            this.Merge_OutputButton.Text = "Output Folder";
-            this.Merge_OutputButton.UseVisualStyleBackColor = false;
-            // 
-            // Merge_ProgressBar
-            // 
-            this.Merge_ProgressBar.Location = new System.Drawing.Point(3, 75);
-            this.Merge_ProgressBar.Name = "Merge_ProgressBar";
-            this.Merge_ProgressBar.Size = new System.Drawing.Size(765, 20);
-            this.Merge_ProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.Merge_ProgressBar.TabIndex = 24;
-            // 
-            // Merge_OutputDirectoryTextbox
-            // 
-            this.Merge_OutputDirectoryTextbox.Enabled = false;
-            this.Merge_OutputDirectoryTextbox.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.Merge_OutputDirectoryTextbox.Location = new System.Drawing.Point(3, 45);
-            this.Merge_OutputDirectoryTextbox.Name = "Merge_OutputDirectoryTextbox";
-            this.Merge_OutputDirectoryTextbox.Size = new System.Drawing.Size(715, 23);
-            this.Merge_OutputDirectoryTextbox.TabIndex = 23;
-            // 
-            // Merge_StartButton
-            // 
-            this.Merge_StartButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.Merge_StartButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.Merge_StartButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Merge_StartButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.Merge_StartButton.Location = new System.Drawing.Point(774, 73);
-            this.Merge_StartButton.Name = "Merge_StartButton";
-            this.Merge_StartButton.Size = new System.Drawing.Size(105, 23);
-            this.Merge_StartButton.TabIndex = 22;
-            this.Merge_StartButton.Text = "Start Merging";
-            this.Merge_StartButton.UseVisualStyleBackColor = false;
-            this.Merge_StartButton.Click += new System.EventHandler(this.Merge_StartButton_Click);
-            // 
-            // panel59
-            // 
-            this.panel59.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel59.Controls.Add(this.label89);
-            this.panel59.Controls.Add(this.panel60);
-            this.panel59.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel59.Location = new System.Drawing.Point(0, 0);
-            this.panel59.Name = "panel59";
-            this.panel59.Size = new System.Drawing.Size(885, 38);
-            this.panel59.TabIndex = 3;
-            // 
-            // label89
-            // 
-            this.label89.BackColor = System.Drawing.Color.Transparent;
-            this.label89.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label89.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label89.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label89.ForeColor = System.Drawing.Color.White;
-            this.label89.Location = new System.Drawing.Point(55, 0);
-            this.label89.Name = "label89";
-            this.label89.Size = new System.Drawing.Size(447, 38);
-            this.label89.TabIndex = 6;
-            this.label89.Text = "Output";
-            this.label89.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel60
-            // 
-            this.panel60.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel60.Location = new System.Drawing.Point(0, 0);
-            this.panel60.Name = "panel60";
-            this.panel60.Size = new System.Drawing.Size(55, 38);
-            this.panel60.TabIndex = 0;
-            // 
-            // panel57
-            // 
-            this.panel57.Controls.Add(this.label48);
-            this.panel57.Controls.Add(this.label56);
-            this.panel57.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel57.Location = new System.Drawing.Point(0, 0);
-            this.panel57.Name = "panel57";
-            this.panel57.Size = new System.Drawing.Size(919, 44);
-            this.panel57.TabIndex = 8;
-            // 
-            // label48
-            // 
-            this.label48.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
-            this.label48.Location = new System.Drawing.Point(100, 19);
-            this.label48.Name = "label48";
-            this.label48.Size = new System.Drawing.Size(659, 15);
-            this.label48.TabIndex = 92;
-            this.label48.Text = "Merge multiple audio or video files.";
-            this.label48.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label56
-            // 
-            this.label56.BackColor = System.Drawing.Color.Transparent;
-            this.label56.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label56.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label56.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
-            this.label56.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
-            this.label56.Location = new System.Drawing.Point(22, 0);
-            this.label56.Name = "label56";
-            this.label56.Size = new System.Drawing.Size(897, 44);
-            this.label56.TabIndex = 7;
-            this.label56.Text = "MERGE";
-            this.label56.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel61
-            // 
-            this.panel61.Location = new System.Drawing.Point(719, 495);
-            this.panel61.Name = "panel61";
-            this.panel61.Size = new System.Drawing.Size(200, 73);
-            this.panel61.TabIndex = 1;
+            // UpdateMainPanel
+            // 
+            this.UpdateMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.UpdateMainPanel.Controls.Add(this.panel94);
+            this.UpdateMainPanel.Controls.Add(this.panel40);
+            this.UpdateMainPanel.Controls.Add(this.Update_CheckForUpdateButton);
+            this.UpdateMainPanel.Controls.Add(this.panel73);
+            this.UpdateMainPanel.Controls.Add(this.panel74);
+            this.UpdateMainPanel.Controls.Add(this.panel77);
+            this.UpdateMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.UpdateMainPanel.Location = new System.Drawing.Point(0, 0);
+            this.UpdateMainPanel.Name = "UpdateMainPanel";
+            this.UpdateMainPanel.Size = new System.Drawing.Size(919, 495);
+            this.UpdateMainPanel.TabIndex = 11;
+            // 
+            // panel94
+            // 
+            this.panel94.BackColor = System.Drawing.Color.White;
+            this.panel94.Controls.Add(this.label40);
+            this.panel94.Controls.Add(this.panel96);
+            this.panel94.Location = new System.Drawing.Point(27, 306);
+            this.panel94.Name = "panel94";
+            this.panel94.Size = new System.Drawing.Size(882, 159);
+            this.panel94.TabIndex = 29;
+            // 
+            // label40
+            // 
+            this.label40.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label40.Location = new System.Drawing.Point(6, 41);
+            this.label40.Name = "label40";
+            this.label40.Size = new System.Drawing.Size(870, 115);
+            this.label40.TabIndex = 4;
+            this.label40.Text = resources.GetString("label40.Text");
+            // 
+            // panel96
+            // 
+            this.panel96.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel96.Controls.Add(this.label41);
+            this.panel96.Controls.Add(this.panel97);
+            this.panel96.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel96.Location = new System.Drawing.Point(0, 0);
+            this.panel96.Name = "panel96";
+            this.panel96.Size = new System.Drawing.Size(882, 38);
+            this.panel96.TabIndex = 3;
+            // 
+            // label41
+            // 
+            this.label41.BackColor = System.Drawing.Color.Transparent;
+            this.label41.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label41.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label41.Font = new System.Drawing.Font("Bahnschrift Condensed", 14F);
+            this.label41.ForeColor = System.Drawing.Color.White;
+            this.label41.Location = new System.Drawing.Point(55, 0);
+            this.label41.Name = "label41";
+            this.label41.Size = new System.Drawing.Size(447, 38);
+            this.label41.TabIndex = 6;
+            this.label41.Text = "Information";
+            this.label41.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel97
+            // 
+            this.panel97.Controls.Add(this.pictureBox11);
+            this.panel97.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel97.Location = new System.Drawing.Point(0, 0);
+            this.panel97.Name = "panel97";
+            this.panel97.Size = new System.Drawing.Size(55, 38);
+            this.panel97.TabIndex = 0;
+            // 
+            // pictureBox11
+            // 
+            this.pictureBox11.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox11.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_question_outline;
+            this.pictureBox11.Location = new System.Drawing.Point(17, 9);
+            this.pictureBox11.Name = "pictureBox11";
+            this.pictureBox11.Size = new System.Drawing.Size(20, 20);
+            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox11.TabIndex = 2;
+            this.pictureBox11.TabStop = false;
+            this.toolTip.SetToolTip(this.pictureBox11, "Software Information Area.");
+            // 
+            // panel40
+            // 
+            this.panel40.BackColor = System.Drawing.Color.White;
+            this.panel40.Controls.Add(this.SpeedLabel);
+            this.panel40.Controls.Add(this.Update_ProgressBar);
+            this.panel40.Controls.Add(this.panel42);
+            this.panel40.Location = new System.Drawing.Point(27, 82);
+            this.panel40.Name = "panel40";
+            this.panel40.Size = new System.Drawing.Size(882, 78);
+            this.panel40.TabIndex = 26;
+            // 
+            // SpeedLabel
+            // 
+            this.SpeedLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+            this.SpeedLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 12F);
+            this.SpeedLabel.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.SpeedLabel.Location = new System.Drawing.Point(794, 44);
+            this.SpeedLabel.Name = "SpeedLabel";
+            this.SpeedLabel.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.SpeedLabel.Size = new System.Drawing.Size(82, 25);
+            this.SpeedLabel.TabIndex = 28;
+            this.SpeedLabel.Text = "Bytes/s: 0";
+            this.SpeedLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.toolTip.SetToolTip(this.SpeedLabel, "Current download speed");
+            // 
+            // Update_ProgressBar
+            // 
+            this.Update_ProgressBar.Location = new System.Drawing.Point(9, 44);
+            this.Update_ProgressBar.Name = "Update_ProgressBar";
+            this.Update_ProgressBar.Size = new System.Drawing.Size(779, 25);
+            this.Update_ProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.Update_ProgressBar.TabIndex = 27;
+            // 
+            // panel42
+            // 
+            this.panel42.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel42.Controls.Add(this.Update_StatusLabel);
+            this.panel42.Controls.Add(this.panel71);
+            this.panel42.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel42.Location = new System.Drawing.Point(0, 0);
+            this.panel42.Name = "panel42";
+            this.panel42.Size = new System.Drawing.Size(882, 38);
+            this.panel42.TabIndex = 3;
+            // 
+            // Update_StatusLabel
+            // 
+            this.Update_StatusLabel.BackColor = System.Drawing.Color.Transparent;
+            this.Update_StatusLabel.Cursor = System.Windows.Forms.Cursors.Default;
+            this.Update_StatusLabel.Dock = System.Windows.Forms.DockStyle.Left;
+            this.Update_StatusLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 14F);
+            this.Update_StatusLabel.ForeColor = System.Drawing.Color.White;
+            this.Update_StatusLabel.Location = new System.Drawing.Point(55, 0);
+            this.Update_StatusLabel.Name = "Update_StatusLabel";
+            this.Update_StatusLabel.Size = new System.Drawing.Size(680, 38);
+            this.Update_StatusLabel.TabIndex = 6;
+            this.Update_StatusLabel.Text = "Status";
+            this.Update_StatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel71
+            // 
+            this.panel71.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel71.Location = new System.Drawing.Point(0, 0);
+            this.panel71.Name = "panel71";
+            this.panel71.Size = new System.Drawing.Size(55, 38);
+            this.panel71.TabIndex = 0;
+            // 
+            // Update_CheckForUpdateButton
+            // 
+            this.Update_CheckForUpdateButton.BackColor = System.Drawing.Color.White;
+            this.Update_CheckForUpdateButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.Update_CheckForUpdateButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Update_CheckForUpdateButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.Update_CheckForUpdateButton.Location = new System.Drawing.Point(27, 50);
+            this.Update_CheckForUpdateButton.Name = "Update_CheckForUpdateButton";
+            this.Update_CheckForUpdateButton.Size = new System.Drawing.Size(132, 24);
+            this.Update_CheckForUpdateButton.TabIndex = 26;
+            this.Update_CheckForUpdateButton.Text = "Check For Update";
+            this.Update_CheckForUpdateButton.UseVisualStyleBackColor = false;
+            this.Update_CheckForUpdateButton.Click += new System.EventHandler(this.Update_CheckForUpdateButton_Click);
+            // 
+            // panel73
+            // 
+            this.panel73.Controls.Add(this.label55);
+            this.panel73.Controls.Add(this.label78);
+            this.panel73.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel73.Location = new System.Drawing.Point(0, 0);
+            this.panel73.Name = "panel73";
+            this.panel73.Size = new System.Drawing.Size(919, 44);
+            this.panel73.TabIndex = 8;
+            // 
+            // label55
+            // 
+            this.label55.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
+            this.label55.Location = new System.Drawing.Point(103, 18);
+            this.label55.Name = "label55";
+            this.label55.Size = new System.Drawing.Size(659, 15);
+            this.label55.TabIndex = 93;
+            this.label55.Text = "Automatically install, reference and update for FFMPEG tools used by the software" +
+    ".";
+            this.label55.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label78
+            // 
+            this.label78.BackColor = System.Drawing.Color.Transparent;
+            this.label78.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label78.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label78.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
+            this.label78.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
+            this.label78.Location = new System.Drawing.Point(22, 0);
+            this.label78.Name = "label78";
+            this.label78.Size = new System.Drawing.Size(897, 44);
+            this.label78.TabIndex = 7;
+            this.label78.Text = "Updates";
+            this.label78.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel74
+            // 
+            this.panel74.BackColor = System.Drawing.Color.White;
+            this.panel74.Controls.Add(this.groupBox4);
+            this.panel74.Controls.Add(this.panel75);
+            this.panel74.Location = new System.Drawing.Point(27, 171);
+            this.panel74.Name = "panel74";
+            this.panel74.Size = new System.Drawing.Size(882, 125);
+            this.panel74.TabIndex = 2;
+            // 
+            // groupBox4
+            // 
+            this.groupBox4.Controls.Add(this.panel72);
+            this.groupBox4.Controls.Add(this.panel91);
+            this.groupBox4.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.groupBox4.Location = new System.Drawing.Point(9, 44);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(864, 72);
+            this.groupBox4.TabIndex = 55;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "FFMPEG";
+            // 
+            // panel72
+            // 
+            this.panel72.Controls.Add(this.panel89);
+            this.panel72.Controls.Add(this.panel90);
+            this.panel72.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel72.Location = new System.Drawing.Point(3, 44);
+            this.panel72.Name = "panel72";
+            this.panel72.Size = new System.Drawing.Size(858, 26);
+            this.panel72.TabIndex = 1;
+            // 
+            // panel89
+            // 
+            this.panel89.Controls.Add(this.Update_DownloadButton);
+            this.panel89.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel89.Location = new System.Drawing.Point(562, 0);
+            this.panel89.Name = "panel89";
+            this.panel89.Size = new System.Drawing.Size(296, 26);
+            this.panel89.TabIndex = 1;
+            // 
+            // Update_DownloadButton
+            // 
+            this.Update_DownloadButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.Update_DownloadButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Update_DownloadButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(191)))), ((int)(((byte)(107)))));
+            this.Update_DownloadButton.FlatAppearance.BorderSize = 2;
+            this.Update_DownloadButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Update_DownloadButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.Update_DownloadButton.Location = new System.Drawing.Point(0, 0);
+            this.Update_DownloadButton.Name = "Update_DownloadButton";
+            this.Update_DownloadButton.Size = new System.Drawing.Size(296, 26);
+            this.Update_DownloadButton.TabIndex = 71;
+            this.Update_DownloadButton.Text = "Loading...";
+            this.toolTip.SetToolTip(this.Update_DownloadButton, "Automatically update ffmpeg on your system");
+            this.Update_DownloadButton.UseVisualStyleBackColor = false;
+            this.Update_DownloadButton.Click += new System.EventHandler(this.Update_DownloadButton_Click);
+            // 
+            // panel90
+            // 
+            this.panel90.Controls.Add(this.Update_LatestUpdateLabel);
+            this.panel90.Controls.Add(this.label24);
+            this.panel90.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel90.Location = new System.Drawing.Point(0, 0);
+            this.panel90.Name = "panel90";
+            this.panel90.Size = new System.Drawing.Size(295, 26);
+            this.panel90.TabIndex = 0;
+            // 
+            // Update_LatestUpdateLabel
+            // 
+            this.Update_LatestUpdateLabel.Dock = System.Windows.Forms.DockStyle.Left;
+            this.Update_LatestUpdateLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.Update_LatestUpdateLabel.Location = new System.Drawing.Point(72, 0);
+            this.Update_LatestUpdateLabel.Name = "Update_LatestUpdateLabel";
+            this.Update_LatestUpdateLabel.Size = new System.Drawing.Size(484, 26);
+            this.Update_LatestUpdateLabel.TabIndex = 2;
+            this.Update_LatestUpdateLabel.Text = "-";
+            this.Update_LatestUpdateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label24
+            // 
+            this.label24.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label24.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label24.Location = new System.Drawing.Point(0, 0);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(72, 26);
+            this.label24.TabIndex = 1;
+            this.label24.Text = "Latest Update:";
+            this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel91
+            // 
+            this.panel91.Controls.Add(this.panel92);
+            this.panel91.Controls.Add(this.panel93);
+            this.panel91.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel91.Location = new System.Drawing.Point(3, 19);
+            this.panel91.Name = "panel91";
+            this.panel91.Size = new System.Drawing.Size(858, 25);
+            this.panel91.TabIndex = 0;
+            // 
+            // panel92
+            // 
+            this.panel92.Controls.Add(this.Update_OnlineVerLabel);
+            this.panel92.Controls.Add(this.label35);
+            this.panel92.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel92.Location = new System.Drawing.Point(562, 0);
+            this.panel92.Name = "panel92";
+            this.panel92.Size = new System.Drawing.Size(296, 25);
+            this.panel92.TabIndex = 1;
+            // 
+            // Update_OnlineVerLabel
+            // 
+            this.Update_OnlineVerLabel.Dock = System.Windows.Forms.DockStyle.Left;
+            this.Update_OnlineVerLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.Update_OnlineVerLabel.Location = new System.Drawing.Point(107, 0);
+            this.Update_OnlineVerLabel.Name = "Update_OnlineVerLabel";
+            this.Update_OnlineVerLabel.Size = new System.Drawing.Size(190, 25);
+            this.Update_OnlineVerLabel.TabIndex = 2;
+            this.Update_OnlineVerLabel.Text = "-";
+            this.Update_OnlineVerLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label35
+            // 
+            this.label35.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label35.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label35.Location = new System.Drawing.Point(0, 0);
+            this.label35.Name = "label35";
+            this.label35.Size = new System.Drawing.Size(107, 25);
+            this.label35.TabIndex = 1;
+            this.label35.Text = "Online FFmpeg Version:";
+            this.label35.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel93
+            // 
+            this.panel93.Controls.Add(this.Update_InstalledVersionLabel);
+            this.panel93.Controls.Add(this.label37);
+            this.panel93.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel93.Location = new System.Drawing.Point(0, 0);
+            this.panel93.Name = "panel93";
+            this.panel93.Size = new System.Drawing.Size(295, 25);
+            this.panel93.TabIndex = 0;
+            // 
+            // Update_InstalledVersionLabel
+            // 
+            this.Update_InstalledVersionLabel.Dock = System.Windows.Forms.DockStyle.Left;
+            this.Update_InstalledVersionLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.Update_InstalledVersionLabel.Location = new System.Drawing.Point(118, 0);
+            this.Update_InstalledVersionLabel.Name = "Update_InstalledVersionLabel";
+            this.Update_InstalledVersionLabel.Size = new System.Drawing.Size(438, 25);
+            this.Update_InstalledVersionLabel.TabIndex = 1;
+            this.Update_InstalledVersionLabel.Text = "-";
+            this.Update_InstalledVersionLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label37
+            // 
+            this.label37.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label37.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label37.Location = new System.Drawing.Point(0, 0);
+            this.label37.Name = "label37";
+            this.label37.Size = new System.Drawing.Size(118, 25);
+            this.label37.TabIndex = 0;
+            this.label37.Text = "Installed FFmpeg Version:";
+            this.label37.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel75
+            // 
+            this.panel75.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel75.Controls.Add(this.label79);
+            this.panel75.Controls.Add(this.panel76);
+            this.panel75.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel75.Location = new System.Drawing.Point(0, 0);
+            this.panel75.Name = "panel75";
+            this.panel75.Size = new System.Drawing.Size(882, 38);
+            this.panel75.TabIndex = 3;
+            // 
+            // label79
+            // 
+            this.label79.BackColor = System.Drawing.Color.Transparent;
+            this.label79.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label79.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label79.Font = new System.Drawing.Font("Bahnschrift Condensed", 14F);
+            this.label79.ForeColor = System.Drawing.Color.White;
+            this.label79.Location = new System.Drawing.Point(55, 0);
+            this.label79.Name = "label79";
+            this.label79.Size = new System.Drawing.Size(447, 38);
+            this.label79.TabIndex = 6;
+            this.label79.Text = "Installed Information";
+            this.label79.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel76
+            // 
+            this.panel76.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel76.Location = new System.Drawing.Point(0, 0);
+            this.panel76.Name = "panel76";
+            this.panel76.Size = new System.Drawing.Size(55, 38);
+            this.panel76.TabIndex = 0;
+            // 
+            // panel77
+            // 
+            this.panel77.Location = new System.Drawing.Point(719, 495);
+            this.panel77.Name = "panel77";
+            this.panel77.Size = new System.Drawing.Size(200, 73);
+            this.panel77.TabIndex = 1;
             // 
             // EncoderMainPanel
             // 
@@ -1124,6 +1074,7 @@
             this.panel6.Controls.Add(this.Encoder_ProgressBar);
             this.panel6.Controls.Add(this.Encoder_OutputFolderTextBox);
             this.panel6.Controls.Add(this.Encoder_StartEncodingProcessButton);
+            this.panel6.Controls.Add(this.Encoder_ViewCommandButton);
             this.panel6.Controls.Add(this.panel9);
             this.panel6.Location = new System.Drawing.Point(27, 377);
             this.panel6.Name = "panel6";
@@ -1179,7 +1130,7 @@
             // 
             this.Encoder_ProgressBar.Location = new System.Drawing.Point(6, 75);
             this.Encoder_ProgressBar.Name = "Encoder_ProgressBar";
-            this.Encoder_ProgressBar.Size = new System.Drawing.Size(762, 20);
+            this.Encoder_ProgressBar.Size = new System.Drawing.Size(647, 20);
             this.Encoder_ProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
             this.Encoder_ProgressBar.TabIndex = 24;
             this.toolTip.SetToolTip(this.Encoder_ProgressBar, "Total progress indicator");
@@ -1208,6 +1159,19 @@
             this.toolTip.SetToolTip(this.Encoder_StartEncodingProcessButton, "Start processing the encoding list");
             this.Encoder_StartEncodingProcessButton.UseVisualStyleBackColor = false;
             this.Encoder_StartEncodingProcessButton.Click += new System.EventHandler(this.Encoder_StartEncodingProcessButton_Click);
+            // 
+            // Encoder_ViewCommandButton
+            // 
+            this.Encoder_ViewCommandButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(99, 172, 229);
+            this.Encoder_ViewCommandButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Encoder_ViewCommandButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.Encoder_ViewCommandButton.Location = new System.Drawing.Point(659, 73);
+            this.Encoder_ViewCommandButton.Name = "Encoder_ViewCommandButton";
+            this.Encoder_ViewCommandButton.Size = new System.Drawing.Size(109, 23);
+            this.Encoder_ViewCommandButton.TabIndex = 25;
+            this.Encoder_ViewCommandButton.Text = "View Command";
+            this.toolTip.SetToolTip(this.Encoder_ViewCommandButton, "Opens the selected file's FFmpeg arguments in the Arguments tab.");
+            this.Encoder_ViewCommandButton.Click += new System.EventHandler(this.Encoder_ViewCommandButton_Click);
             // 
             // panel9
             // 
@@ -1294,7 +1258,7 @@
             this.Encoder_FilesList.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
             listViewItem2});
             this.Encoder_FilesList.Location = new System.Drawing.Point(6, 95);
-            this.Encoder_FilesList.MultiSelect = false;
+            this.Encoder_FilesList.MultiSelect = true;
             this.Encoder_FilesList.Name = "Encoder_FilesList";
             this.Encoder_FilesList.Size = new System.Drawing.Size(870, 213);
             this.Encoder_FilesList.TabIndex = 43;
@@ -1302,7 +1266,7 @@
             this.Encoder_FilesList.View = System.Windows.Forms.View.Details;
             this.Encoder_FilesList.DragDrop += new System.Windows.Forms.DragEventHandler(this.Encoder_FilesList_DragDrop);
             this.Encoder_FilesList.DragEnter += new System.Windows.Forms.DragEventHandler(this.Encoder_FilesList_DragEnter);
-            this.Encoder_FilesList.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Encoder_FilesList_KeyDown);
+            this.Encoder_FilesList.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MediaList_KeyDown);
             // 
             // ColumnHeader1
             // 
@@ -1376,6 +1340,7 @@
             this.Encoder_ExtensionBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_ExtensionBox.TabIndex = 38;
             this.toolTip.SetToolTip(this.Encoder_ExtensionBox, "Set a prefered output extension");
+            this.Encoder_ExtensionBox.SelectedIndexChanged += new System.EventHandler(this.Encoder_ExtensionBox_SelectedIndexChanged);
             // 
             // label6
             // 
@@ -1568,936 +1533,6 @@
             this.Encoder_HideConsoleToggle.Text = "Hide Console";
             this.toolTip.SetToolTip(this.Encoder_HideConsoleToggle, "Set ffmpeg window hidden or visible");
             this.Encoder_HideConsoleToggle.UseVisualStyleBackColor = true;
-            // 
-            // NormalizeAudioMainPanel
-            // 
-            this.NormalizeAudioMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_HideConsoleCheckbox);
-            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_ListView);
-            this.NormalizeAudioMainPanel.Controls.Add(this.panel102);
-            this.NormalizeAudioMainPanel.Controls.Add(this.panel103);
-            this.NormalizeAudioMainPanel.Controls.Add(this.panel106);
-            this.NormalizeAudioMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.NormalizeAudioMainPanel.Location = new System.Drawing.Point(0, 0);
-            this.NormalizeAudioMainPanel.Name = "NormalizeAudioMainPanel";
-            this.NormalizeAudioMainPanel.Size = new System.Drawing.Size(919, 495);
-            this.NormalizeAudioMainPanel.TabIndex = 6;
-            // 
-            // NormalizeAudio_HideConsoleCheckbox
-            // 
-            this.NormalizeAudio_HideConsoleCheckbox.AutoSize = true;
-            this.NormalizeAudio_HideConsoleCheckbox.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.NormalizeAudio_HideConsoleCheckbox.Location = new System.Drawing.Point(27, 46);
-            this.NormalizeAudio_HideConsoleCheckbox.Name = "NormalizeAudio_HideConsoleCheckbox";
-            this.NormalizeAudio_HideConsoleCheckbox.Size = new System.Drawing.Size(82, 16);
-            this.NormalizeAudio_HideConsoleCheckbox.TabIndex = 89;
-            this.NormalizeAudio_HideConsoleCheckbox.Text = "Hide Console";
-            this.NormalizeAudio_HideConsoleCheckbox.UseVisualStyleBackColor = true;
-            // 
-            // NormalizeAudio_ListView
-            // 
-            this.NormalizeAudio_ListView.AllowDrop = true;
-            this.NormalizeAudio_ListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader3,
-            this.columnHeader4});
-            this.NormalizeAudio_ListView.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.NormalizeAudio_ListView.FullRowSelect = true;
-            this.NormalizeAudio_ListView.GridLines = true;
-            this.NormalizeAudio_ListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.NormalizeAudio_ListView.HideSelection = false;
-            this.NormalizeAudio_ListView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
-            listViewItem3});
-            this.NormalizeAudio_ListView.Location = new System.Drawing.Point(27, 68);
-            this.NormalizeAudio_ListView.MultiSelect = false;
-            this.NormalizeAudio_ListView.Name = "NormalizeAudio_ListView";
-            this.NormalizeAudio_ListView.Size = new System.Drawing.Size(882, 303);
-            this.NormalizeAudio_ListView.TabIndex = 43;
-            this.NormalizeAudio_ListView.UseCompatibleStateImageBehavior = false;
-            this.NormalizeAudio_ListView.View = System.Windows.Forms.View.Details;
-            this.NormalizeAudio_ListView.DragDrop += new System.Windows.Forms.DragEventHandler(this.NormalizeAudio_ListView_DragDrop);
-            this.NormalizeAudio_ListView.DragEnter += new System.Windows.Forms.DragEventHandler(this.NormalizeAudio_ListView_DragEnter);
-            this.NormalizeAudio_ListView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.NormalizeAudio_ListView_KeyDown);
-            // 
-            // columnHeader3
-            // 
-            this.columnHeader3.Text = "File";
-            this.columnHeader3.Width = 765;
-            // 
-            // columnHeader4
-            // 
-            this.columnHeader4.Text = "Status";
-            this.columnHeader4.Width = 80;
-            // 
-            // panel102
-            // 
-            this.panel102.Controls.Add(this.label43);
-            this.panel102.Controls.Add(this.label8);
-            this.panel102.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel102.Location = new System.Drawing.Point(0, 0);
-            this.panel102.Name = "panel102";
-            this.panel102.Size = new System.Drawing.Size(919, 44);
-            this.panel102.TabIndex = 8;
-            // 
-            // label43
-            // 
-            this.label43.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
-            this.label43.Location = new System.Drawing.Point(192, 18);
-            this.label43.Name = "label43";
-            this.label43.Size = new System.Drawing.Size(679, 15);
-            this.label43.TabIndex = 89;
-            this.label43.Text = "If you have multiple audio clips or videos with varying volume levels, you can us" +
-    "e this feature to normalize the audio and achieve a more consistent sound. (-23 " +
-    "LUFS)\r\n";
-            this.label43.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label8
-            // 
-            this.label8.BackColor = System.Drawing.Color.Transparent;
-            this.label8.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label8.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label8.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
-            this.label8.Location = new System.Drawing.Point(22, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(897, 44);
-            this.label8.TabIndex = 7;
-            this.label8.Text = "NORMALIZE AUDIO";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel103
-            // 
-            this.panel103.BackColor = System.Drawing.Color.White;
-            this.panel103.Controls.Add(this.NormalizeAudio_ResetDefaultButton);
-            this.panel103.Controls.Add(this.NormalizeAudio_OpenOutputDirectory);
-            this.panel103.Controls.Add(this.NormalizeAudio_SetOutputButton);
-            this.panel103.Controls.Add(this.NormalizeAudio_Progressbar);
-            this.panel103.Controls.Add(this.NormalizeAudio_OutputDirectory);
-            this.panel103.Controls.Add(this.NormalizeAudio_StartNormalizingAudioButton);
-            this.panel103.Controls.Add(this.panel104);
-            this.panel103.Location = new System.Drawing.Point(27, 377);
-            this.panel103.Name = "panel103";
-            this.panel103.Size = new System.Drawing.Size(882, 106);
-            this.panel103.TabIndex = 2;
-            // 
-            // NormalizeAudio_ResetDefaultButton
-            // 
-            this.NormalizeAudio_ResetDefaultButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudio_ResetDefaultButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.NormalizeAudio_ResetDefaultButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NormalizeAudio_ResetDefaultButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.NormalizeAudio_ResetDefaultButton.Location = new System.Drawing.Point(737, 44);
-            this.NormalizeAudio_ResetDefaultButton.Name = "NormalizeAudio_ResetDefaultButton";
-            this.NormalizeAudio_ResetDefaultButton.Size = new System.Drawing.Size(19, 23);
-            this.NormalizeAudio_ResetDefaultButton.TabIndex = 60;
-            this.NormalizeAudio_ResetDefaultButton.Text = "✓";
-            this.toolTip.SetToolTip(this.NormalizeAudio_ResetDefaultButton, "Reset to default output folder");
-            this.NormalizeAudio_ResetDefaultButton.UseVisualStyleBackColor = false;
-            this.NormalizeAudio_ResetDefaultButton.Click += new System.EventHandler(this.NormalizeAudio_ResetDefaultButton_Click);
-            // 
-            // NormalizeAudio_OpenOutputDirectory
-            // 
-            this.NormalizeAudio_OpenOutputDirectory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudio_OpenOutputDirectory.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.NormalizeAudio_OpenOutputDirectory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NormalizeAudio_OpenOutputDirectory.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.NormalizeAudio_OpenOutputDirectory.Location = new System.Drawing.Point(713, 44);
-            this.NormalizeAudio_OpenOutputDirectory.Name = "NormalizeAudio_OpenOutputDirectory";
-            this.NormalizeAudio_OpenOutputDirectory.Size = new System.Drawing.Size(19, 23);
-            this.NormalizeAudio_OpenOutputDirectory.TabIndex = 61;
-            this.NormalizeAudio_OpenOutputDirectory.Text = "▶";
-            this.toolTip.SetToolTip(this.NormalizeAudio_OpenOutputDirectory, "Open output folder");
-            this.NormalizeAudio_OpenOutputDirectory.UseVisualStyleBackColor = false;
-            this.NormalizeAudio_OpenOutputDirectory.Click += new System.EventHandler(this.NormalizeAudio_OpenOutputDirectory_Click);
-            // 
-            // NormalizeAudio_SetOutputButton
-            // 
-            this.NormalizeAudio_SetOutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudio_SetOutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.NormalizeAudio_SetOutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NormalizeAudio_SetOutputButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.NormalizeAudio_SetOutputButton.Location = new System.Drawing.Point(762, 44);
-            this.NormalizeAudio_SetOutputButton.Name = "NormalizeAudio_SetOutputButton";
-            this.NormalizeAudio_SetOutputButton.Size = new System.Drawing.Size(117, 23);
-            this.NormalizeAudio_SetOutputButton.TabIndex = 25;
-            this.NormalizeAudio_SetOutputButton.Text = "Set Output Folder";
-            this.toolTip.SetToolTip(this.NormalizeAudio_SetOutputButton, "Change output folder");
-            this.NormalizeAudio_SetOutputButton.UseVisualStyleBackColor = false;
-            this.NormalizeAudio_SetOutputButton.Click += new System.EventHandler(this.NormalizeAudio_SetOutputButton_Click);
-            // 
-            // NormalizeAudio_Progressbar
-            // 
-            this.NormalizeAudio_Progressbar.Location = new System.Drawing.Point(6, 75);
-            this.NormalizeAudio_Progressbar.Name = "NormalizeAudio_Progressbar";
-            this.NormalizeAudio_Progressbar.Size = new System.Drawing.Size(762, 20);
-            this.NormalizeAudio_Progressbar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.NormalizeAudio_Progressbar.TabIndex = 24;
-            this.toolTip.SetToolTip(this.NormalizeAudio_Progressbar, "Total progress indicator");
-            // 
-            // NormalizeAudio_OutputDirectory
-            // 
-            this.NormalizeAudio_OutputDirectory.Enabled = false;
-            this.NormalizeAudio_OutputDirectory.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.NormalizeAudio_OutputDirectory.Location = new System.Drawing.Point(6, 45);
-            this.NormalizeAudio_OutputDirectory.Name = "NormalizeAudio_OutputDirectory";
-            this.NormalizeAudio_OutputDirectory.Size = new System.Drawing.Size(701, 23);
-            this.NormalizeAudio_OutputDirectory.TabIndex = 23;
-            this.toolTip.SetToolTip(this.NormalizeAudio_OutputDirectory, "Output folder path");
-            // 
-            // NormalizeAudio_StartNormalizingAudioButton
-            // 
-            this.NormalizeAudio_StartNormalizingAudioButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudio_StartNormalizingAudioButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.NormalizeAudio_StartNormalizingAudioButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NormalizeAudio_StartNormalizingAudioButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.NormalizeAudio_StartNormalizingAudioButton.Location = new System.Drawing.Point(774, 73);
-            this.NormalizeAudio_StartNormalizingAudioButton.Name = "NormalizeAudio_StartNormalizingAudioButton";
-            this.NormalizeAudio_StartNormalizingAudioButton.Size = new System.Drawing.Size(105, 23);
-            this.NormalizeAudio_StartNormalizingAudioButton.TabIndex = 22;
-            this.NormalizeAudio_StartNormalizingAudioButton.Text = "Start Process";
-            this.toolTip.SetToolTip(this.NormalizeAudio_StartNormalizingAudioButton, "Start processing the encoding list");
-            this.NormalizeAudio_StartNormalizingAudioButton.UseVisualStyleBackColor = false;
-            this.NormalizeAudio_StartNormalizingAudioButton.Click += new System.EventHandler(this.NormalizeAudio_StartNormalizingAudioButton_Click);
-            // 
-            // panel104
-            // 
-            this.panel104.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel104.Controls.Add(this.label42);
-            this.panel104.Controls.Add(this.panel105);
-            this.panel104.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel104.Location = new System.Drawing.Point(0, 0);
-            this.panel104.Name = "panel104";
-            this.panel104.Size = new System.Drawing.Size(882, 38);
-            this.panel104.TabIndex = 3;
-            // 
-            // label42
-            // 
-            this.label42.BackColor = System.Drawing.Color.Transparent;
-            this.label42.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label42.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label42.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label42.ForeColor = System.Drawing.Color.White;
-            this.label42.Location = new System.Drawing.Point(55, 0);
-            this.label42.Name = "label42";
-            this.label42.Size = new System.Drawing.Size(447, 38);
-            this.label42.TabIndex = 6;
-            this.label42.Text = "Output";
-            this.label42.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel105
-            // 
-            this.panel105.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel105.Location = new System.Drawing.Point(0, 0);
-            this.panel105.Name = "panel105";
-            this.panel105.Size = new System.Drawing.Size(55, 38);
-            this.panel105.TabIndex = 0;
-            // 
-            // panel106
-            // 
-            this.panel106.Location = new System.Drawing.Point(719, 495);
-            this.panel106.Name = "panel106";
-            this.panel106.Size = new System.Drawing.Size(200, 73);
-            this.panel106.TabIndex = 1;
-            // 
-            // StreamRecorderMainPanel
-            // 
-            this.StreamRecorderMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.StreamRecorderMainPanel.Controls.Add(this.button10);
-            this.StreamRecorderMainPanel.Controls.Add(this.numericUpDown2);
-            this.StreamRecorderMainPanel.Controls.Add(this.checkBox1);
-            this.StreamRecorderMainPanel.Controls.Add(this.panel113);
-            this.StreamRecorderMainPanel.Controls.Add(this.checkBox5);
-            this.StreamRecorderMainPanel.Controls.Add(this.button11);
-            this.StreamRecorderMainPanel.Controls.Add(this.button12);
-            this.StreamRecorderMainPanel.Controls.Add(this.button13);
-            this.StreamRecorderMainPanel.Controls.Add(this.button14);
-            this.StreamRecorderMainPanel.Controls.Add(this.checkBox2);
-            this.StreamRecorderMainPanel.Controls.Add(this.listView1);
-            this.StreamRecorderMainPanel.Controls.Add(this.panel99);
-            this.StreamRecorderMainPanel.Controls.Add(this.panel109);
-            this.StreamRecorderMainPanel.Controls.Add(this.panel112);
-            this.StreamRecorderMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.StreamRecorderMainPanel.Location = new System.Drawing.Point(0, 0);
-            this.StreamRecorderMainPanel.Name = "StreamRecorderMainPanel";
-            this.StreamRecorderMainPanel.Size = new System.Drawing.Size(919, 495);
-            this.StreamRecorderMainPanel.TabIndex = 12;
-            // 
-            // button10
-            // 
-            this.button10.BackColor = System.Drawing.Color.White;
-            this.button10.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button10.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button10.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button10.Location = new System.Drawing.Point(681, 54);
-            this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(117, 24);
-            this.button10.TabIndex = 128;
-            this.button10.Text = "M3U8 Downloader";
-            this.toolTip.SetToolTip(this.button10, "Move selected file to M3U8 downloader");
-            this.button10.UseVisualStyleBackColor = false;
-            // 
-            // numericUpDown2
-            // 
-            this.numericUpDown2.Font = new System.Drawing.Font("Bahnschrift", 8F);
-            this.numericUpDown2.Location = new System.Drawing.Point(486, 57);
-            this.numericUpDown2.Name = "numericUpDown2";
-            this.numericUpDown2.Size = new System.Drawing.Size(60, 20);
-            this.numericUpDown2.TabIndex = 127;
-            this.numericUpDown2.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            // 
-            // checkBox1
-            // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.checkBox1.Location = new System.Drawing.Point(379, 61);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(103, 16);
-            this.checkBox1.TabIndex = 126;
-            this.checkBox1.Text = "Paralell download";
-            this.toolTip.SetToolTip(this.checkBox1, "Hide ffmpeg encoder window from showing");
-            this.checkBox1.UseVisualStyleBackColor = true;
-            // 
-            // panel113
-            // 
-            this.panel113.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel113.Location = new System.Drawing.Point(273, 52);
-            this.panel113.Name = "panel113";
-            this.panel113.Size = new System.Drawing.Size(1, 27);
-            this.panel113.TabIndex = 120;
-            // 
-            // checkBox5
-            // 
-            this.checkBox5.AutoSize = true;
-            this.checkBox5.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.checkBox5.Location = new System.Drawing.Point(555, 63);
-            this.checkBox5.Name = "checkBox5";
-            this.checkBox5.Size = new System.Drawing.Size(82, 16);
-            this.checkBox5.TabIndex = 124;
-            this.checkBox5.Text = "Hide Console";
-            this.toolTip.SetToolTip(this.checkBox5, "Hide ffmpeg encoder window from showing");
-            this.checkBox5.UseVisualStyleBackColor = true;
-            // 
-            // button11
-            // 
-            this.button11.BackColor = System.Drawing.Color.White;
-            this.button11.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button11.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button11.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button11.Location = new System.Drawing.Point(280, 53);
-            this.button11.Name = "button11";
-            this.button11.Size = new System.Drawing.Size(93, 24);
-            this.button11.TabIndex = 125;
-            this.button11.Text = "Clear List";
-            this.toolTip.SetToolTip(this.button11, "Clear the list");
-            this.button11.UseVisualStyleBackColor = false;
-            // 
-            // button12
-            // 
-            this.button12.BackColor = System.Drawing.Color.White;
-            this.button12.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button12.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button12.Location = new System.Drawing.Point(804, 53);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(105, 24);
-            this.button12.TabIndex = 123;
-            this.button12.Text = "Play Selected ▶";
-            this.toolTip.SetToolTip(this.button12, "Play selected HLS/M3U8");
-            this.button12.UseVisualStyleBackColor = false;
-            // 
-            // button13
-            // 
-            this.button13.BackColor = System.Drawing.Color.White;
-            this.button13.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.button13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button13.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button13.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button13.Location = new System.Drawing.Point(150, 53);
-            this.button13.Name = "button13";
-            this.button13.Size = new System.Drawing.Size(117, 24);
-            this.button13.TabIndex = 122;
-            this.button13.Text = "Remove Selected";
-            this.toolTip.SetToolTip(this.button13, "Remove selected item from the list");
-            this.button13.UseVisualStyleBackColor = false;
-            // 
-            // button14
-            // 
-            this.button14.BackColor = System.Drawing.Color.White;
-            this.button14.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button14.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button14.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button14.Location = new System.Drawing.Point(27, 53);
-            this.button14.Name = "button14";
-            this.button14.Size = new System.Drawing.Size(117, 24);
-            this.button14.TabIndex = 121;
-            this.button14.Text = "Add HLS/M3U8 URL";
-            this.toolTip.SetToolTip(this.button14, "Manually add HLS/M3U8 information");
-            this.button14.UseVisualStyleBackColor = false;
-            // 
-            // checkBox2
-            // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.checkBox2.Location = new System.Drawing.Point(555, 48);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(111, 16);
-            this.checkBox2.TabIndex = 110;
-            this.checkBox2.Text = "Segment  download";
-            this.toolTip.SetToolTip(this.checkBox2, "Set ffmpeg window hidden or visible");
-            this.checkBox2.UseVisualStyleBackColor = true;
-            // 
-            // listView1
-            // 
-            this.listView1.AllowDrop = true;
-            this.listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader5,
-            this.columnHeader6,
-            this.columnHeader13});
-            this.listView1.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.listView1.FullRowSelect = true;
-            this.listView1.GridLines = true;
-            this.listView1.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.listView1.HideSelection = false;
-            this.listView1.Location = new System.Drawing.Point(27, 85);
-            this.listView1.MultiSelect = false;
-            this.listView1.Name = "listView1";
-            this.listView1.Size = new System.Drawing.Size(882, 286);
-            this.listView1.TabIndex = 112;
-            this.listView1.UseCompatibleStateImageBehavior = false;
-            this.listView1.View = System.Windows.Forms.View.Details;
-            // 
-            // columnHeader5
-            // 
-            this.columnHeader5.Text = "Name";
-            this.columnHeader5.Width = 130;
-            // 
-            // columnHeader6
-            // 
-            this.columnHeader6.Text = "URL";
-            this.columnHeader6.Width = 655;
-            // 
-            // columnHeader13
-            // 
-            this.columnHeader13.Text = "Status";
-            this.columnHeader13.Width = 70;
-            // 
-            // panel99
-            // 
-            this.panel99.Controls.Add(this.label57);
-            this.panel99.Controls.Add(this.label58);
-            this.panel99.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel99.Location = new System.Drawing.Point(0, 0);
-            this.panel99.Name = "panel99";
-            this.panel99.Size = new System.Drawing.Size(919, 44);
-            this.panel99.TabIndex = 8;
-            // 
-            // label57
-            // 
-            this.label57.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
-            this.label57.Location = new System.Drawing.Point(207, 18);
-            this.label57.Name = "label57";
-            this.label57.Size = new System.Drawing.Size(664, 15);
-            this.label57.TabIndex = 89;
-            this.label57.Text = "Record livestreams using M3U8 or HLS streams.";
-            this.label57.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label58
-            // 
-            this.label58.BackColor = System.Drawing.Color.Transparent;
-            this.label58.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label58.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label58.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
-            this.label58.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
-            this.label58.Location = new System.Drawing.Point(22, 0);
-            this.label58.Name = "label58";
-            this.label58.Size = new System.Drawing.Size(897, 44);
-            this.label58.TabIndex = 7;
-            this.label58.Text = "STREAM RECORDER";
-            this.label58.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel109
-            // 
-            this.panel109.BackColor = System.Drawing.Color.White;
-            this.panel109.Controls.Add(this.button5);
-            this.panel109.Controls.Add(this.button6);
-            this.panel109.Controls.Add(this.button7);
-            this.panel109.Controls.Add(this.progressBar1);
-            this.panel109.Controls.Add(this.textBox1);
-            this.panel109.Controls.Add(this.button8);
-            this.panel109.Controls.Add(this.panel110);
-            this.panel109.Location = new System.Drawing.Point(27, 377);
-            this.panel109.Name = "panel109";
-            this.panel109.Size = new System.Drawing.Size(882, 106);
-            this.panel109.TabIndex = 2;
-            // 
-            // button5
-            // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.button5.Location = new System.Drawing.Point(737, 44);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(19, 23);
-            this.button5.TabIndex = 60;
-            this.button5.Text = "✓";
-            this.toolTip.SetToolTip(this.button5, "Reset to default output folder");
-            this.button5.UseVisualStyleBackColor = false;
-            // 
-            // button6
-            // 
-            this.button6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button6.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button6.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.button6.Location = new System.Drawing.Point(713, 44);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(19, 23);
-            this.button6.TabIndex = 61;
-            this.button6.Text = "▶";
-            this.toolTip.SetToolTip(this.button6, "Open output folder");
-            this.button6.UseVisualStyleBackColor = false;
-            // 
-            // button7
-            // 
-            this.button7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button7.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button7.Location = new System.Drawing.Point(762, 44);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(117, 23);
-            this.button7.TabIndex = 25;
-            this.button7.Text = "Set Output Folder";
-            this.toolTip.SetToolTip(this.button7, "Change output folder");
-            this.button7.UseVisualStyleBackColor = false;
-            // 
-            // progressBar1
-            // 
-            this.progressBar1.Location = new System.Drawing.Point(6, 75);
-            this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(762, 20);
-            this.progressBar1.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.progressBar1.TabIndex = 24;
-            this.toolTip.SetToolTip(this.progressBar1, "Total progress indicator");
-            // 
-            // textBox1
-            // 
-            this.textBox1.Enabled = false;
-            this.textBox1.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.textBox1.Location = new System.Drawing.Point(6, 45);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(701, 23);
-            this.textBox1.TabIndex = 23;
-            this.toolTip.SetToolTip(this.textBox1, "Output folder path");
-            // 
-            // button8
-            // 
-            this.button8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button8.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button8.Location = new System.Drawing.Point(774, 73);
-            this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(105, 23);
-            this.button8.TabIndex = 22;
-            this.button8.Text = "Start Process";
-            this.toolTip.SetToolTip(this.button8, "Start processing the encoding list");
-            this.button8.UseVisualStyleBackColor = false;
-            // 
-            // panel110
-            // 
-            this.panel110.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel110.Controls.Add(this.label59);
-            this.panel110.Controls.Add(this.panel111);
-            this.panel110.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel110.Location = new System.Drawing.Point(0, 0);
-            this.panel110.Name = "panel110";
-            this.panel110.Size = new System.Drawing.Size(882, 38);
-            this.panel110.TabIndex = 3;
-            // 
-            // label59
-            // 
-            this.label59.BackColor = System.Drawing.Color.Transparent;
-            this.label59.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label59.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label59.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label59.ForeColor = System.Drawing.Color.White;
-            this.label59.Location = new System.Drawing.Point(55, 0);
-            this.label59.Name = "label59";
-            this.label59.Size = new System.Drawing.Size(447, 38);
-            this.label59.TabIndex = 6;
-            this.label59.Text = "Output";
-            this.label59.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel111
-            // 
-            this.panel111.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel111.Location = new System.Drawing.Point(0, 0);
-            this.panel111.Name = "panel111";
-            this.panel111.Size = new System.Drawing.Size(55, 38);
-            this.panel111.TabIndex = 0;
-            // 
-            // panel112
-            // 
-            this.panel112.Location = new System.Drawing.Point(719, 495);
-            this.panel112.Name = "panel112";
-            this.panel112.Size = new System.Drawing.Size(200, 73);
-            this.panel112.TabIndex = 1;
-            // 
-            // M3U8MainPanel
-            // 
-            this.M3U8MainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.M3U8MainPanel.Controls.Add(this.button4);
-            this.M3U8MainPanel.Controls.Add(this.M3U8_NumDownloadsAsync);
-            this.M3U8MainPanel.Controls.Add(this.M3U8_MultiDownload_CheckBox);
-            this.M3U8MainPanel.Controls.Add(this.panel98);
-            this.M3U8MainPanel.Controls.Add(this.M3U8_HideConsoleCheckbox);
-            this.M3U8MainPanel.Controls.Add(this.M3U8_button_clear);
-            this.M3U8MainPanel.Controls.Add(this.M3U8_PlayButton);
-            this.M3U8MainPanel.Controls.Add(this.M3U8_RemoveM3U8Button);
-            this.M3U8MainPanel.Controls.Add(this.M3U8_AddM3U8Button);
-            this.M3U8MainPanel.Controls.Add(this.M3U8_listView);
-            this.M3U8MainPanel.Controls.Add(this.panel49);
-            this.M3U8MainPanel.Controls.Add(this.panel50);
-            this.M3U8MainPanel.Controls.Add(this.panel53);
-            this.M3U8MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.M3U8MainPanel.Location = new System.Drawing.Point(0, 0);
-            this.M3U8MainPanel.Name = "M3U8MainPanel";
-            this.M3U8MainPanel.Size = new System.Drawing.Size(919, 495);
-            this.M3U8MainPanel.TabIndex = 8;
-            // 
-            // button4
-            // 
-            this.button4.BackColor = System.Drawing.Color.White;
-            this.button4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button4.Location = new System.Drawing.Point(691, 48);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(107, 24);
-            this.button4.TabIndex = 83;
-            this.button4.Text = "Stream Recorder";
-            this.toolTip.SetToolTip(this.button4, "Move selected file to Stream Recorder");
-            this.button4.UseVisualStyleBackColor = false;
-            // 
-            // M3U8_NumDownloadsAsync
-            // 
-            this.M3U8_NumDownloadsAsync.Font = new System.Drawing.Font("Bahnschrift", 8F);
-            this.M3U8_NumDownloadsAsync.Location = new System.Drawing.Point(486, 51);
-            this.M3U8_NumDownloadsAsync.Name = "M3U8_NumDownloadsAsync";
-            this.M3U8_NumDownloadsAsync.Size = new System.Drawing.Size(60, 20);
-            this.M3U8_NumDownloadsAsync.TabIndex = 82;
-            this.M3U8_NumDownloadsAsync.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            // 
-            // M3U8_MultiDownload_CheckBox
-            // 
-            this.M3U8_MultiDownload_CheckBox.AutoSize = true;
-            this.M3U8_MultiDownload_CheckBox.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.M3U8_MultiDownload_CheckBox.Location = new System.Drawing.Point(379, 55);
-            this.M3U8_MultiDownload_CheckBox.Name = "M3U8_MultiDownload_CheckBox";
-            this.M3U8_MultiDownload_CheckBox.Size = new System.Drawing.Size(103, 16);
-            this.M3U8_MultiDownload_CheckBox.TabIndex = 81;
-            this.M3U8_MultiDownload_CheckBox.Text = "Paralell download";
-            this.toolTip.SetToolTip(this.M3U8_MultiDownload_CheckBox, "Hide ffmpeg encoder window from showing");
-            this.M3U8_MultiDownload_CheckBox.UseVisualStyleBackColor = true;
-            this.M3U8_MultiDownload_CheckBox.CheckedChanged += new System.EventHandler(this.M3U8_MultiDownload_CheckBox_CheckedChanged);
-            // 
-            // panel98
-            // 
-            this.panel98.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel98.Location = new System.Drawing.Point(273, 46);
-            this.panel98.Name = "panel98";
-            this.panel98.Size = new System.Drawing.Size(1, 27);
-            this.panel98.TabIndex = 8;
-            // 
-            // M3U8_HideConsoleCheckbox
-            // 
-            this.M3U8_HideConsoleCheckbox.AutoSize = true;
-            this.M3U8_HideConsoleCheckbox.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.M3U8_HideConsoleCheckbox.Location = new System.Drawing.Point(551, 55);
-            this.M3U8_HideConsoleCheckbox.Name = "M3U8_HideConsoleCheckbox";
-            this.M3U8_HideConsoleCheckbox.Size = new System.Drawing.Size(82, 16);
-            this.M3U8_HideConsoleCheckbox.TabIndex = 80;
-            this.M3U8_HideConsoleCheckbox.Text = "Hide Console";
-            this.toolTip.SetToolTip(this.M3U8_HideConsoleCheckbox, "Hide ffmpeg encoder window from showing");
-            this.M3U8_HideConsoleCheckbox.UseVisualStyleBackColor = true;
-            // 
-            // M3U8_button_clear
-            // 
-            this.M3U8_button_clear.BackColor = System.Drawing.Color.White;
-            this.M3U8_button_clear.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.M3U8_button_clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.M3U8_button_clear.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.M3U8_button_clear.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.M3U8_button_clear.Location = new System.Drawing.Point(280, 47);
-            this.M3U8_button_clear.Name = "M3U8_button_clear";
-            this.M3U8_button_clear.Size = new System.Drawing.Size(93, 24);
-            this.M3U8_button_clear.TabIndex = 80;
-            this.M3U8_button_clear.Text = "Clear List";
-            this.toolTip.SetToolTip(this.M3U8_button_clear, "Clear the list");
-            this.M3U8_button_clear.UseVisualStyleBackColor = false;
-            this.M3U8_button_clear.Click += new System.EventHandler(this.M3U8_button_clear_Click);
-            // 
-            // M3U8_PlayButton
-            // 
-            this.M3U8_PlayButton.BackColor = System.Drawing.Color.White;
-            this.M3U8_PlayButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.M3U8_PlayButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.M3U8_PlayButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.M3U8_PlayButton.Location = new System.Drawing.Point(804, 47);
-            this.M3U8_PlayButton.Name = "M3U8_PlayButton";
-            this.M3U8_PlayButton.Size = new System.Drawing.Size(105, 24);
-            this.M3U8_PlayButton.TabIndex = 79;
-            this.M3U8_PlayButton.Text = "Play Selected ▶";
-            this.toolTip.SetToolTip(this.M3U8_PlayButton, "Play selected HLS/M3U8");
-            this.M3U8_PlayButton.UseVisualStyleBackColor = false;
-            this.M3U8_PlayButton.Click += new System.EventHandler(this.HLS_PlayButton_Click);
-            // 
-            // M3U8_RemoveM3U8Button
-            // 
-            this.M3U8_RemoveM3U8Button.BackColor = System.Drawing.Color.White;
-            this.M3U8_RemoveM3U8Button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.M3U8_RemoveM3U8Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.M3U8_RemoveM3U8Button.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.M3U8_RemoveM3U8Button.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.M3U8_RemoveM3U8Button.Location = new System.Drawing.Point(150, 47);
-            this.M3U8_RemoveM3U8Button.Name = "M3U8_RemoveM3U8Button";
-            this.M3U8_RemoveM3U8Button.Size = new System.Drawing.Size(117, 24);
-            this.M3U8_RemoveM3U8Button.TabIndex = 72;
-            this.M3U8_RemoveM3U8Button.Text = "Remove Selected";
-            this.toolTip.SetToolTip(this.M3U8_RemoveM3U8Button, "Remove selected item from the list");
-            this.M3U8_RemoveM3U8Button.UseVisualStyleBackColor = false;
-            this.M3U8_RemoveM3U8Button.Click += new System.EventHandler(this.HLS_RemoveHLSButton_Click);
-            // 
-            // M3U8_AddM3U8Button
-            // 
-            this.M3U8_AddM3U8Button.BackColor = System.Drawing.Color.White;
-            this.M3U8_AddM3U8Button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.M3U8_AddM3U8Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.M3U8_AddM3U8Button.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.M3U8_AddM3U8Button.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.M3U8_AddM3U8Button.Location = new System.Drawing.Point(27, 47);
-            this.M3U8_AddM3U8Button.Name = "M3U8_AddM3U8Button";
-            this.M3U8_AddM3U8Button.Size = new System.Drawing.Size(117, 24);
-            this.M3U8_AddM3U8Button.TabIndex = 71;
-            this.M3U8_AddM3U8Button.Text = "Add HLS/M3U8 URL";
-            this.toolTip.SetToolTip(this.M3U8_AddM3U8Button, "Manually add HLS/M3U8 information");
-            this.M3U8_AddM3U8Button.UseVisualStyleBackColor = false;
-            this.M3U8_AddM3U8Button.Click += new System.EventHandler(this.M3U8_AddM3U8Button_Click);
-            // 
-            // M3U8_listView
-            // 
-            this.M3U8_listView.AllowDrop = true;
-            this.M3U8_listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader7,
-            this.columnHeader8,
-            this.columnHeader12});
-            this.M3U8_listView.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.M3U8_listView.FullRowSelect = true;
-            this.M3U8_listView.GridLines = true;
-            this.M3U8_listView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.M3U8_listView.HideSelection = false;
-            this.M3U8_listView.Location = new System.Drawing.Point(27, 77);
-            this.M3U8_listView.MultiSelect = false;
-            this.M3U8_listView.Name = "M3U8_listView";
-            this.M3U8_listView.Size = new System.Drawing.Size(882, 293);
-            this.M3U8_listView.TabIndex = 70;
-            this.M3U8_listView.UseCompatibleStateImageBehavior = false;
-            this.M3U8_listView.View = System.Windows.Forms.View.Details;
-            this.M3U8_listView.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.M3U8_listView_MouseDoubleClick);
-            // 
-            // columnHeader7
-            // 
-            this.columnHeader7.Text = "Name";
-            this.columnHeader7.Width = 130;
-            // 
-            // columnHeader8
-            // 
-            this.columnHeader8.Text = "URL";
-            this.columnHeader8.Width = 655;
-            // 
-            // columnHeader12
-            // 
-            this.columnHeader12.Text = "Status";
-            this.columnHeader12.Width = 70;
-            // 
-            // panel49
-            // 
-            this.panel49.Controls.Add(this.label49);
-            this.panel49.Controls.Add(this.label45);
-            this.panel49.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel49.Location = new System.Drawing.Point(0, 0);
-            this.panel49.Name = "panel49";
-            this.panel49.Size = new System.Drawing.Size(919, 44);
-            this.panel49.TabIndex = 8;
-            // 
-            // label49
-            // 
-            this.label49.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
-            this.label49.Location = new System.Drawing.Point(86, 19);
-            this.label49.Name = "label49";
-            this.label49.Size = new System.Drawing.Size(659, 15);
-            this.label49.TabIndex = 92;
-            this.label49.Text = "Write a M3U8 or HLS network-stream to a local file.";
-            this.label49.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label45
-            // 
-            this.label45.BackColor = System.Drawing.Color.Transparent;
-            this.label45.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label45.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label45.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
-            this.label45.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
-            this.label45.Location = new System.Drawing.Point(22, 0);
-            this.label45.Name = "label45";
-            this.label45.Size = new System.Drawing.Size(897, 44);
-            this.label45.TabIndex = 7;
-            this.label45.Text = "M3U8";
-            this.label45.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel50
-            // 
-            this.panel50.BackColor = System.Drawing.Color.White;
-            this.panel50.Controls.Add(this.M3U8_DefaultOutputButton);
-            this.panel50.Controls.Add(this.M3U8_OpenDirectoryButton);
-            this.panel50.Controls.Add(this.M3U8_OutputButton);
-            this.panel50.Controls.Add(this.M3U8_ProgressBar);
-            this.panel50.Controls.Add(this.M3U8_OutputFolderTextbox);
-            this.panel50.Controls.Add(this.M3U8_StartButton);
-            this.panel50.Controls.Add(this.panel51);
-            this.panel50.Location = new System.Drawing.Point(27, 377);
-            this.panel50.Name = "panel50";
-            this.panel50.Size = new System.Drawing.Size(882, 106);
-            this.panel50.TabIndex = 2;
-            // 
-            // M3U8_DefaultOutputButton
-            // 
-            this.M3U8_DefaultOutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.M3U8_DefaultOutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.M3U8_DefaultOutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.M3U8_DefaultOutputButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.M3U8_DefaultOutputButton.Location = new System.Drawing.Point(738, 44);
-            this.M3U8_DefaultOutputButton.Name = "M3U8_DefaultOutputButton";
-            this.M3U8_DefaultOutputButton.Size = new System.Drawing.Size(19, 23);
-            this.M3U8_DefaultOutputButton.TabIndex = 65;
-            this.M3U8_DefaultOutputButton.Text = "✓";
-            this.toolTip.SetToolTip(this.M3U8_DefaultOutputButton, "Reset to default output folder");
-            this.M3U8_DefaultOutputButton.UseVisualStyleBackColor = false;
-            this.M3U8_DefaultOutputButton.Click += new System.EventHandler(this.M3U8_DefaultOutputButton_Click);
-            // 
-            // M3U8_OpenDirectoryButton
-            // 
-            this.M3U8_OpenDirectoryButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.M3U8_OpenDirectoryButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.M3U8_OpenDirectoryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.M3U8_OpenDirectoryButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.M3U8_OpenDirectoryButton.Location = new System.Drawing.Point(713, 44);
-            this.M3U8_OpenDirectoryButton.Name = "M3U8_OpenDirectoryButton";
-            this.M3U8_OpenDirectoryButton.Size = new System.Drawing.Size(19, 23);
-            this.M3U8_OpenDirectoryButton.TabIndex = 64;
-            this.M3U8_OpenDirectoryButton.Text = "▶";
-            this.toolTip.SetToolTip(this.M3U8_OpenDirectoryButton, "Open output folder");
-            this.M3U8_OpenDirectoryButton.UseVisualStyleBackColor = false;
-            this.M3U8_OpenDirectoryButton.Click += new System.EventHandler(this.M3U8_OpenDirectoryButton_Click);
-            // 
-            // M3U8_OutputButton
-            // 
-            this.M3U8_OutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.M3U8_OutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.M3U8_OutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.M3U8_OutputButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.M3U8_OutputButton.Location = new System.Drawing.Point(763, 44);
-            this.M3U8_OutputButton.Name = "M3U8_OutputButton";
-            this.M3U8_OutputButton.Size = new System.Drawing.Size(116, 23);
-            this.M3U8_OutputButton.TabIndex = 25;
-            this.M3U8_OutputButton.Text = "Set Output Folder";
-            this.toolTip.SetToolTip(this.M3U8_OutputButton, "Change output folder");
-            this.M3U8_OutputButton.UseVisualStyleBackColor = false;
-            this.M3U8_OutputButton.Click += new System.EventHandler(this.M3U8_OutputButton_Click);
-            // 
-            // M3U8_ProgressBar
-            // 
-            this.M3U8_ProgressBar.Location = new System.Drawing.Point(3, 75);
-            this.M3U8_ProgressBar.Name = "M3U8_ProgressBar";
-            this.M3U8_ProgressBar.Size = new System.Drawing.Size(765, 20);
-            this.M3U8_ProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.M3U8_ProgressBar.TabIndex = 24;
-            // 
-            // M3U8_OutputFolderTextbox
-            // 
-            this.M3U8_OutputFolderTextbox.Enabled = false;
-            this.M3U8_OutputFolderTextbox.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.M3U8_OutputFolderTextbox.Location = new System.Drawing.Point(3, 45);
-            this.M3U8_OutputFolderTextbox.Name = "M3U8_OutputFolderTextbox";
-            this.M3U8_OutputFolderTextbox.Size = new System.Drawing.Size(704, 23);
-            this.M3U8_OutputFolderTextbox.TabIndex = 23;
-            // 
-            // M3U8_StartButton
-            // 
-            this.M3U8_StartButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.M3U8_StartButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.M3U8_StartButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.M3U8_StartButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.M3U8_StartButton.Location = new System.Drawing.Point(774, 73);
-            this.M3U8_StartButton.Name = "M3U8_StartButton";
-            this.M3U8_StartButton.Size = new System.Drawing.Size(105, 23);
-            this.M3U8_StartButton.TabIndex = 22;
-            this.M3U8_StartButton.Text = "Start M3U8";
-            this.toolTip.SetToolTip(this.M3U8_StartButton, "Start processing the HLS/M3U8 list");
-            this.M3U8_StartButton.UseVisualStyleBackColor = false;
-            this.M3U8_StartButton.Click += new System.EventHandler(this.M3U8_StartButton_Click);
-            // 
-            // panel51
-            // 
-            this.panel51.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel51.Controls.Add(this.label46);
-            this.panel51.Controls.Add(this.panel52);
-            this.panel51.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel51.Location = new System.Drawing.Point(0, 0);
-            this.panel51.Name = "panel51";
-            this.panel51.Size = new System.Drawing.Size(882, 38);
-            this.panel51.TabIndex = 3;
-            // 
-            // label46
-            // 
-            this.label46.BackColor = System.Drawing.Color.Transparent;
-            this.label46.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label46.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label46.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label46.ForeColor = System.Drawing.Color.White;
-            this.label46.Location = new System.Drawing.Point(55, 0);
-            this.label46.Name = "label46";
-            this.label46.Size = new System.Drawing.Size(447, 38);
-            this.label46.TabIndex = 6;
-            this.label46.Text = "Output";
-            this.label46.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel52
-            // 
-            this.panel52.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel52.Location = new System.Drawing.Point(0, 0);
-            this.panel52.Name = "panel52";
-            this.panel52.Size = new System.Drawing.Size(55, 38);
-            this.panel52.TabIndex = 0;
-            // 
-            // panel53
-            // 
-            this.panel53.Location = new System.Drawing.Point(719, 495);
-            this.panel53.Name = "panel53";
-            this.panel53.Size = new System.Drawing.Size(200, 73);
-            this.panel53.TabIndex = 1;
             // 
             // SettingsMainPanel
             // 
@@ -3201,404 +2236,1437 @@
             this.panel31.Size = new System.Drawing.Size(200, 73);
             this.panel31.TabIndex = 1;
             // 
-            // UpdateMainPanel
-            // 
-            this.UpdateMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.UpdateMainPanel.Controls.Add(this.panel94);
-            this.UpdateMainPanel.Controls.Add(this.panel40);
-            this.UpdateMainPanel.Controls.Add(this.Update_CheckForUpdateButton);
-            this.UpdateMainPanel.Controls.Add(this.panel73);
-            this.UpdateMainPanel.Controls.Add(this.panel74);
-            this.UpdateMainPanel.Controls.Add(this.panel77);
-            this.UpdateMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.UpdateMainPanel.Location = new System.Drawing.Point(0, 0);
-            this.UpdateMainPanel.Name = "UpdateMainPanel";
-            this.UpdateMainPanel.Size = new System.Drawing.Size(919, 495);
-            this.UpdateMainPanel.TabIndex = 11;
-            // 
-            // panel94
-            // 
-            this.panel94.BackColor = System.Drawing.Color.White;
-            this.panel94.Controls.Add(this.label40);
-            this.panel94.Controls.Add(this.panel96);
-            this.panel94.Location = new System.Drawing.Point(27, 306);
-            this.panel94.Name = "panel94";
-            this.panel94.Size = new System.Drawing.Size(882, 159);
-            this.panel94.TabIndex = 29;
-            // 
-            // label40
-            // 
-            this.label40.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label40.Location = new System.Drawing.Point(6, 41);
-            this.label40.Name = "label40";
-            this.label40.Size = new System.Drawing.Size(870, 115);
-            this.label40.TabIndex = 4;
-            this.label40.Text = resources.GetString("label40.Text");
-            // 
-            // panel96
-            // 
-            this.panel96.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel96.Controls.Add(this.label41);
-            this.panel96.Controls.Add(this.panel97);
-            this.panel96.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel96.Location = new System.Drawing.Point(0, 0);
-            this.panel96.Name = "panel96";
-            this.panel96.Size = new System.Drawing.Size(882, 38);
-            this.panel96.TabIndex = 3;
-            // 
-            // label41
-            // 
-            this.label41.BackColor = System.Drawing.Color.Transparent;
-            this.label41.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label41.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label41.Font = new System.Drawing.Font("Bahnschrift Condensed", 14F);
-            this.label41.ForeColor = System.Drawing.Color.White;
-            this.label41.Location = new System.Drawing.Point(55, 0);
-            this.label41.Name = "label41";
-            this.label41.Size = new System.Drawing.Size(447, 38);
-            this.label41.TabIndex = 6;
-            this.label41.Text = "Information";
-            this.label41.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel97
-            // 
-            this.panel97.Controls.Add(this.pictureBox11);
-            this.panel97.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel97.Location = new System.Drawing.Point(0, 0);
-            this.panel97.Name = "panel97";
-            this.panel97.Size = new System.Drawing.Size(55, 38);
-            this.panel97.TabIndex = 0;
-            // 
-            // pictureBox11
-            // 
-            this.pictureBox11.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox11.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_question_outline;
-            this.pictureBox11.Location = new System.Drawing.Point(17, 9);
-            this.pictureBox11.Name = "pictureBox11";
-            this.pictureBox11.Size = new System.Drawing.Size(20, 20);
-            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox11.TabIndex = 2;
-            this.pictureBox11.TabStop = false;
-            this.toolTip.SetToolTip(this.pictureBox11, "Software Information Area.");
-            // 
-            // panel40
-            // 
-            this.panel40.BackColor = System.Drawing.Color.White;
-            this.panel40.Controls.Add(this.SpeedLabel);
-            this.panel40.Controls.Add(this.Update_ProgressBar);
-            this.panel40.Controls.Add(this.panel42);
-            this.panel40.Location = new System.Drawing.Point(27, 82);
-            this.panel40.Name = "panel40";
-            this.panel40.Size = new System.Drawing.Size(882, 78);
-            this.panel40.TabIndex = 26;
-            // 
-            // SpeedLabel
-            // 
-            this.SpeedLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
-            this.SpeedLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 12F);
-            this.SpeedLabel.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.SpeedLabel.Location = new System.Drawing.Point(794, 44);
-            this.SpeedLabel.Name = "SpeedLabel";
-            this.SpeedLabel.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.SpeedLabel.Size = new System.Drawing.Size(82, 25);
-            this.SpeedLabel.TabIndex = 28;
-            this.SpeedLabel.Text = "Bytes/s: 0";
-            this.SpeedLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.toolTip.SetToolTip(this.SpeedLabel, "Current download speed");
-            // 
-            // Update_ProgressBar
-            // 
-            this.Update_ProgressBar.Location = new System.Drawing.Point(9, 44);
-            this.Update_ProgressBar.Name = "Update_ProgressBar";
-            this.Update_ProgressBar.Size = new System.Drawing.Size(779, 25);
-            this.Update_ProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.Update_ProgressBar.TabIndex = 27;
-            // 
-            // panel42
-            // 
-            this.panel42.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel42.Controls.Add(this.Update_StatusLabel);
-            this.panel42.Controls.Add(this.panel71);
-            this.panel42.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel42.Location = new System.Drawing.Point(0, 0);
-            this.panel42.Name = "panel42";
-            this.panel42.Size = new System.Drawing.Size(882, 38);
-            this.panel42.TabIndex = 3;
-            // 
-            // Update_StatusLabel
-            // 
-            this.Update_StatusLabel.BackColor = System.Drawing.Color.Transparent;
-            this.Update_StatusLabel.Cursor = System.Windows.Forms.Cursors.Default;
-            this.Update_StatusLabel.Dock = System.Windows.Forms.DockStyle.Left;
-            this.Update_StatusLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 14F);
-            this.Update_StatusLabel.ForeColor = System.Drawing.Color.White;
-            this.Update_StatusLabel.Location = new System.Drawing.Point(55, 0);
-            this.Update_StatusLabel.Name = "Update_StatusLabel";
-            this.Update_StatusLabel.Size = new System.Drawing.Size(680, 38);
-            this.Update_StatusLabel.TabIndex = 6;
-            this.Update_StatusLabel.Text = "Status";
-            this.Update_StatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel71
-            // 
-            this.panel71.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel71.Location = new System.Drawing.Point(0, 0);
-            this.panel71.Name = "panel71";
-            this.panel71.Size = new System.Drawing.Size(55, 38);
-            this.panel71.TabIndex = 0;
-            // 
-            // Update_CheckForUpdateButton
-            // 
-            this.Update_CheckForUpdateButton.BackColor = System.Drawing.Color.White;
-            this.Update_CheckForUpdateButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.Update_CheckForUpdateButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Update_CheckForUpdateButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.Update_CheckForUpdateButton.Location = new System.Drawing.Point(27, 50);
-            this.Update_CheckForUpdateButton.Name = "Update_CheckForUpdateButton";
-            this.Update_CheckForUpdateButton.Size = new System.Drawing.Size(132, 24);
-            this.Update_CheckForUpdateButton.TabIndex = 26;
-            this.Update_CheckForUpdateButton.Text = "Check For Update";
-            this.Update_CheckForUpdateButton.UseVisualStyleBackColor = false;
-            this.Update_CheckForUpdateButton.Click += new System.EventHandler(this.Update_CheckForUpdateButton_Click);
-            // 
-            // panel73
-            // 
-            this.panel73.Controls.Add(this.label55);
-            this.panel73.Controls.Add(this.label78);
-            this.panel73.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel73.Location = new System.Drawing.Point(0, 0);
-            this.panel73.Name = "panel73";
-            this.panel73.Size = new System.Drawing.Size(919, 44);
-            this.panel73.TabIndex = 8;
-            // 
-            // label55
-            // 
-            this.label55.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
-            this.label55.Location = new System.Drawing.Point(103, 18);
-            this.label55.Name = "label55";
-            this.label55.Size = new System.Drawing.Size(659, 15);
-            this.label55.TabIndex = 93;
-            this.label55.Text = "Automatically install, reference and update for FFMPEG tools used by the software" +
-    ".";
-            this.label55.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label78
-            // 
-            this.label78.BackColor = System.Drawing.Color.Transparent;
-            this.label78.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label78.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label78.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
-            this.label78.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
-            this.label78.Location = new System.Drawing.Point(22, 0);
-            this.label78.Name = "label78";
-            this.label78.Size = new System.Drawing.Size(897, 44);
-            this.label78.TabIndex = 7;
-            this.label78.Text = "Updates";
-            this.label78.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel74
-            // 
-            this.panel74.BackColor = System.Drawing.Color.White;
-            this.panel74.Controls.Add(this.groupBox4);
-            this.panel74.Controls.Add(this.panel75);
-            this.panel74.Location = new System.Drawing.Point(27, 171);
-            this.panel74.Name = "panel74";
-            this.panel74.Size = new System.Drawing.Size(882, 125);
-            this.panel74.TabIndex = 2;
-            // 
-            // groupBox4
-            // 
-            this.groupBox4.Controls.Add(this.panel72);
-            this.groupBox4.Controls.Add(this.panel91);
-            this.groupBox4.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.groupBox4.Location = new System.Drawing.Point(9, 44);
-            this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(864, 72);
-            this.groupBox4.TabIndex = 55;
-            this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "FFMPEG";
-            // 
-            // panel72
-            // 
-            this.panel72.Controls.Add(this.panel89);
-            this.panel72.Controls.Add(this.panel90);
-            this.panel72.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel72.Location = new System.Drawing.Point(3, 44);
-            this.panel72.Name = "panel72";
-            this.panel72.Size = new System.Drawing.Size(858, 26);
-            this.panel72.TabIndex = 1;
-            // 
-            // panel89
-            // 
-            this.panel89.Controls.Add(this.Update_DownloadButton);
-            this.panel89.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel89.Location = new System.Drawing.Point(562, 0);
-            this.panel89.Name = "panel89";
-            this.panel89.Size = new System.Drawing.Size(296, 26);
-            this.panel89.TabIndex = 1;
-            // 
-            // Update_DownloadButton
-            // 
-            this.Update_DownloadButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.Update_DownloadButton.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Update_DownloadButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(191)))), ((int)(((byte)(107)))));
-            this.Update_DownloadButton.FlatAppearance.BorderSize = 2;
-            this.Update_DownloadButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Update_DownloadButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.Update_DownloadButton.Location = new System.Drawing.Point(0, 0);
-            this.Update_DownloadButton.Name = "Update_DownloadButton";
-            this.Update_DownloadButton.Size = new System.Drawing.Size(296, 26);
-            this.Update_DownloadButton.TabIndex = 71;
-            this.Update_DownloadButton.Text = "Loading...";
-            this.toolTip.SetToolTip(this.Update_DownloadButton, "Automatically update ffmpeg on your system");
-            this.Update_DownloadButton.UseVisualStyleBackColor = false;
-            this.Update_DownloadButton.Click += new System.EventHandler(this.Update_DownloadButton_Click);
-            // 
-            // panel90
-            // 
-            this.panel90.Controls.Add(this.Update_LatestUpdateLabel);
-            this.panel90.Controls.Add(this.label24);
-            this.panel90.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel90.Location = new System.Drawing.Point(0, 0);
-            this.panel90.Name = "panel90";
-            this.panel90.Size = new System.Drawing.Size(295, 26);
-            this.panel90.TabIndex = 0;
-            // 
-            // Update_LatestUpdateLabel
-            // 
-            this.Update_LatestUpdateLabel.Dock = System.Windows.Forms.DockStyle.Left;
-            this.Update_LatestUpdateLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.Update_LatestUpdateLabel.Location = new System.Drawing.Point(72, 0);
-            this.Update_LatestUpdateLabel.Name = "Update_LatestUpdateLabel";
-            this.Update_LatestUpdateLabel.Size = new System.Drawing.Size(484, 26);
-            this.Update_LatestUpdateLabel.TabIndex = 2;
-            this.Update_LatestUpdateLabel.Text = "-";
-            this.Update_LatestUpdateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label24
-            // 
-            this.label24.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label24.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label24.Location = new System.Drawing.Point(0, 0);
-            this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(72, 26);
-            this.label24.TabIndex = 1;
-            this.label24.Text = "Latest Update:";
-            this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel91
-            // 
-            this.panel91.Controls.Add(this.panel92);
-            this.panel91.Controls.Add(this.panel93);
-            this.panel91.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel91.Location = new System.Drawing.Point(3, 19);
-            this.panel91.Name = "panel91";
-            this.panel91.Size = new System.Drawing.Size(858, 25);
-            this.panel91.TabIndex = 0;
-            // 
-            // panel92
-            // 
-            this.panel92.Controls.Add(this.Update_OnlineVerLabel);
-            this.panel92.Controls.Add(this.label35);
-            this.panel92.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel92.Location = new System.Drawing.Point(562, 0);
-            this.panel92.Name = "panel92";
-            this.panel92.Size = new System.Drawing.Size(296, 25);
-            this.panel92.TabIndex = 1;
-            // 
-            // Update_OnlineVerLabel
-            // 
-            this.Update_OnlineVerLabel.Dock = System.Windows.Forms.DockStyle.Left;
-            this.Update_OnlineVerLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.Update_OnlineVerLabel.Location = new System.Drawing.Point(107, 0);
-            this.Update_OnlineVerLabel.Name = "Update_OnlineVerLabel";
-            this.Update_OnlineVerLabel.Size = new System.Drawing.Size(190, 25);
-            this.Update_OnlineVerLabel.TabIndex = 2;
-            this.Update_OnlineVerLabel.Text = "-";
-            this.Update_OnlineVerLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label35
-            // 
-            this.label35.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label35.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label35.Location = new System.Drawing.Point(0, 0);
-            this.label35.Name = "label35";
-            this.label35.Size = new System.Drawing.Size(107, 25);
-            this.label35.TabIndex = 1;
-            this.label35.Text = "Online FFmpeg Version:";
-            this.label35.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel93
-            // 
-            this.panel93.Controls.Add(this.Update_InstalledVersionLabel);
-            this.panel93.Controls.Add(this.label37);
-            this.panel93.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel93.Location = new System.Drawing.Point(0, 0);
-            this.panel93.Name = "panel93";
-            this.panel93.Size = new System.Drawing.Size(295, 25);
-            this.panel93.TabIndex = 0;
-            // 
-            // Update_InstalledVersionLabel
-            // 
-            this.Update_InstalledVersionLabel.Dock = System.Windows.Forms.DockStyle.Left;
-            this.Update_InstalledVersionLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.Update_InstalledVersionLabel.Location = new System.Drawing.Point(118, 0);
-            this.Update_InstalledVersionLabel.Name = "Update_InstalledVersionLabel";
-            this.Update_InstalledVersionLabel.Size = new System.Drawing.Size(438, 25);
-            this.Update_InstalledVersionLabel.TabIndex = 1;
-            this.Update_InstalledVersionLabel.Text = "-";
-            this.Update_InstalledVersionLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label37
-            // 
-            this.label37.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label37.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
-            this.label37.Location = new System.Drawing.Point(0, 0);
-            this.label37.Name = "label37";
-            this.label37.Size = new System.Drawing.Size(118, 25);
-            this.label37.TabIndex = 0;
-            this.label37.Text = "Installed FFmpeg Version:";
-            this.label37.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel75
-            // 
-            this.panel75.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel75.Controls.Add(this.label79);
-            this.panel75.Controls.Add(this.panel76);
-            this.panel75.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel75.Location = new System.Drawing.Point(0, 0);
-            this.panel75.Name = "panel75";
-            this.panel75.Size = new System.Drawing.Size(882, 38);
-            this.panel75.TabIndex = 3;
-            // 
-            // label79
-            // 
-            this.label79.BackColor = System.Drawing.Color.Transparent;
-            this.label79.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label79.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label79.Font = new System.Drawing.Font("Bahnschrift Condensed", 14F);
-            this.label79.ForeColor = System.Drawing.Color.White;
-            this.label79.Location = new System.Drawing.Point(55, 0);
-            this.label79.Name = "label79";
-            this.label79.Size = new System.Drawing.Size(447, 38);
-            this.label79.TabIndex = 6;
-            this.label79.Text = "Installed Information";
-            this.label79.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel76
-            // 
-            this.panel76.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel76.Location = new System.Drawing.Point(0, 0);
-            this.panel76.Name = "panel76";
-            this.panel76.Size = new System.Drawing.Size(55, 38);
-            this.panel76.TabIndex = 0;
-            // 
-            // panel77
-            // 
-            this.panel77.Location = new System.Drawing.Point(719, 495);
-            this.panel77.Name = "panel77";
-            this.panel77.Size = new System.Drawing.Size(200, 73);
-            this.panel77.TabIndex = 1;
+            // MergeMainPanel
+            // 
+            this.MergeMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.MergeMainPanel.Controls.Add(this.panel54);
+            this.MergeMainPanel.Controls.Add(this.panel58);
+            this.MergeMainPanel.Controls.Add(this.panel57);
+            this.MergeMainPanel.Controls.Add(this.panel61);
+            this.MergeMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.MergeMainPanel.Location = new System.Drawing.Point(0, 0);
+            this.MergeMainPanel.Name = "MergeMainPanel";
+            this.MergeMainPanel.Size = new System.Drawing.Size(919, 495);
+            this.MergeMainPanel.TabIndex = 9;
+            // 
+            // panel54
+            // 
+            this.panel54.BackColor = System.Drawing.Color.White;
+            this.panel54.Controls.Add(this.Merge_HideConsoleToggle);
+            this.panel54.Controls.Add(this.label33);
+            this.panel54.Controls.Add(this.Merge_OutputFileName);
+            this.panel54.Controls.Add(this.button25);
+            this.panel54.Controls.Add(this.Merge_MoveItemDown_Button);
+            this.panel54.Controls.Add(this.Merge_MoveItemUp_Button);
+            this.panel54.Controls.Add(this.groupBox3);
+            this.panel54.Controls.Add(this.Merge_listView);
+            this.panel54.Controls.Add(this.panel55);
+            this.panel54.Location = new System.Drawing.Point(27, 50);
+            this.panel54.Name = "panel54";
+            this.panel54.Size = new System.Drawing.Size(882, 314);
+            this.panel54.TabIndex = 11;
+            // 
+            // Merge_HideConsoleToggle
+            // 
+            this.Merge_HideConsoleToggle.AutoSize = true;
+            this.Merge_HideConsoleToggle.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
+            this.Merge_HideConsoleToggle.Location = new System.Drawing.Point(270, 44);
+            this.Merge_HideConsoleToggle.Name = "Merge_HideConsoleToggle";
+            this.Merge_HideConsoleToggle.Size = new System.Drawing.Size(82, 16);
+            this.Merge_HideConsoleToggle.TabIndex = 88;
+            this.Merge_HideConsoleToggle.Text = "Hide Console";
+            this.Merge_HideConsoleToggle.UseVisualStyleBackColor = true;
+            // 
+            // label33
+            // 
+            this.label33.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label33.Location = new System.Drawing.Point(278, 284);
+            this.label33.Name = "label33";
+            this.label33.Size = new System.Drawing.Size(217, 25);
+            this.label33.TabIndex = 87;
+            this.label33.Text = "Extension will be the same as the first file in the list.";
+            this.label33.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // Merge_OutputFileName
+            // 
+            this.Merge_OutputFileName.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.Merge_OutputFileName.Location = new System.Drawing.Point(270, 259);
+            this.Merge_OutputFileName.Name = "Merge_OutputFileName";
+            this.Merge_OutputFileName.Size = new System.Drawing.Size(607, 23);
+            this.Merge_OutputFileName.TabIndex = 86;
+            this.Merge_OutputFileName.Text = "OutputFileName";
+            // 
+            // button25
+            // 
+            this.button25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.button25.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button25.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button25.Location = new System.Drawing.Point(255, 70);
+            this.button25.Name = "button25";
+            this.button25.Size = new System.Drawing.Size(1, 212);
+            this.button25.TabIndex = 85;
+            this.button25.UseVisualStyleBackColor = false;
+            // 
+            // Merge_MoveItemDown_Button
+            // 
+            this.Merge_MoveItemDown_Button.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.Merge_MoveItemDown_Button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.Merge_MoveItemDown_Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Merge_MoveItemDown_Button.Location = new System.Drawing.Point(246, 288);
+            this.Merge_MoveItemDown_Button.Name = "Merge_MoveItemDown_Button";
+            this.Merge_MoveItemDown_Button.Size = new System.Drawing.Size(20, 20);
+            this.Merge_MoveItemDown_Button.TabIndex = 84;
+            this.Merge_MoveItemDown_Button.Text = "▼";
+            this.toolTip.SetToolTip(this.Merge_MoveItemDown_Button, "Re-Arrange selected file down  in the list.");
+            this.Merge_MoveItemDown_Button.UseVisualStyleBackColor = false;
+            this.Merge_MoveItemDown_Button.Click += new System.EventHandler(this.Merge_MoveItemDown_Button_Click);
+            // 
+            // Merge_MoveItemUp_Button
+            // 
+            this.Merge_MoveItemUp_Button.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.Merge_MoveItemUp_Button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.Merge_MoveItemUp_Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Merge_MoveItemUp_Button.Location = new System.Drawing.Point(246, 44);
+            this.Merge_MoveItemUp_Button.Name = "Merge_MoveItemUp_Button";
+            this.Merge_MoveItemUp_Button.Size = new System.Drawing.Size(20, 20);
+            this.Merge_MoveItemUp_Button.TabIndex = 83;
+            this.Merge_MoveItemUp_Button.Text = "▲";
+            this.toolTip.SetToolTip(this.Merge_MoveItemUp_Button, "Re-Arrange selected file up in the list.");
+            this.Merge_MoveItemUp_Button.UseVisualStyleBackColor = false;
+            this.Merge_MoveItemUp_Button.Click += new System.EventHandler(this.Merge_MoveItemUp_Button_Click);
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.label52);
+            this.groupBox3.Controls.Add(this.Merge_mediaPathLabel);
+            this.groupBox3.Controls.Add(this.Merge_SizeLabel);
+            this.groupBox3.Controls.Add(this.label50);
+            this.groupBox3.Controls.Add(this.label51);
+            this.groupBox3.Controls.Add(this.Merge_mediaExtensionLabel);
+            this.groupBox3.Controls.Add(this.label36);
+            this.groupBox3.Controls.Add(this.Merge_mediaExtensionDescLabel);
+            this.groupBox3.Controls.Add(this.panel70);
+            this.groupBox3.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.groupBox3.Location = new System.Drawing.Point(270, 62);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(606, 191);
+            this.groupBox3.TabIndex = 79;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "Media Details";
+            // 
+            // label52
+            // 
+            this.label52.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label52.Location = new System.Drawing.Point(3, 41);
+            this.label52.Name = "label52";
+            this.label52.Size = new System.Drawing.Size(58, 25);
+            this.label52.TabIndex = 0;
+            this.label52.Text = "Media Path:";
+            this.label52.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // Merge_mediaPathLabel
+            // 
+            this.Merge_mediaPathLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.Merge_mediaPathLabel.Cursor = System.Windows.Forms.Cursors.Help;
+            this.Merge_mediaPathLabel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Merge_mediaPathLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.Merge_mediaPathLabel.Location = new System.Drawing.Point(6, 66);
+            this.Merge_mediaPathLabel.Name = "Merge_mediaPathLabel";
+            this.Merge_mediaPathLabel.Size = new System.Drawing.Size(595, 44);
+            this.Merge_mediaPathLabel.TabIndex = 1;
+            this.Merge_mediaPathLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // Merge_SizeLabel
+            // 
+            this.Merge_SizeLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.Merge_SizeLabel.Location = new System.Drawing.Point(36, 105);
+            this.Merge_SizeLabel.Name = "Merge_SizeLabel";
+            this.Merge_SizeLabel.Size = new System.Drawing.Size(564, 25);
+            this.Merge_SizeLabel.TabIndex = 1;
+            this.Merge_SizeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label50
+            // 
+            this.label50.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label50.Location = new System.Drawing.Point(6, 124);
+            this.label50.Name = "label50";
+            this.label50.Size = new System.Drawing.Size(57, 25);
+            this.label50.TabIndex = 0;
+            this.label50.Text = "Extension:";
+            this.label50.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label51
+            // 
+            this.label51.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label51.Location = new System.Drawing.Point(6, 105);
+            this.label51.Name = "label51";
+            this.label51.Size = new System.Drawing.Size(52, 25);
+            this.label51.TabIndex = 0;
+            this.label51.Text = "Size:";
+            this.label51.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // Merge_mediaExtensionLabel
+            // 
+            this.Merge_mediaExtensionLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.Merge_mediaExtensionLabel.Location = new System.Drawing.Point(52, 123);
+            this.Merge_mediaExtensionLabel.Name = "Merge_mediaExtensionLabel";
+            this.Merge_mediaExtensionLabel.Size = new System.Drawing.Size(548, 25);
+            this.Merge_mediaExtensionLabel.TabIndex = 1;
+            this.Merge_mediaExtensionLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label36
+            // 
+            this.label36.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label36.Location = new System.Drawing.Point(6, 145);
+            this.label36.Name = "label36";
+            this.label36.Size = new System.Drawing.Size(104, 25);
+            this.label36.TabIndex = 0;
+            this.label36.Text = "Extension Description:";
+            this.label36.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // Merge_mediaExtensionDescLabel
+            // 
+            this.Merge_mediaExtensionDescLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.Merge_mediaExtensionDescLabel.Location = new System.Drawing.Point(9, 166);
+            this.Merge_mediaExtensionDescLabel.Name = "Merge_mediaExtensionDescLabel";
+            this.Merge_mediaExtensionDescLabel.Size = new System.Drawing.Size(589, 22);
+            this.Merge_mediaExtensionDescLabel.TabIndex = 5;
+            // 
+            // panel70
+            // 
+            this.panel70.Controls.Add(this.Merge_mediaOrderLabel);
+            this.panel70.Controls.Add(this.label53);
+            this.panel70.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel70.Location = new System.Drawing.Point(3, 19);
+            this.panel70.Name = "panel70";
+            this.panel70.Size = new System.Drawing.Size(600, 25);
+            this.panel70.TabIndex = 0;
+            // 
+            // Merge_mediaOrderLabel
+            // 
+            this.Merge_mediaOrderLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Merge_mediaOrderLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.Merge_mediaOrderLabel.Location = new System.Drawing.Point(61, 0);
+            this.Merge_mediaOrderLabel.Name = "Merge_mediaOrderLabel";
+            this.Merge_mediaOrderLabel.Size = new System.Drawing.Size(539, 25);
+            this.Merge_mediaOrderLabel.TabIndex = 1;
+            this.Merge_mediaOrderLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label53
+            // 
+            this.label53.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label53.Font = new System.Drawing.Font("Bahnschrift Condensed", 9.5F);
+            this.label53.Location = new System.Drawing.Point(0, 0);
+            this.label53.Name = "label53";
+            this.label53.Size = new System.Drawing.Size(61, 25);
+            this.label53.TabIndex = 0;
+            this.label53.Text = "Media Order:";
+            this.label53.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // Merge_listView
+            // 
+            this.Merge_listView.AllowDrop = true;
+            this.Merge_listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader9,
+            this.columnHeader10});
+            this.Merge_listView.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.Merge_listView.FullRowSelect = true;
+            this.Merge_listView.GridLines = true;
+            this.Merge_listView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.Merge_listView.HideSelection = false;
+            this.Merge_listView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
+            listViewItem3});
+            this.Merge_listView.Location = new System.Drawing.Point(6, 44);
+            this.Merge_listView.MultiSelect = true;
+            this.Merge_listView.Name = "Merge_listView";
+            this.Merge_listView.Size = new System.Drawing.Size(235, 264);
+            this.Merge_listView.TabIndex = 72;
+            this.Merge_listView.UseCompatibleStateImageBehavior = false;
+            this.Merge_listView.View = System.Windows.Forms.View.Details;
+            this.Merge_listView.SelectedIndexChanged += new System.EventHandler(this.Merge_listView_SelectedIndexChanged);
+            this.Merge_listView.DragDrop += new System.Windows.Forms.DragEventHandler(this.Merge_listView_DragDrop);
+            this.Merge_listView.DragEnter += new System.Windows.Forms.DragEventHandler(this.Merge_listView_DragEnter);
+            this.Merge_listView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MediaList_KeyDown);
+            // 
+            // columnHeader9
+            // 
+            this.columnHeader9.Text = "Order";
+            this.columnHeader9.Width = 50;
+            // 
+            // columnHeader10
+            // 
+            this.columnHeader10.Text = "Media";
+            this.columnHeader10.Width = 160;
+            // 
+            // panel55
+            // 
+            this.panel55.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel55.Controls.Add(this.label88);
+            this.panel55.Controls.Add(this.panel56);
+            this.panel55.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel55.Location = new System.Drawing.Point(0, 0);
+            this.panel55.Name = "panel55";
+            this.panel55.Size = new System.Drawing.Size(882, 38);
+            this.panel55.TabIndex = 3;
+            // 
+            // label88
+            // 
+            this.label88.BackColor = System.Drawing.Color.Transparent;
+            this.label88.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label88.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label88.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label88.ForeColor = System.Drawing.Color.White;
+            this.label88.Location = new System.Drawing.Point(55, 0);
+            this.label88.Name = "label88";
+            this.label88.Size = new System.Drawing.Size(447, 38);
+            this.label88.TabIndex = 6;
+            this.label88.Text = "Options";
+            this.label88.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel56
+            // 
+            this.panel56.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel56.Location = new System.Drawing.Point(0, 0);
+            this.panel56.Name = "panel56";
+            this.panel56.Size = new System.Drawing.Size(55, 38);
+            this.panel56.TabIndex = 0;
+            // 
+            // panel58
+            // 
+            this.panel58.BackColor = System.Drawing.Color.White;
+            this.panel58.Controls.Add(this.Merge_DefaultOutputButton);
+            this.panel58.Controls.Add(this.Merge_OpenDirectoryButton);
+            this.panel58.Controls.Add(this.Merge_OutputButton);
+            this.panel58.Controls.Add(this.Merge_ProgressBar);
+            this.panel58.Controls.Add(this.Merge_OutputDirectoryTextbox);
+            this.panel58.Controls.Add(this.Merge_StartButton);
+            this.panel58.Controls.Add(this.panel59);
+            this.panel58.Location = new System.Drawing.Point(27, 377);
+            this.panel58.Name = "panel58";
+            this.panel58.Size = new System.Drawing.Size(885, 106);
+            this.panel58.TabIndex = 10;
+            // 
+            // Merge_DefaultOutputButton
+            // 
+            this.Merge_DefaultOutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.Merge_DefaultOutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.Merge_DefaultOutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Merge_DefaultOutputButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.Merge_DefaultOutputButton.Location = new System.Drawing.Point(749, 44);
+            this.Merge_DefaultOutputButton.Name = "Merge_DefaultOutputButton";
+            this.Merge_DefaultOutputButton.Size = new System.Drawing.Size(19, 23);
+            this.Merge_DefaultOutputButton.TabIndex = 64;
+            this.Merge_DefaultOutputButton.Text = "✓";
+            this.Merge_DefaultOutputButton.UseVisualStyleBackColor = false;
+            this.Merge_DefaultOutputButton.Click += new System.EventHandler(this.Merge_DefaultOutputButton_Click);
+            // 
+            // Merge_OpenDirectoryButton
+            // 
+            this.Merge_OpenDirectoryButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.Merge_OpenDirectoryButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.Merge_OpenDirectoryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Merge_OpenDirectoryButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.Merge_OpenDirectoryButton.Location = new System.Drawing.Point(724, 44);
+            this.Merge_OpenDirectoryButton.Name = "Merge_OpenDirectoryButton";
+            this.Merge_OpenDirectoryButton.Size = new System.Drawing.Size(19, 23);
+            this.Merge_OpenDirectoryButton.TabIndex = 63;
+            this.Merge_OpenDirectoryButton.Text = "▶";
+            this.Merge_OpenDirectoryButton.UseVisualStyleBackColor = false;
+            this.Merge_OpenDirectoryButton.Click += new System.EventHandler(this.Merge_OpenDirectoryButton_Click);
+            // 
+            // Merge_OutputButton
+            // 
+            this.Merge_OutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.Merge_OutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.Merge_OutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Merge_OutputButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.Merge_OutputButton.Location = new System.Drawing.Point(774, 44);
+            this.Merge_OutputButton.Name = "Merge_OutputButton";
+            this.Merge_OutputButton.Size = new System.Drawing.Size(105, 23);
+            this.Merge_OutputButton.TabIndex = 25;
+            this.Merge_OutputButton.Text = "Output Folder";
+            this.Merge_OutputButton.UseVisualStyleBackColor = false;
+            // 
+            // Merge_ProgressBar
+            // 
+            this.Merge_ProgressBar.Location = new System.Drawing.Point(3, 75);
+            this.Merge_ProgressBar.Name = "Merge_ProgressBar";
+            this.Merge_ProgressBar.Size = new System.Drawing.Size(765, 20);
+            this.Merge_ProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.Merge_ProgressBar.TabIndex = 24;
+            // 
+            // Merge_OutputDirectoryTextbox
+            // 
+            this.Merge_OutputDirectoryTextbox.Enabled = false;
+            this.Merge_OutputDirectoryTextbox.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.Merge_OutputDirectoryTextbox.Location = new System.Drawing.Point(3, 45);
+            this.Merge_OutputDirectoryTextbox.Name = "Merge_OutputDirectoryTextbox";
+            this.Merge_OutputDirectoryTextbox.Size = new System.Drawing.Size(715, 23);
+            this.Merge_OutputDirectoryTextbox.TabIndex = 23;
+            // 
+            // Merge_StartButton
+            // 
+            this.Merge_StartButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.Merge_StartButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.Merge_StartButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Merge_StartButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.Merge_StartButton.Location = new System.Drawing.Point(774, 73);
+            this.Merge_StartButton.Name = "Merge_StartButton";
+            this.Merge_StartButton.Size = new System.Drawing.Size(105, 23);
+            this.Merge_StartButton.TabIndex = 22;
+            this.Merge_StartButton.Text = "Start Merging";
+            this.Merge_StartButton.UseVisualStyleBackColor = false;
+            this.Merge_StartButton.Click += new System.EventHandler(this.Merge_StartButton_Click);
+            // 
+            // panel59
+            // 
+            this.panel59.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel59.Controls.Add(this.label89);
+            this.panel59.Controls.Add(this.panel60);
+            this.panel59.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel59.Location = new System.Drawing.Point(0, 0);
+            this.panel59.Name = "panel59";
+            this.panel59.Size = new System.Drawing.Size(885, 38);
+            this.panel59.TabIndex = 3;
+            // 
+            // label89
+            // 
+            this.label89.BackColor = System.Drawing.Color.Transparent;
+            this.label89.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label89.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label89.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label89.ForeColor = System.Drawing.Color.White;
+            this.label89.Location = new System.Drawing.Point(55, 0);
+            this.label89.Name = "label89";
+            this.label89.Size = new System.Drawing.Size(447, 38);
+            this.label89.TabIndex = 6;
+            this.label89.Text = "Output";
+            this.label89.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel60
+            // 
+            this.panel60.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel60.Location = new System.Drawing.Point(0, 0);
+            this.panel60.Name = "panel60";
+            this.panel60.Size = new System.Drawing.Size(55, 38);
+            this.panel60.TabIndex = 0;
+            // 
+            // panel57
+            // 
+            this.panel57.Controls.Add(this.label48);
+            this.panel57.Controls.Add(this.label56);
+            this.panel57.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel57.Location = new System.Drawing.Point(0, 0);
+            this.panel57.Name = "panel57";
+            this.panel57.Size = new System.Drawing.Size(919, 44);
+            this.panel57.TabIndex = 8;
+            // 
+            // label48
+            // 
+            this.label48.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
+            this.label48.Location = new System.Drawing.Point(100, 19);
+            this.label48.Name = "label48";
+            this.label48.Size = new System.Drawing.Size(659, 15);
+            this.label48.TabIndex = 92;
+            this.label48.Text = "Merge multiple audio or video files.";
+            this.label48.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label56
+            // 
+            this.label56.BackColor = System.Drawing.Color.Transparent;
+            this.label56.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label56.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label56.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
+            this.label56.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
+            this.label56.Location = new System.Drawing.Point(22, 0);
+            this.label56.Name = "label56";
+            this.label56.Size = new System.Drawing.Size(897, 44);
+            this.label56.TabIndex = 7;
+            this.label56.Text = "MERGE";
+            this.label56.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel61
+            // 
+            this.panel61.Location = new System.Drawing.Point(719, 495);
+            this.panel61.Name = "panel61";
+            this.panel61.Size = new System.Drawing.Size(200, 73);
+            this.panel61.TabIndex = 1;
+            // 
+            // NormalizeAudioMainPanel
+            // 
+            this.NormalizeAudioMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_TargetLabel);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_Target);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_TwoPass);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_ExportFlac);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_HideConsoleCheckbox);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_ListView);
+            this.NormalizeAudioMainPanel.Controls.Add(this.panel102);
+            this.NormalizeAudioMainPanel.Controls.Add(this.panel103);
+            this.NormalizeAudioMainPanel.Controls.Add(this.panel106);
+            this.NormalizeAudioMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.NormalizeAudioMainPanel.Location = new System.Drawing.Point(0, 0);
+            this.NormalizeAudioMainPanel.Name = "NormalizeAudioMainPanel";
+            this.NormalizeAudioMainPanel.Size = new System.Drawing.Size(919, 495);
+            this.NormalizeAudioMainPanel.TabIndex = 6;
+            // 
+            // NormalizeAudio_TargetLabel
+            // 
+            this.NormalizeAudio_TargetLabel.AutoSize = true;
+            this.NormalizeAudio_TargetLabel.Location = new System.Drawing.Point(126, 46);
+            this.NormalizeAudio_TargetLabel.Name = "NormalizeAudio_TargetLabel";
+            this.NormalizeAudio_TargetLabel.Text = "Target (LUFS)";
+            this.toolTip.SetToolTip(this.NormalizeAudio_TargetLabel, "Sets the integrated loudness target for each track. Default: −24 LUFS. Values closer to zero are louder.");
+            // 
+            // NormalizeAudio_Target
+            // 
+            this.NormalizeAudio_Target.DecimalPlaces = 1;
+            this.NormalizeAudio_Target.Location = new System.Drawing.Point(210, 42);
+            this.NormalizeAudio_Target.Maximum = new decimal(new int[] { 5, 0, 0, -2147483648 });
+            this.NormalizeAudio_Target.Minimum = new decimal(new int[] { 70, 0, 0, -2147483648 });
+            this.NormalizeAudio_Target.Name = "NormalizeAudio_Target";
+            this.NormalizeAudio_Target.Size = new System.Drawing.Size(63, 23);
+            this.NormalizeAudio_Target.TabIndex = 90;
+            this.NormalizeAudio_Target.Value = new decimal(new int[] { 24, 0, 0, -2147483648 });
+            this.toolTip.SetToolTip(this.NormalizeAudio_Target, "Sets the integrated loudness target for each track. Default: −24 LUFS. Values closer to zero are louder.");
+            // 
+            // NormalizeAudio_TwoPass
+            // 
+            this.NormalizeAudio_TwoPass.AutoSize = true;
+            this.NormalizeAudio_TwoPass.Location = new System.Drawing.Point(289, 44);
+            this.NormalizeAudio_TwoPass.Name = "NormalizeAudio_TwoPass";
+            this.NormalizeAudio_TwoPass.TabIndex = 91;
+            this.NormalizeAudio_TwoPass.Text = "Two-pass normalization";
+            this.NormalizeAudio_TwoPass.UseVisualStyleBackColor = true;
+            this.toolTip.SetToolTip(this.NormalizeAudio_TwoPass, "Measures each track before normalizing it for more consistent loudness. This takes longer than one pass.");
+            // 
+            // NormalizeAudio_ExportFlac
+            // 
+            this.NormalizeAudio_ExportFlac.AutoSize = true;
+            this.NormalizeAudio_ExportFlac.Location = new System.Drawing.Point(455, 44);
+            this.NormalizeAudio_ExportFlac.Name = "NormalizeAudio_ExportFlac";
+            this.NormalizeAudio_ExportFlac.TabIndex = 92;
+            this.NormalizeAudio_ExportFlac.Text = "Export audio as FLAC";
+            this.NormalizeAudio_ExportFlac.UseVisualStyleBackColor = true;
+            this.toolTip.SetToolTip(this.NormalizeAudio_ExportFlac, "Exports one lossless FLAC file per audio track without video. Leave unchecked to use the source format and keep compatible video, subtitles, and chapters.");
+            // 
+            // NormalizeAudio_HideConsoleCheckbox
+            // 
+            this.NormalizeAudio_HideConsoleCheckbox.AutoSize = true;
+            this.NormalizeAudio_HideConsoleCheckbox.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
+            this.NormalizeAudio_HideConsoleCheckbox.Location = new System.Drawing.Point(27, 46);
+            this.NormalizeAudio_HideConsoleCheckbox.Name = "NormalizeAudio_HideConsoleCheckbox";
+            this.NormalizeAudio_HideConsoleCheckbox.Size = new System.Drawing.Size(82, 16);
+            this.NormalizeAudio_HideConsoleCheckbox.TabIndex = 89;
+            this.NormalizeAudio_HideConsoleCheckbox.Text = "Hide Console";
+            this.NormalizeAudio_HideConsoleCheckbox.UseVisualStyleBackColor = true;
+            // 
+            // NormalizeAudio_ListView
+            // 
+            this.NormalizeAudio_ListView.AllowDrop = true;
+            this.NormalizeAudio_ListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader3,
+            this.columnHeader4});
+            this.NormalizeAudio_ListView.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.NormalizeAudio_ListView.FullRowSelect = true;
+            this.NormalizeAudio_ListView.GridLines = true;
+            this.NormalizeAudio_ListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.NormalizeAudio_ListView.HideSelection = false;
+            this.NormalizeAudio_ListView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
+            listViewItem1});
+            this.NormalizeAudio_ListView.Location = new System.Drawing.Point(27, 68);
+            this.NormalizeAudio_ListView.MultiSelect = true;
+            this.NormalizeAudio_ListView.Name = "NormalizeAudio_ListView";
+            this.NormalizeAudio_ListView.ShowItemToolTips = true;
+            this.NormalizeAudio_ListView.Size = new System.Drawing.Size(882, 303);
+            this.NormalizeAudio_ListView.TabIndex = 43;
+            this.NormalizeAudio_ListView.UseCompatibleStateImageBehavior = false;
+            this.NormalizeAudio_ListView.View = System.Windows.Forms.View.Details;
+            this.NormalizeAudio_ListView.DragDrop += new System.Windows.Forms.DragEventHandler(this.NormalizeAudio_ListView_DragDrop);
+            this.NormalizeAudio_ListView.DragEnter += new System.Windows.Forms.DragEventHandler(this.NormalizeAudio_ListView_DragEnter);
+            this.NormalizeAudio_ListView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MediaList_KeyDown);
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "File";
+            this.columnHeader3.Width = 765;
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "Status";
+            this.columnHeader4.Width = 80;
+            // 
+            // panel102
+            // 
+            this.panel102.Controls.Add(this.label43);
+            this.panel102.Controls.Add(this.label8);
+            this.panel102.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel102.Location = new System.Drawing.Point(0, 0);
+            this.panel102.Name = "panel102";
+            this.panel102.Size = new System.Drawing.Size(919, 44);
+            this.panel102.TabIndex = 8;
+            // 
+            // label43
+            // 
+            this.label43.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
+            this.label43.Location = new System.Drawing.Point(192, 18);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(679, 15);
+            this.label43.TabIndex = 89;
+            this.label43.Text = "Make loudness consistent across audio and video files. Default target: −24 LUFS.";
+            this.label43.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label8
+            // 
+            this.label8.BackColor = System.Drawing.Color.Transparent;
+            this.label8.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label8.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label8.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
+            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
+            this.label8.Location = new System.Drawing.Point(22, 0);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(897, 44);
+            this.label8.TabIndex = 7;
+            this.label8.Text = "NORMALIZE AUDIO";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel103
+            // 
+            this.panel103.BackColor = System.Drawing.Color.White;
+            this.panel103.Controls.Add(this.NormalizeAudio_ResetDefaultButton);
+            this.panel103.Controls.Add(this.NormalizeAudio_OpenOutputDirectory);
+            this.panel103.Controls.Add(this.NormalizeAudio_SetOutputButton);
+            this.panel103.Controls.Add(this.NormalizeAudio_Progressbar);
+            this.panel103.Controls.Add(this.NormalizeAudio_OutputDirectory);
+            this.panel103.Controls.Add(this.NormalizeAudio_StartNormalizingAudioButton);
+            this.panel103.Controls.Add(this.panel104);
+            this.panel103.Location = new System.Drawing.Point(27, 377);
+            this.panel103.Name = "panel103";
+            this.panel103.Size = new System.Drawing.Size(882, 106);
+            this.panel103.TabIndex = 2;
+            // 
+            // NormalizeAudio_ResetDefaultButton
+            // 
+            this.NormalizeAudio_ResetDefaultButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudio_ResetDefaultButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.NormalizeAudio_ResetDefaultButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.NormalizeAudio_ResetDefaultButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.NormalizeAudio_ResetDefaultButton.Location = new System.Drawing.Point(737, 44);
+            this.NormalizeAudio_ResetDefaultButton.Name = "NormalizeAudio_ResetDefaultButton";
+            this.NormalizeAudio_ResetDefaultButton.Size = new System.Drawing.Size(19, 23);
+            this.NormalizeAudio_ResetDefaultButton.TabIndex = 60;
+            this.NormalizeAudio_ResetDefaultButton.Text = "✓";
+            this.toolTip.SetToolTip(this.NormalizeAudio_ResetDefaultButton, "Reset to default output folder");
+            this.NormalizeAudio_ResetDefaultButton.UseVisualStyleBackColor = false;
+            this.NormalizeAudio_ResetDefaultButton.Click += new System.EventHandler(this.NormalizeAudio_ResetDefaultButton_Click);
+            // 
+            // NormalizeAudio_OpenOutputDirectory
+            // 
+            this.NormalizeAudio_OpenOutputDirectory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudio_OpenOutputDirectory.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.NormalizeAudio_OpenOutputDirectory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.NormalizeAudio_OpenOutputDirectory.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.NormalizeAudio_OpenOutputDirectory.Location = new System.Drawing.Point(713, 44);
+            this.NormalizeAudio_OpenOutputDirectory.Name = "NormalizeAudio_OpenOutputDirectory";
+            this.NormalizeAudio_OpenOutputDirectory.Size = new System.Drawing.Size(19, 23);
+            this.NormalizeAudio_OpenOutputDirectory.TabIndex = 61;
+            this.NormalizeAudio_OpenOutputDirectory.Text = "▶";
+            this.toolTip.SetToolTip(this.NormalizeAudio_OpenOutputDirectory, "Open output folder");
+            this.NormalizeAudio_OpenOutputDirectory.UseVisualStyleBackColor = false;
+            this.NormalizeAudio_OpenOutputDirectory.Click += new System.EventHandler(this.NormalizeAudio_OpenOutputDirectory_Click);
+            // 
+            // NormalizeAudio_SetOutputButton
+            // 
+            this.NormalizeAudio_SetOutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudio_SetOutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.NormalizeAudio_SetOutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.NormalizeAudio_SetOutputButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.NormalizeAudio_SetOutputButton.Location = new System.Drawing.Point(762, 44);
+            this.NormalizeAudio_SetOutputButton.Name = "NormalizeAudio_SetOutputButton";
+            this.NormalizeAudio_SetOutputButton.Size = new System.Drawing.Size(117, 23);
+            this.NormalizeAudio_SetOutputButton.TabIndex = 25;
+            this.NormalizeAudio_SetOutputButton.Text = "Set Output Folder";
+            this.toolTip.SetToolTip(this.NormalizeAudio_SetOutputButton, "Change output folder");
+            this.NormalizeAudio_SetOutputButton.UseVisualStyleBackColor = false;
+            this.NormalizeAudio_SetOutputButton.Click += new System.EventHandler(this.NormalizeAudio_SetOutputButton_Click);
+            // 
+            // NormalizeAudio_Progressbar
+            // 
+            this.NormalizeAudio_Progressbar.Location = new System.Drawing.Point(6, 75);
+            this.NormalizeAudio_Progressbar.Name = "NormalizeAudio_Progressbar";
+            this.NormalizeAudio_Progressbar.Size = new System.Drawing.Size(762, 20);
+            this.NormalizeAudio_Progressbar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.NormalizeAudio_Progressbar.TabIndex = 24;
+            this.toolTip.SetToolTip(this.NormalizeAudio_Progressbar, "Total progress indicator");
+            // 
+            // NormalizeAudio_OutputDirectory
+            // 
+            this.NormalizeAudio_OutputDirectory.Enabled = false;
+            this.NormalizeAudio_OutputDirectory.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.NormalizeAudio_OutputDirectory.Location = new System.Drawing.Point(6, 45);
+            this.NormalizeAudio_OutputDirectory.Name = "NormalizeAudio_OutputDirectory";
+            this.NormalizeAudio_OutputDirectory.Size = new System.Drawing.Size(701, 23);
+            this.toolTip.SetToolTip(this.NormalizeAudio_OutputDirectory, "Existing files are kept. If a filename is already taken, the normalized file gets a suffix.");
+            this.NormalizeAudio_OutputDirectory.TabIndex = 23;
+            this.toolTip.SetToolTip(this.NormalizeAudio_OutputDirectory, "Output folder path");
+            // 
+            // NormalizeAudio_StartNormalizingAudioButton
+            // 
+            this.NormalizeAudio_StartNormalizingAudioButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudio_StartNormalizingAudioButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.NormalizeAudio_StartNormalizingAudioButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.NormalizeAudio_StartNormalizingAudioButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.NormalizeAudio_StartNormalizingAudioButton.Location = new System.Drawing.Point(774, 73);
+            this.NormalizeAudio_StartNormalizingAudioButton.Name = "NormalizeAudio_StartNormalizingAudioButton";
+            this.NormalizeAudio_StartNormalizingAudioButton.Size = new System.Drawing.Size(105, 23);
+            this.toolTip.SetToolTip(this.NormalizeAudio_StartNormalizingAudioButton, "Normalizes each audio track independently. Hover over a finished or failed row to see its output paths or error details.");
+            this.NormalizeAudio_StartNormalizingAudioButton.TabIndex = 22;
+            this.NormalizeAudio_StartNormalizingAudioButton.Text = "Start Process";
+            this.toolTip.SetToolTip(this.NormalizeAudio_StartNormalizingAudioButton, "Start processing the encoding list");
+            this.NormalizeAudio_StartNormalizingAudioButton.UseVisualStyleBackColor = false;
+            this.NormalizeAudio_StartNormalizingAudioButton.Click += new System.EventHandler(this.NormalizeAudio_StartNormalizingAudioButton_Click);
+            // 
+            // panel104
+            // 
+            this.panel104.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel104.Controls.Add(this.label42);
+            this.panel104.Controls.Add(this.panel105);
+            this.panel104.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel104.Location = new System.Drawing.Point(0, 0);
+            this.panel104.Name = "panel104";
+            this.panel104.Size = new System.Drawing.Size(882, 38);
+            this.panel104.TabIndex = 3;
+            // 
+            // label42
+            // 
+            this.label42.BackColor = System.Drawing.Color.Transparent;
+            this.label42.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label42.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label42.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label42.ForeColor = System.Drawing.Color.White;
+            this.label42.Location = new System.Drawing.Point(55, 0);
+            this.label42.Name = "label42";
+            this.label42.Size = new System.Drawing.Size(447, 38);
+            this.label42.TabIndex = 6;
+            this.label42.Text = "Output";
+            this.label42.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel105
+            // 
+            this.panel105.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel105.Location = new System.Drawing.Point(0, 0);
+            this.panel105.Name = "panel105";
+            this.panel105.Size = new System.Drawing.Size(55, 38);
+            this.panel105.TabIndex = 0;
+            // 
+            // panel106
+            // 
+            this.panel106.Location = new System.Drawing.Point(719, 495);
+            this.panel106.Name = "panel106";
+            this.panel106.Size = new System.Drawing.Size(200, 73);
+            this.panel106.TabIndex = 1;
+            // 
+            // StreamRecorderMainPanel
+            // 
+            this.StreamRecorderMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.StreamRecorderMainPanel.Controls.Add(this.button10);
+            this.StreamRecorderMainPanel.Controls.Add(this.numericUpDown2);
+            this.StreamRecorderMainPanel.Controls.Add(this.checkBox1);
+            this.StreamRecorderMainPanel.Controls.Add(this.panel113);
+            this.StreamRecorderMainPanel.Controls.Add(this.checkBox5);
+            this.StreamRecorderMainPanel.Controls.Add(this.button11);
+            this.StreamRecorderMainPanel.Controls.Add(this.button12);
+            this.StreamRecorderMainPanel.Controls.Add(this.button13);
+            this.StreamRecorderMainPanel.Controls.Add(this.button14);
+            this.StreamRecorderMainPanel.Controls.Add(this.checkBox2);
+            this.StreamRecorderMainPanel.Controls.Add(this.listView1);
+            this.StreamRecorderMainPanel.Controls.Add(this.panel99);
+            this.StreamRecorderMainPanel.Controls.Add(this.panel109);
+            this.StreamRecorderMainPanel.Controls.Add(this.panel112);
+            this.StreamRecorderMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.StreamRecorderMainPanel.Location = new System.Drawing.Point(0, 0);
+            this.StreamRecorderMainPanel.Name = "StreamRecorderMainPanel";
+            this.StreamRecorderMainPanel.Size = new System.Drawing.Size(919, 495);
+            this.StreamRecorderMainPanel.TabIndex = 12;
+            // 
+            // button10
+            // 
+            this.button10.BackColor = System.Drawing.Color.White;
+            this.button10.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button10.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.button10.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button10.Location = new System.Drawing.Point(681, 54);
+            this.button10.Name = "button10";
+            this.button10.Size = new System.Drawing.Size(117, 24);
+            this.button10.TabIndex = 128;
+            this.button10.Text = "M3U8 Downloader";
+            this.toolTip.SetToolTip(this.button10, "Move selected file to M3U8 downloader");
+            this.button10.UseVisualStyleBackColor = false;
+            // 
+            // numericUpDown2
+            // 
+            this.numericUpDown2.Font = new System.Drawing.Font("Bahnschrift", 8F);
+            this.numericUpDown2.Location = new System.Drawing.Point(486, 57);
+            this.numericUpDown2.Name = "numericUpDown2";
+            this.numericUpDown2.Size = new System.Drawing.Size(60, 20);
+            this.numericUpDown2.TabIndex = 127;
+            this.numericUpDown2.Value = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            // 
+            // checkBox1
+            // 
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
+            this.checkBox1.Location = new System.Drawing.Point(379, 61);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(103, 16);
+            this.checkBox1.TabIndex = 126;
+            this.checkBox1.Text = "Paralell download";
+            this.toolTip.SetToolTip(this.checkBox1, "Hide ffmpeg encoder window from showing");
+            this.checkBox1.UseVisualStyleBackColor = true;
+            // 
+            // panel113
+            // 
+            this.panel113.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel113.Location = new System.Drawing.Point(273, 52);
+            this.panel113.Name = "panel113";
+            this.panel113.Size = new System.Drawing.Size(1, 27);
+            this.panel113.TabIndex = 120;
+            // 
+            // checkBox5
+            // 
+            this.checkBox5.AutoSize = true;
+            this.checkBox5.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
+            this.checkBox5.Location = new System.Drawing.Point(555, 63);
+            this.checkBox5.Name = "checkBox5";
+            this.checkBox5.Size = new System.Drawing.Size(82, 16);
+            this.checkBox5.TabIndex = 124;
+            this.checkBox5.Text = "Hide Console";
+            this.toolTip.SetToolTip(this.checkBox5, "Hide ffmpeg encoder window from showing");
+            this.checkBox5.UseVisualStyleBackColor = true;
+            // 
+            // button11
+            // 
+            this.button11.BackColor = System.Drawing.Color.White;
+            this.button11.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button11.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.button11.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button11.Location = new System.Drawing.Point(280, 53);
+            this.button11.Name = "button11";
+            this.button11.Size = new System.Drawing.Size(93, 24);
+            this.button11.TabIndex = 125;
+            this.button11.Text = "Clear List";
+            this.toolTip.SetToolTip(this.button11, "Clear the list");
+            this.button11.UseVisualStyleBackColor = false;
+            // 
+            // button12
+            // 
+            this.button12.BackColor = System.Drawing.Color.White;
+            this.button12.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button12.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.button12.Location = new System.Drawing.Point(804, 53);
+            this.button12.Name = "button12";
+            this.button12.Size = new System.Drawing.Size(105, 24);
+            this.button12.TabIndex = 123;
+            this.button12.Text = "Play Selected ▶";
+            this.toolTip.SetToolTip(this.button12, "Play selected HLS/M3U8");
+            this.button12.UseVisualStyleBackColor = false;
+            // 
+            // button13
+            // 
+            this.button13.BackColor = System.Drawing.Color.White;
+            this.button13.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.button13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button13.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.button13.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button13.Location = new System.Drawing.Point(150, 53);
+            this.button13.Name = "button13";
+            this.button13.Size = new System.Drawing.Size(117, 24);
+            this.button13.TabIndex = 122;
+            this.button13.Text = "Remove Selected";
+            this.toolTip.SetToolTip(this.button13, "Remove selected item from the list");
+            this.button13.UseVisualStyleBackColor = false;
+            // 
+            // button14
+            // 
+            this.button14.BackColor = System.Drawing.Color.White;
+            this.button14.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button14.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.button14.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button14.Location = new System.Drawing.Point(27, 53);
+            this.button14.Name = "button14";
+            this.button14.Size = new System.Drawing.Size(117, 24);
+            this.button14.TabIndex = 121;
+            this.button14.Text = "Add HLS/M3U8 URL";
+            this.toolTip.SetToolTip(this.button14, "Manually add HLS/M3U8 information");
+            this.button14.UseVisualStyleBackColor = false;
+            // 
+            // checkBox2
+            // 
+            this.checkBox2.AutoSize = true;
+            this.checkBox2.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
+            this.checkBox2.Location = new System.Drawing.Point(555, 48);
+            this.checkBox2.Name = "checkBox2";
+            this.checkBox2.Size = new System.Drawing.Size(111, 16);
+            this.checkBox2.TabIndex = 110;
+            this.checkBox2.Text = "Segment  download";
+            this.toolTip.SetToolTip(this.checkBox2, "Set ffmpeg window hidden or visible");
+            this.checkBox2.UseVisualStyleBackColor = true;
+            // 
+            // listView1
+            // 
+            this.listView1.AllowDrop = true;
+            this.listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader5,
+            this.columnHeader6,
+            this.columnHeader13});
+            this.listView1.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.listView1.FullRowSelect = true;
+            this.listView1.GridLines = true;
+            this.listView1.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.listView1.HideSelection = false;
+            this.listView1.Location = new System.Drawing.Point(27, 85);
+            this.listView1.MultiSelect = false;
+            this.listView1.Name = "listView1";
+            this.listView1.Size = new System.Drawing.Size(882, 286);
+            this.listView1.TabIndex = 112;
+            this.listView1.UseCompatibleStateImageBehavior = false;
+            this.listView1.View = System.Windows.Forms.View.Details;
+            // 
+            // columnHeader5
+            // 
+            this.columnHeader5.Text = "Name";
+            this.columnHeader5.Width = 130;
+            // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "URL";
+            this.columnHeader6.Width = 655;
+            // 
+            // columnHeader13
+            // 
+            this.columnHeader13.Text = "Status";
+            this.columnHeader13.Width = 70;
+            // 
+            // panel99
+            // 
+            this.panel99.Controls.Add(this.label57);
+            this.panel99.Controls.Add(this.label58);
+            this.panel99.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel99.Location = new System.Drawing.Point(0, 0);
+            this.panel99.Name = "panel99";
+            this.panel99.Size = new System.Drawing.Size(919, 44);
+            this.panel99.TabIndex = 8;
+            // 
+            // label57
+            // 
+            this.label57.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
+            this.label57.Location = new System.Drawing.Point(207, 18);
+            this.label57.Name = "label57";
+            this.label57.Size = new System.Drawing.Size(664, 15);
+            this.label57.TabIndex = 89;
+            this.label57.Text = "Record livestreams using M3U8 or HLS streams.";
+            this.label57.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label58
+            // 
+            this.label58.BackColor = System.Drawing.Color.Transparent;
+            this.label58.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label58.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label58.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
+            this.label58.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
+            this.label58.Location = new System.Drawing.Point(22, 0);
+            this.label58.Name = "label58";
+            this.label58.Size = new System.Drawing.Size(897, 44);
+            this.label58.TabIndex = 7;
+            this.label58.Text = "STREAM RECORDER";
+            this.label58.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel109
+            // 
+            this.panel109.BackColor = System.Drawing.Color.White;
+            this.panel109.Controls.Add(this.button5);
+            this.panel109.Controls.Add(this.button6);
+            this.panel109.Controls.Add(this.button7);
+            this.panel109.Controls.Add(this.progressBar1);
+            this.panel109.Controls.Add(this.textBox1);
+            this.panel109.Controls.Add(this.button8);
+            this.panel109.Controls.Add(this.panel110);
+            this.panel109.Location = new System.Drawing.Point(27, 377);
+            this.panel109.Name = "panel109";
+            this.panel109.Size = new System.Drawing.Size(882, 106);
+            this.panel109.TabIndex = 2;
+            // 
+            // button5
+            // 
+            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button5.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.button5.Location = new System.Drawing.Point(737, 44);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(19, 23);
+            this.button5.TabIndex = 60;
+            this.button5.Text = "✓";
+            this.toolTip.SetToolTip(this.button5, "Reset to default output folder");
+            this.button5.UseVisualStyleBackColor = false;
+            // 
+            // button6
+            // 
+            this.button6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.button6.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button6.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.button6.Location = new System.Drawing.Point(713, 44);
+            this.button6.Name = "button6";
+            this.button6.Size = new System.Drawing.Size(19, 23);
+            this.button6.TabIndex = 61;
+            this.button6.Text = "▶";
+            this.toolTip.SetToolTip(this.button6, "Open output folder");
+            this.button6.UseVisualStyleBackColor = false;
+            // 
+            // button7
+            // 
+            this.button7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.button7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button7.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.button7.Location = new System.Drawing.Point(762, 44);
+            this.button7.Name = "button7";
+            this.button7.Size = new System.Drawing.Size(117, 23);
+            this.button7.TabIndex = 25;
+            this.button7.Text = "Set Output Folder";
+            this.toolTip.SetToolTip(this.button7, "Change output folder");
+            this.button7.UseVisualStyleBackColor = false;
+            // 
+            // progressBar1
+            // 
+            this.progressBar1.Location = new System.Drawing.Point(6, 75);
+            this.progressBar1.Name = "progressBar1";
+            this.progressBar1.Size = new System.Drawing.Size(762, 20);
+            this.progressBar1.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.progressBar1.TabIndex = 24;
+            this.toolTip.SetToolTip(this.progressBar1, "Total progress indicator");
+            // 
+            // textBox1
+            // 
+            this.textBox1.Enabled = false;
+            this.textBox1.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.textBox1.Location = new System.Drawing.Point(6, 45);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(701, 23);
+            this.textBox1.TabIndex = 23;
+            this.toolTip.SetToolTip(this.textBox1, "Output folder path");
+            // 
+            // button8
+            // 
+            this.button8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.button8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button8.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.button8.Location = new System.Drawing.Point(774, 73);
+            this.button8.Name = "button8";
+            this.button8.Size = new System.Drawing.Size(105, 23);
+            this.button8.TabIndex = 22;
+            this.button8.Text = "Start Process";
+            this.toolTip.SetToolTip(this.button8, "Start processing the encoding list");
+            this.button8.UseVisualStyleBackColor = false;
+            // 
+            // panel110
+            // 
+            this.panel110.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel110.Controls.Add(this.label59);
+            this.panel110.Controls.Add(this.panel111);
+            this.panel110.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel110.Location = new System.Drawing.Point(0, 0);
+            this.panel110.Name = "panel110";
+            this.panel110.Size = new System.Drawing.Size(882, 38);
+            this.panel110.TabIndex = 3;
+            // 
+            // label59
+            // 
+            this.label59.BackColor = System.Drawing.Color.Transparent;
+            this.label59.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label59.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label59.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label59.ForeColor = System.Drawing.Color.White;
+            this.label59.Location = new System.Drawing.Point(55, 0);
+            this.label59.Name = "label59";
+            this.label59.Size = new System.Drawing.Size(447, 38);
+            this.label59.TabIndex = 6;
+            this.label59.Text = "Output";
+            this.label59.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel111
+            // 
+            this.panel111.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel111.Location = new System.Drawing.Point(0, 0);
+            this.panel111.Name = "panel111";
+            this.panel111.Size = new System.Drawing.Size(55, 38);
+            this.panel111.TabIndex = 0;
+            // 
+            // panel112
+            // 
+            this.panel112.Location = new System.Drawing.Point(719, 495);
+            this.panel112.Name = "panel112";
+            this.panel112.Size = new System.Drawing.Size(200, 73);
+            this.panel112.TabIndex = 1;
+            // 
+            // M3U8MainPanel
+            // 
+            this.M3U8MainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.M3U8MainPanel.Controls.Add(this.button4);
+            this.M3U8MainPanel.Controls.Add(this.M3U8_NumDownloadsAsync);
+            this.M3U8MainPanel.Controls.Add(this.M3U8_MultiDownload_CheckBox);
+            this.M3U8MainPanel.Controls.Add(this.panel98);
+            this.M3U8MainPanel.Controls.Add(this.M3U8_HideConsoleCheckbox);
+            this.M3U8MainPanel.Controls.Add(this.M3U8_button_clear);
+            this.M3U8MainPanel.Controls.Add(this.M3U8_PlayButton);
+            this.M3U8MainPanel.Controls.Add(this.M3U8_RemoveM3U8Button);
+            this.M3U8MainPanel.Controls.Add(this.M3U8_AddM3U8Button);
+            this.M3U8MainPanel.Controls.Add(this.M3U8_listView);
+            this.M3U8MainPanel.Controls.Add(this.panel49);
+            this.M3U8MainPanel.Controls.Add(this.panel50);
+            this.M3U8MainPanel.Controls.Add(this.panel53);
+            this.M3U8MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.M3U8MainPanel.Location = new System.Drawing.Point(0, 0);
+            this.M3U8MainPanel.Name = "M3U8MainPanel";
+            this.M3U8MainPanel.Size = new System.Drawing.Size(919, 495);
+            this.M3U8MainPanel.TabIndex = 8;
+            // 
+            // button4
+            // 
+            this.button4.BackColor = System.Drawing.Color.White;
+            this.button4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button4.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button4.Location = new System.Drawing.Point(691, 48);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(107, 24);
+            this.button4.TabIndex = 83;
+            this.button4.Text = "Stream Recorder";
+            this.toolTip.SetToolTip(this.button4, "Move selected file to Stream Recorder");
+            this.button4.UseVisualStyleBackColor = false;
+            // 
+            // M3U8_NumDownloadsAsync
+            // 
+            this.M3U8_NumDownloadsAsync.Font = new System.Drawing.Font("Bahnschrift", 8F);
+            this.M3U8_NumDownloadsAsync.Location = new System.Drawing.Point(486, 51);
+            this.M3U8_NumDownloadsAsync.Name = "M3U8_NumDownloadsAsync";
+            this.M3U8_NumDownloadsAsync.Size = new System.Drawing.Size(60, 20);
+            this.M3U8_NumDownloadsAsync.TabIndex = 82;
+            this.M3U8_NumDownloadsAsync.Value = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            // 
+            // M3U8_MultiDownload_CheckBox
+            // 
+            this.M3U8_MultiDownload_CheckBox.AutoSize = true;
+            this.M3U8_MultiDownload_CheckBox.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
+            this.M3U8_MultiDownload_CheckBox.Location = new System.Drawing.Point(379, 55);
+            this.M3U8_MultiDownload_CheckBox.Name = "M3U8_MultiDownload_CheckBox";
+            this.M3U8_MultiDownload_CheckBox.Size = new System.Drawing.Size(103, 16);
+            this.M3U8_MultiDownload_CheckBox.TabIndex = 81;
+            this.M3U8_MultiDownload_CheckBox.Text = "Paralell download";
+            this.toolTip.SetToolTip(this.M3U8_MultiDownload_CheckBox, "Hide ffmpeg encoder window from showing");
+            this.M3U8_MultiDownload_CheckBox.UseVisualStyleBackColor = true;
+            this.M3U8_MultiDownload_CheckBox.CheckedChanged += new System.EventHandler(this.M3U8_MultiDownload_CheckBox_CheckedChanged);
+            // 
+            // panel98
+            // 
+            this.panel98.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel98.Location = new System.Drawing.Point(273, 46);
+            this.panel98.Name = "panel98";
+            this.panel98.Size = new System.Drawing.Size(1, 27);
+            this.panel98.TabIndex = 8;
+            // 
+            // M3U8_HideConsoleCheckbox
+            // 
+            this.M3U8_HideConsoleCheckbox.AutoSize = true;
+            this.M3U8_HideConsoleCheckbox.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
+            this.M3U8_HideConsoleCheckbox.Location = new System.Drawing.Point(551, 55);
+            this.M3U8_HideConsoleCheckbox.Name = "M3U8_HideConsoleCheckbox";
+            this.M3U8_HideConsoleCheckbox.Size = new System.Drawing.Size(82, 16);
+            this.M3U8_HideConsoleCheckbox.TabIndex = 80;
+            this.M3U8_HideConsoleCheckbox.Text = "Hide Console";
+            this.toolTip.SetToolTip(this.M3U8_HideConsoleCheckbox, "Hide ffmpeg encoder window from showing");
+            this.M3U8_HideConsoleCheckbox.UseVisualStyleBackColor = true;
+            // 
+            // M3U8_button_clear
+            // 
+            this.M3U8_button_clear.BackColor = System.Drawing.Color.White;
+            this.M3U8_button_clear.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.M3U8_button_clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.M3U8_button_clear.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.M3U8_button_clear.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.M3U8_button_clear.Location = new System.Drawing.Point(280, 47);
+            this.M3U8_button_clear.Name = "M3U8_button_clear";
+            this.M3U8_button_clear.Size = new System.Drawing.Size(93, 24);
+            this.M3U8_button_clear.TabIndex = 80;
+            this.M3U8_button_clear.Text = "Clear List";
+            this.toolTip.SetToolTip(this.M3U8_button_clear, "Clear the list");
+            this.M3U8_button_clear.UseVisualStyleBackColor = false;
+            this.M3U8_button_clear.Click += new System.EventHandler(this.M3U8_button_clear_Click);
+            // 
+            // M3U8_PlayButton
+            // 
+            this.M3U8_PlayButton.BackColor = System.Drawing.Color.White;
+            this.M3U8_PlayButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.M3U8_PlayButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.M3U8_PlayButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.M3U8_PlayButton.Location = new System.Drawing.Point(804, 47);
+            this.M3U8_PlayButton.Name = "M3U8_PlayButton";
+            this.M3U8_PlayButton.Size = new System.Drawing.Size(105, 24);
+            this.M3U8_PlayButton.TabIndex = 79;
+            this.M3U8_PlayButton.Text = "Play Selected ▶";
+            this.toolTip.SetToolTip(this.M3U8_PlayButton, "Play selected HLS/M3U8");
+            this.M3U8_PlayButton.UseVisualStyleBackColor = false;
+            this.M3U8_PlayButton.Click += new System.EventHandler(this.HLS_PlayButton_Click);
+            // 
+            // M3U8_RemoveM3U8Button
+            // 
+            this.M3U8_RemoveM3U8Button.BackColor = System.Drawing.Color.White;
+            this.M3U8_RemoveM3U8Button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.M3U8_RemoveM3U8Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.M3U8_RemoveM3U8Button.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.M3U8_RemoveM3U8Button.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.M3U8_RemoveM3U8Button.Location = new System.Drawing.Point(150, 47);
+            this.M3U8_RemoveM3U8Button.Name = "M3U8_RemoveM3U8Button";
+            this.M3U8_RemoveM3U8Button.Size = new System.Drawing.Size(117, 24);
+            this.M3U8_RemoveM3U8Button.TabIndex = 72;
+            this.M3U8_RemoveM3U8Button.Text = "Remove Selected";
+            this.toolTip.SetToolTip(this.M3U8_RemoveM3U8Button, "Remove selected item from the list");
+            this.M3U8_RemoveM3U8Button.UseVisualStyleBackColor = false;
+            this.M3U8_RemoveM3U8Button.Click += new System.EventHandler(this.HLS_RemoveHLSButton_Click);
+            // 
+            // M3U8_AddM3U8Button
+            // 
+            this.M3U8_AddM3U8Button.BackColor = System.Drawing.Color.White;
+            this.M3U8_AddM3U8Button.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.M3U8_AddM3U8Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.M3U8_AddM3U8Button.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.M3U8_AddM3U8Button.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.M3U8_AddM3U8Button.Location = new System.Drawing.Point(27, 47);
+            this.M3U8_AddM3U8Button.Name = "M3U8_AddM3U8Button";
+            this.M3U8_AddM3U8Button.Size = new System.Drawing.Size(117, 24);
+            this.M3U8_AddM3U8Button.TabIndex = 71;
+            this.M3U8_AddM3U8Button.Text = "Add HLS/M3U8 URL";
+            this.toolTip.SetToolTip(this.M3U8_AddM3U8Button, "Manually add HLS/M3U8 information");
+            this.M3U8_AddM3U8Button.UseVisualStyleBackColor = false;
+            this.M3U8_AddM3U8Button.Click += new System.EventHandler(this.M3U8_AddM3U8Button_Click);
+            // 
+            // M3U8_listView
+            // 
+            this.M3U8_listView.AllowDrop = true;
+            this.M3U8_listView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader7,
+            this.columnHeader8,
+            this.columnHeader12});
+            this.M3U8_listView.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.M3U8_listView.FullRowSelect = true;
+            this.M3U8_listView.GridLines = true;
+            this.M3U8_listView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.M3U8_listView.HideSelection = false;
+            this.M3U8_listView.Location = new System.Drawing.Point(27, 77);
+            this.M3U8_listView.MultiSelect = true;
+            this.M3U8_listView.Name = "M3U8_listView";
+            this.M3U8_listView.Size = new System.Drawing.Size(882, 293);
+            this.M3U8_listView.TabIndex = 70;
+            this.M3U8_listView.UseCompatibleStateImageBehavior = false;
+            this.M3U8_listView.View = System.Windows.Forms.View.Details;
+            this.M3U8_listView.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.M3U8_listView_MouseDoubleClick);
+            this.M3U8_listView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MediaList_KeyDown);
+            // 
+            // columnHeader7
+            // 
+            this.columnHeader7.Text = "Name";
+            this.columnHeader7.Width = 130;
+            // 
+            // columnHeader8
+            // 
+            this.columnHeader8.Text = "URL";
+            this.columnHeader8.Width = 655;
+            // 
+            // columnHeader12
+            // 
+            this.columnHeader12.Text = "Status";
+            this.columnHeader12.Width = 70;
+            // 
+            // panel49
+            // 
+            this.panel49.Controls.Add(this.label49);
+            this.panel49.Controls.Add(this.label45);
+            this.panel49.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel49.Location = new System.Drawing.Point(0, 0);
+            this.panel49.Name = "panel49";
+            this.panel49.Size = new System.Drawing.Size(919, 44);
+            this.panel49.TabIndex = 8;
+            // 
+            // label49
+            // 
+            this.label49.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
+            this.label49.Location = new System.Drawing.Point(86, 19);
+            this.label49.Name = "label49";
+            this.label49.Size = new System.Drawing.Size(659, 15);
+            this.label49.TabIndex = 92;
+            this.label49.Text = "Write a M3U8 or HLS network-stream to a local file.";
+            this.label49.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label45
+            // 
+            this.label45.BackColor = System.Drawing.Color.Transparent;
+            this.label45.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label45.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label45.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
+            this.label45.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
+            this.label45.Location = new System.Drawing.Point(22, 0);
+            this.label45.Name = "label45";
+            this.label45.Size = new System.Drawing.Size(897, 44);
+            this.label45.TabIndex = 7;
+            this.label45.Text = "M3U8";
+            this.label45.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel50
+            // 
+            this.panel50.BackColor = System.Drawing.Color.White;
+            this.panel50.Controls.Add(this.M3U8_DefaultOutputButton);
+            this.panel50.Controls.Add(this.M3U8_OpenDirectoryButton);
+            this.panel50.Controls.Add(this.M3U8_OutputButton);
+            this.panel50.Controls.Add(this.M3U8_ProgressBar);
+            this.panel50.Controls.Add(this.M3U8_OutputFolderTextbox);
+            this.panel50.Controls.Add(this.M3U8_StartButton);
+            this.panel50.Controls.Add(this.panel51);
+            this.panel50.Location = new System.Drawing.Point(27, 377);
+            this.panel50.Name = "panel50";
+            this.panel50.Size = new System.Drawing.Size(882, 106);
+            this.panel50.TabIndex = 2;
+            // 
+            // M3U8_DefaultOutputButton
+            // 
+            this.M3U8_DefaultOutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.M3U8_DefaultOutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.M3U8_DefaultOutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.M3U8_DefaultOutputButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.M3U8_DefaultOutputButton.Location = new System.Drawing.Point(738, 44);
+            this.M3U8_DefaultOutputButton.Name = "M3U8_DefaultOutputButton";
+            this.M3U8_DefaultOutputButton.Size = new System.Drawing.Size(19, 23);
+            this.M3U8_DefaultOutputButton.TabIndex = 65;
+            this.M3U8_DefaultOutputButton.Text = "✓";
+            this.toolTip.SetToolTip(this.M3U8_DefaultOutputButton, "Reset to default output folder");
+            this.M3U8_DefaultOutputButton.UseVisualStyleBackColor = false;
+            this.M3U8_DefaultOutputButton.Click += new System.EventHandler(this.M3U8_DefaultOutputButton_Click);
+            // 
+            // M3U8_OpenDirectoryButton
+            // 
+            this.M3U8_OpenDirectoryButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.M3U8_OpenDirectoryButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.M3U8_OpenDirectoryButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.M3U8_OpenDirectoryButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.M3U8_OpenDirectoryButton.Location = new System.Drawing.Point(713, 44);
+            this.M3U8_OpenDirectoryButton.Name = "M3U8_OpenDirectoryButton";
+            this.M3U8_OpenDirectoryButton.Size = new System.Drawing.Size(19, 23);
+            this.M3U8_OpenDirectoryButton.TabIndex = 64;
+            this.M3U8_OpenDirectoryButton.Text = "▶";
+            this.toolTip.SetToolTip(this.M3U8_OpenDirectoryButton, "Open output folder");
+            this.M3U8_OpenDirectoryButton.UseVisualStyleBackColor = false;
+            this.M3U8_OpenDirectoryButton.Click += new System.EventHandler(this.M3U8_OpenDirectoryButton_Click);
+            // 
+            // M3U8_OutputButton
+            // 
+            this.M3U8_OutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.M3U8_OutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.M3U8_OutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.M3U8_OutputButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.M3U8_OutputButton.Location = new System.Drawing.Point(763, 44);
+            this.M3U8_OutputButton.Name = "M3U8_OutputButton";
+            this.M3U8_OutputButton.Size = new System.Drawing.Size(116, 23);
+            this.M3U8_OutputButton.TabIndex = 25;
+            this.M3U8_OutputButton.Text = "Set Output Folder";
+            this.toolTip.SetToolTip(this.M3U8_OutputButton, "Change output folder");
+            this.M3U8_OutputButton.UseVisualStyleBackColor = false;
+            this.M3U8_OutputButton.Click += new System.EventHandler(this.M3U8_OutputButton_Click);
+            // 
+            // M3U8_ProgressBar
+            // 
+            this.M3U8_ProgressBar.Location = new System.Drawing.Point(3, 75);
+            this.M3U8_ProgressBar.Name = "M3U8_ProgressBar";
+            this.M3U8_ProgressBar.Size = new System.Drawing.Size(765, 20);
+            this.M3U8_ProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.M3U8_ProgressBar.TabIndex = 24;
+            // 
+            // M3U8_OutputFolderTextbox
+            // 
+            this.M3U8_OutputFolderTextbox.Enabled = false;
+            this.M3U8_OutputFolderTextbox.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.M3U8_OutputFolderTextbox.Location = new System.Drawing.Point(3, 45);
+            this.M3U8_OutputFolderTextbox.Name = "M3U8_OutputFolderTextbox";
+            this.M3U8_OutputFolderTextbox.Size = new System.Drawing.Size(704, 23);
+            this.M3U8_OutputFolderTextbox.TabIndex = 23;
+            // 
+            // M3U8_StartButton
+            // 
+            this.M3U8_StartButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.M3U8_StartButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.M3U8_StartButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.M3U8_StartButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.M3U8_StartButton.Location = new System.Drawing.Point(774, 73);
+            this.M3U8_StartButton.Name = "M3U8_StartButton";
+            this.M3U8_StartButton.Size = new System.Drawing.Size(105, 23);
+            this.M3U8_StartButton.TabIndex = 22;
+            this.M3U8_StartButton.Text = "Start M3U8";
+            this.toolTip.SetToolTip(this.M3U8_StartButton, "Start processing the HLS/M3U8 list");
+            this.M3U8_StartButton.UseVisualStyleBackColor = false;
+            this.M3U8_StartButton.Click += new System.EventHandler(this.M3U8_StartButton_Click);
+            // 
+            // panel51
+            // 
+            this.panel51.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel51.Controls.Add(this.label46);
+            this.panel51.Controls.Add(this.panel52);
+            this.panel51.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel51.Location = new System.Drawing.Point(0, 0);
+            this.panel51.Name = "panel51";
+            this.panel51.Size = new System.Drawing.Size(882, 38);
+            this.panel51.TabIndex = 3;
+            // 
+            // label46
+            // 
+            this.label46.BackColor = System.Drawing.Color.Transparent;
+            this.label46.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label46.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label46.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label46.ForeColor = System.Drawing.Color.White;
+            this.label46.Location = new System.Drawing.Point(55, 0);
+            this.label46.Name = "label46";
+            this.label46.Size = new System.Drawing.Size(447, 38);
+            this.label46.TabIndex = 6;
+            this.label46.Text = "Output";
+            this.label46.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel52
+            // 
+            this.panel52.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel52.Location = new System.Drawing.Point(0, 0);
+            this.panel52.Name = "panel52";
+            this.panel52.Size = new System.Drawing.Size(55, 38);
+            this.panel52.TabIndex = 0;
+            // 
+            // panel53
+            // 
+            this.panel53.Location = new System.Drawing.Point(719, 495);
+            this.panel53.Name = "panel53";
+            this.panel53.Size = new System.Drawing.Size(200, 73);
+            this.panel53.TabIndex = 1;
             // 
             // CutMainPanel
             // 
@@ -3753,12 +3821,13 @@
             this.Cut_listView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
             this.Cut_listView.HideSelection = false;
             this.Cut_listView.Location = new System.Drawing.Point(3, 69);
-            this.Cut_listView.MultiSelect = false;
+            this.Cut_listView.MultiSelect = true;
             this.Cut_listView.Name = "Cut_listView";
             this.Cut_listView.Size = new System.Drawing.Size(129, 212);
             this.Cut_listView.TabIndex = 72;
             this.Cut_listView.UseCompatibleStateImageBehavior = false;
             this.Cut_listView.View = System.Windows.Forms.View.Details;
+            this.Cut_listView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MediaList_KeyDown);
             // 
             // columnHeader11
             // 
@@ -3916,7 +3985,7 @@
             this.Cut_PreviewLabel.Name = "Cut_PreviewLabel";
             this.Cut_PreviewLabel.Size = new System.Drawing.Size(149, 14);
             this.Cut_PreviewLabel.TabIndex = 47;
-            this.Cut_PreviewLabel.Text = "00:00:00:00 - 00:00:00:00";
+            this.Cut_PreviewLabel.Text = "00:00:00.000 - 00:00:00.000";
             // 
             // label62
             // 
@@ -4258,6 +4327,7 @@
             this.ArgumentMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
             this.ArgumentMainPanel.Controls.Add(this.Argument_ShowRecordStreamTimerButton);
             this.ArgumentMainPanel.Controls.Add(this.Argument_ClearButton);
+            this.ArgumentMainPanel.Controls.Add(this.Argument_CopyCommandButton);
             this.ArgumentMainPanel.Controls.Add(this.Argument_ShowM3U8Button);
             this.ArgumentMainPanel.Controls.Add(this.Argument_ShowMergeButton);
             this.ArgumentMainPanel.Controls.Add(this.Argument_ShowCutButton);
@@ -4301,6 +4371,21 @@
             this.Argument_ClearButton.Text = "Clear Args";
             this.Argument_ClearButton.UseVisualStyleBackColor = false;
             this.Argument_ClearButton.Click += new System.EventHandler(this.Argument_ClearButton_Click);
+            // 
+            // Argument_CopyCommandButton
+            // 
+            this.Argument_CopyCommandButton.BackColor = System.Drawing.Color.White;
+            this.Argument_CopyCommandButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(99, 172, 229);
+            this.Argument_CopyCommandButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Argument_CopyCommandButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.Argument_CopyCommandButton.Location = new System.Drawing.Point(618, 47);
+            this.Argument_CopyCommandButton.Name = "Argument_CopyCommandButton";
+            this.Argument_CopyCommandButton.Size = new System.Drawing.Size(110, 24);
+            this.Argument_CopyCommandButton.TabIndex = 76;
+            this.Argument_CopyCommandButton.Text = "Copy Command";
+            this.Argument_CopyCommandButton.UseVisualStyleBackColor = false;
+            this.toolTip.SetToolTip(this.Argument_CopyCommandButton, "Copies the FFmpeg arguments shown below.");
+            this.Argument_CopyCommandButton.Click += new System.EventHandler(this.Argument_CopyCommandButton_Click);
             // 
             // Argument_ShowM3U8Button
             // 
@@ -4374,6 +4459,7 @@
             this.Argument_ShowEncodeButton.Size = new System.Drawing.Size(93, 24);
             this.Argument_ShowEncodeButton.TabIndex = 70;
             this.Argument_ShowEncodeButton.Text = "Show Encode";
+            this.toolTip.SetToolTip(this.Argument_ShowEncodeButton, "Shows the arguments for the selected Encoder file, or an example if no file is selected.");
             this.Argument_ShowEncodeButton.UseVisualStyleBackColor = false;
             this.Argument_ShowEncodeButton.Click += new System.EventHandler(this.Argument_ShowEncodeButton_Click);
             // 
@@ -5409,7 +5495,6 @@
             // CompanyButton
             // 
             this.CompanyButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(64)))), ((int)(((byte)(82)))));
-            this.CompanyButton.Cursor = System.Windows.Forms.Cursors.Hand;
             this.CompanyButton.Dock = System.Windows.Forms.DockStyle.Fill;
             this.CompanyButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 11F);
             this.CompanyButton.ForeColor = System.Drawing.Color.White;
@@ -5417,9 +5502,8 @@
             this.CompanyButton.Name = "CompanyButton";
             this.CompanyButton.Size = new System.Drawing.Size(200, 73);
             this.CompanyButton.TabIndex = 4;
-            this.CompanyButton.Text = "ByteVault Studio © 2020";
+            this.CompanyButton.Text = "© 2020 N0tiC";
             this.CompanyButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.CompanyButton.Click += new System.EventHandler(this.CompanyButton_Click);
             // 
             // TopPanel
             // 
@@ -5529,16 +5613,23 @@
             this.Load += new System.EventHandler(this.Main_Load);
             this.FullPanel.ResumeLayout(false);
             this.ContainerPanel.ResumeLayout(false);
-            this.MergeMainPanel.ResumeLayout(false);
-            this.panel54.ResumeLayout(false);
-            this.panel54.PerformLayout();
-            this.groupBox3.ResumeLayout(false);
-            this.panel70.ResumeLayout(false);
-            this.panel55.ResumeLayout(false);
-            this.panel58.ResumeLayout(false);
-            this.panel58.PerformLayout();
-            this.panel59.ResumeLayout(false);
-            this.panel57.ResumeLayout(false);
+            this.UpdateMainPanel.ResumeLayout(false);
+            this.panel94.ResumeLayout(false);
+            this.panel96.ResumeLayout(false);
+            this.panel97.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
+            this.panel40.ResumeLayout(false);
+            this.panel42.ResumeLayout(false);
+            this.panel73.ResumeLayout(false);
+            this.panel74.ResumeLayout(false);
+            this.groupBox4.ResumeLayout(false);
+            this.panel72.ResumeLayout(false);
+            this.panel89.ResumeLayout(false);
+            this.panel90.ResumeLayout(false);
+            this.panel91.ResumeLayout(false);
+            this.panel92.ResumeLayout(false);
+            this.panel93.ResumeLayout(false);
+            this.panel75.ResumeLayout(false);
             this.EncoderMainPanel.ResumeLayout(false);
             this.panel13.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
@@ -5547,26 +5638,6 @@
             this.panel37.ResumeLayout(false);
             this.panel37.PerformLayout();
             this.panel47.ResumeLayout(false);
-            this.NormalizeAudioMainPanel.ResumeLayout(false);
-            this.NormalizeAudioMainPanel.PerformLayout();
-            this.panel102.ResumeLayout(false);
-            this.panel103.ResumeLayout(false);
-            this.panel103.PerformLayout();
-            this.panel104.ResumeLayout(false);
-            this.StreamRecorderMainPanel.ResumeLayout(false);
-            this.StreamRecorderMainPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).EndInit();
-            this.panel99.ResumeLayout(false);
-            this.panel109.ResumeLayout(false);
-            this.panel109.PerformLayout();
-            this.panel110.ResumeLayout(false);
-            this.M3U8MainPanel.ResumeLayout(false);
-            this.M3U8MainPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.M3U8_NumDownloadsAsync)).EndInit();
-            this.panel49.ResumeLayout(false);
-            this.panel50.ResumeLayout(false);
-            this.panel50.PerformLayout();
-            this.panel51.ResumeLayout(false);
             this.SettingsMainPanel.ResumeLayout(false);
             this.Settings_NetPanel.ResumeLayout(false);
             this.panel27.ResumeLayout(false);
@@ -5590,23 +5661,37 @@
             this.panel43.PerformLayout();
             this.panel79.ResumeLayout(false);
             this.panel21.ResumeLayout(false);
-            this.UpdateMainPanel.ResumeLayout(false);
-            this.panel94.ResumeLayout(false);
-            this.panel96.ResumeLayout(false);
-            this.panel97.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
-            this.panel40.ResumeLayout(false);
-            this.panel42.ResumeLayout(false);
-            this.panel73.ResumeLayout(false);
-            this.panel74.ResumeLayout(false);
-            this.groupBox4.ResumeLayout(false);
-            this.panel72.ResumeLayout(false);
-            this.panel89.ResumeLayout(false);
-            this.panel90.ResumeLayout(false);
-            this.panel91.ResumeLayout(false);
-            this.panel92.ResumeLayout(false);
-            this.panel93.ResumeLayout(false);
-            this.panel75.ResumeLayout(false);
+            this.MergeMainPanel.ResumeLayout(false);
+            this.panel54.ResumeLayout(false);
+            this.panel54.PerformLayout();
+            this.groupBox3.ResumeLayout(false);
+            this.panel70.ResumeLayout(false);
+            this.panel55.ResumeLayout(false);
+            this.panel58.ResumeLayout(false);
+            this.panel58.PerformLayout();
+            this.panel59.ResumeLayout(false);
+            this.panel57.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.NormalizeAudio_Target)).EndInit();
+            this.NormalizeAudioMainPanel.ResumeLayout(false);
+            this.NormalizeAudioMainPanel.PerformLayout();
+            this.panel102.ResumeLayout(false);
+            this.panel103.ResumeLayout(false);
+            this.panel103.PerformLayout();
+            this.panel104.ResumeLayout(false);
+            this.StreamRecorderMainPanel.ResumeLayout(false);
+            this.StreamRecorderMainPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).EndInit();
+            this.panel99.ResumeLayout(false);
+            this.panel109.ResumeLayout(false);
+            this.panel109.PerformLayout();
+            this.panel110.ResumeLayout(false);
+            this.M3U8MainPanel.ResumeLayout(false);
+            this.M3U8MainPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.M3U8_NumDownloadsAsync)).EndInit();
+            this.panel49.ResumeLayout(false);
+            this.panel50.ResumeLayout(false);
+            this.panel50.PerformLayout();
+            this.panel51.ResumeLayout(false);
             this.CutMainPanel.ResumeLayout(false);
             this.panel14.ResumeLayout(false);
             this.panel14.PerformLayout();
@@ -5769,6 +5854,7 @@
         private System.Windows.Forms.TextBox Encoder_OutputFolderTextBox;
         public System.Windows.Forms.ProgressBar Encoder_ProgressBar;
         public System.Windows.Forms.Button Encoder_StartEncodingProcessButton;
+        private System.Windows.Forms.Button Encoder_ViewCommandButton;
         private System.Windows.Forms.Label label6;
         internal System.Windows.Forms.ComboBox Encoder_OverwriteBox;
         private System.Windows.Forms.Label label5;
@@ -6008,6 +6094,7 @@
         private System.Windows.Forms.Label label33;
         internal System.Windows.Forms.CheckBox Merge_HideConsoleToggle;
         private System.Windows.Forms.Button Argument_ClearButton;
+        private System.Windows.Forms.Button Argument_CopyCommandButton;
         internal System.Windows.Forms.Button Argument_RunArgumentButton;
         private System.Windows.Forms.Label label38;
         private System.Windows.Forms.Button Argument_ShowRecordStreamTimerButton;
@@ -6030,6 +6117,10 @@
         private System.Windows.Forms.Panel panel101;
         private System.Windows.Forms.Panel Menu_NormalizeAudioIndicator;
         private System.Windows.Forms.Panel NormalizeAudioMainPanel;
+        private System.Windows.Forms.Label NormalizeAudio_TargetLabel;
+        private System.Windows.Forms.NumericUpDown NormalizeAudio_Target;
+        private System.Windows.Forms.CheckBox NormalizeAudio_TwoPass;
+        private System.Windows.Forms.CheckBox NormalizeAudio_ExportFlac;
         private System.Windows.Forms.Panel panel102;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Panel panel103;

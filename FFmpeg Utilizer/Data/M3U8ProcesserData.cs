@@ -15,6 +15,7 @@ namespace FFmpeg_Utilizer.Data
             this.hideConsole = hideConsole;
         }
 
-        public void Add(string name, string url) => queue.Enqueue(new M3U8Argument(name, url));
+        public void Add(string name, string url, M3U8Argument source) =>
+            queue.Enqueue(new M3U8Argument(name, url, source?.program, source?.referer, source?.userAgent, source?.requestHeaders));
     }
 }

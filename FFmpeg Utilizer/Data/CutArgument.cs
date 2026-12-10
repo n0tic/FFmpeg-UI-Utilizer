@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System;
+using System.Globalization;
 
 namespace FFmpeg_Utilizer.Data
 {
@@ -36,10 +38,14 @@ namespace FFmpeg_Utilizer.Data
 
             if (vCodec != Libs.VCodec.Default) args += " -c:v " + vCodec.ToString();
             if (aCodec != Libs.ACodec.Default) args += " -c:a " + aCodec.ToString();
-            args += " -crf " + crf;
-            if (preset != Libs.Preset.Default) args += " -preset " + preset.ToString();
-            args += " -ss " + timestamps.Peek().startTime;
-            args += " -t " + timestamps.Peek().endTime;
+            if (!Libs.IsHardwareEncoder(vCodec))
+            {
+                args += " -crf " + crf;
+                if (preset != Libs.Preset.Default) args += " -preset " + preset.ToString();
+            }
+            TimeStamps range = timestamps.Peek();
+            args += " -ss " + TimeStamps.Format(range.Start);
+            args += " -t " + TimeStamps.Format(range.End - range.Start);
             args += " -map 0";
 
             if (inputMedia != null)
@@ -52,15 +58,21 @@ namespace FFmpeg_Utilizer.Data
 
     public class TimeStamps
     {
-        public int id;
-        public string startTime;
-        public string endTime;
+        public readonly int id;
+        public TimeSpan Start { get; }
+        public TimeSpan End { get; }
 
-        public TimeStamps(string startTime, string endTime, int id)
+        public TimeStamps(TimeSpan startTime, TimeSpan endTime, int id)
         {
+            if (startTime < TimeSpan.Zero || endTime <= startTime)
+                throw new ArgumentOutOfRangeException(nameof(endTime), "Enter an end timestamp after the start.");
+
             this.id = id;
-            this.startTime = startTime;
-            this.endTime = endTime;
+            Start = startTime;
+            End = endTime;
         }
+
+        public static string Format(TimeSpan time) => string.Format(CultureInfo.InvariantCulture,
+            "{0:00}:{1:00}:{2:00}.{3:000}", (int)time.TotalHours, time.Minutes, time.Seconds, time.Milliseconds);
     }
 }

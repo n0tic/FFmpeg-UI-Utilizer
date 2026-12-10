@@ -22,116 +22,101 @@ class VideoDetectorBackground {
     console.log('🎬 Background script initialized');
   }
 
-  setupWebRequestListener() {
-    console.log('🔧 Setting up webRequest listener...');
-    
-    chrome.webRequest.onBeforeSendHeaders.addListener((details) => {
-      let cleanUrl = details.url;
-      
-      // Remove parameters from URL for pattern matching
-      if (/\?/.test(details.url)) {
-        cleanUrl = details.url.slice(0, details.url.indexOf("?"));
-      }
+setupWebRequestListener() {
+  console.log('🔧 Setting up webRequest listener...');
 
-      // Test patterns - standard video and audio detection
-      const isM3u8 = this.pattern_m3u8.test(cleanUrl) || this.pattern_streaming.test(cleanUrl);
-      const isVideo = this.pattern_video.test(cleanUrl);
-      const isAudio = this.pattern_audio.test(cleanUrl);
-      
-      // Additional streaming pattern check (more specific)
-      const isStream = (details.url.toLowerCase().includes('m3u8') || 
-                       details.url.toLowerCase().includes('playlist.m3u8')) &&
-                      !this.isWebAppManifest(details.url);
-      
-      // Special live streaming patterns (exclude web manifests)
-      const isLiveStream = (details.url.toLowerCase().includes('live-edge') ||
-                           details.url.toLowerCase().includes('amlst')) &&
-                          details.url.toLowerCase().includes('playlist') &&
-                          !this.isWebAppManifest(details.url);
+  chrome.webRequest.onBeforeSendHeaders.addListener((details) => {
+    let cleanUrl = details.url;
 
-      // Detect video and audio only (no YouTube)
-      if ((isM3u8 || isVideo || isAudio || isStream || isLiveStream) && 
-          !this.isWebAppManifest(details.url)) {
-        
-        // Initialize tab data if not exists
-        if (!(details.tabId in this.tabs)) {
-          this.tabs[details.tabId] = {
-            m3u8List: [],
-            videoList: [],
-            audioList: [],
-            title: ''
-          };
-        }
+    if (/\?/.test(details.url)) {
+      cleanUrl = details.url.slice(0, details.url.indexOf("?"));
+    }
 
-        // Get format first
-        const format = this.extractFormat(details.url);
-        
-        // Get tab data reference
-        const tabData = this.tabs[details.tabId];
+    const isM3u8 = this.pattern_m3u8.test(cleanUrl) || this.pattern_streaming.test(cleanUrl);
+    const isVideo = this.pattern_video.test(cleanUrl);
+    const isAudio = this.pattern_audio.test(cleanUrl);
 
-        // Smart filename generation - much better than generic names!
-        const smartName = this.generateSmartFilename(details.url, tabData.title, tabData, format);
-        
-        // Determine media type for categorization - standard detection
-        let mediaType = 'unknown';
-        if (isAudio) {
-          mediaType = 'audio';
-        } else if (isM3u8 || isStream || isLiveStream) {
-          mediaType = 'stream';
-        } else if (isVideo) {
-          mediaType = 'video';
-        }
+    const isStream = (details.url.toLowerCase().includes('m3u8') || 
+                     details.url.toLowerCase().includes('playlist.m3u8')) &&
+                    !this.isWebAppManifest(details.url);
 
-        const media = {
-          name: smartName,
-          url: details.url,
-          format: format,
-          mediaType: mediaType,
-          timestamp: Date.now()
+    const isLiveStream = (details.url.toLowerCase().includes('live-edge') ||
+                         details.url.toLowerCase().includes('amlst')) &&
+                        details.url.toLowerCase().includes('playlist') &&
+                        !this.isWebAppManifest(details.url);
+
+    if ((isM3u8 || isVideo || isAudio || isStream || isLiveStream) && 
+        !this.isWebAppManifest(details.url)) {
+
+      if (!(details.tabId in this.tabs)) {
+        this.tabs[details.tabId] = {
+          m3u8List: [],
+          videoList: [],
+          audioList: [],
+          title: ''
         };
-
-        // Enhanced deduplication - check for quality variations of same video
-        const isDuplicate = this.isDuplicateVideo(tabData, media);
-
-        if (!isDuplicate) {
-          if (isAudio) {
-            tabData.audioList.push(media);
-          } else if (isM3u8 || isStream || isLiveStream) {
-            tabData.m3u8List.push(media);
-          } else if (isVideo) {
-            tabData.videoList.push(media);
-          }
-
-          console.log('🎬 Media detected:', media);
-          
-          // Update badge immediately
-          const totalVideos = tabData.m3u8List.length + tabData.videoList.length + tabData.audioList.length;
-          this.updateBadge(details.tabId, totalVideos);
-
-          // REAL-TIME STORAGE UPDATE - for instant popup access (V3 compliant)
-          this.updateStorageForTab(details.tabId, tabData);
-        }
-
-        // Get tab title with cleaning (from original code)
-        if (details.tabId && details.tabId >= 0) {
-          chrome.tabs.get(details.tabId, (tab) => {
-            if (chrome.runtime.lastError) {
-              console.log('Tab get error:', chrome.runtime.lastError.message);
-              return;
-            }
-            if (this.tabs[details.tabId] && tab && tab.title) {
-              // Clean up page title - remove URLs and domain suffixes
-              const cleanTitle = tab.title
-                .replace(/(https?:\/\/[^\s]+)/g, "")
-                .replace(/ - [a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}/gi, "")
-                .trim();
-              this.tabs[details.tabId].title = cleanTitle || tab.title;
-            }
-          });
-        }
       }
-    }, {urls: ["<all_urls>"]}, ["requestHeaders"]);
-  }
+
+      const format = this.extractFormat(details.url);
+      const tabData = this.tabs[details.tabId];
+
+      let mediaType = 'unknown';
+      if (isAudio) {
+        mediaType = 'audio';
+      } else if (isM3u8 || isStream || isLiveStream) {
+        mediaType = 'stream';
+      } else if (isVideo) {
+        mediaType = 'video';
+      }
+
+      if (details.tabId && details.tabId >= 0) {
+        chrome.tabs.get(details.tabId, (tab) => {
+          if (chrome.runtime.lastError) {
+            console.log('Tab get error:', chrome.runtime.lastError.message);
+            return;
+          }
+          if (this.tabs[details.tabId] && tab && tab.title) {
+            const cleanTitle = tab.title
+              .replace(/(https?:\/\/[^\s]+)/g, "")
+              .replace(/ - [a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}/gi, "")
+              .trim();
+            this.tabs[details.tabId].title = cleanTitle || tab.title;
+
+            const format = this.extractFormat(details.url);
+            const tabData = this.tabs[details.tabId];
+            const smartName = this.generateSmartFilename(details.url, tabData.title, tabData, format);
+
+            const media = {
+              name: smartName,
+              url: details.url,
+              format: format,
+              mediaType: mediaType,
+              timestamp: Date.now()
+            };
+
+            const isDuplicate = this.isDuplicateVideo(tabData, media);
+            if (!isDuplicate) {
+              if (isAudio) {
+                tabData.audioList.push(media);
+              } else if (isM3u8 || isStream || isLiveStream) {
+                tabData.m3u8List.push(media);
+              } else if (isVideo) {
+                tabData.videoList.push(media);
+              }
+
+              console.log('🎬 Media detected (delayed):', media);
+
+              const totalVideos = tabData.m3u8List.length + tabData.videoList.length + tabData.audioList.length;
+              this.updateBadge(details.tabId, totalVideos);
+              this.updateStorageForTab(details.tabId, tabData);
+            }
+          }
+        });
+      }
+    }
+  }, {urls: ["<all_urls>"]}, ["requestHeaders"]);
+}
+
 
   setupTabListener() {
     // Reset data when tab updates
@@ -456,8 +441,8 @@ class VideoDetectorBackground {
       // 4. Generate timestamp
       const timestamp = this.generateTimestamp();
       
-      // 5. Construct smart filename
-      const smartName = `${platform}_${cleanTitle}_${timestamp}_${sequenceNumber}.${format}`;
+      // 5. Construct smart filename (without underscores for better readability)
+      const smartName = `${platform} ${cleanTitle} ${timestamp} ${sequenceNumber}.${format}`;
       
       // 6. Sanitize and limit length
       return this.sanitizeFilename(smartName);
@@ -498,7 +483,7 @@ class VideoDetectorBackground {
 
   cleanTitleForFilename(title) {
     if (!title || title === 'Unknown') {
-      return 'Video';
+      return 'Media';
     }
     
     return title
@@ -509,13 +494,14 @@ class VideoDetectorBackground {
       .replace(/^(watch\s*[-:]\s*|video\s*[-:]\s*)/i, '')
       // Remove special characters that cause filename issues
       .replace(/[<>:"/\\|?*]/g, '')
-      // Replace spaces and multiple spaces with underscores
-      .replace(/\s+/g, '_')
-      // Remove leading/trailing underscores
-      .replace(/^_+|_+$/g, '')
+      // Replace multiple spaces with single space
+      .replace(/\s+/g, ' ')
+      // Remove leading/trailing spaces
+      .replace(/^\s+|\s+$/g, '')
       // Limit length for readability
       .substring(0, 50)
-      || 'Video'; // Fallback if nothing left
+      // Use the actual cleaned title, don't fall back to generic "Video"
+      || title.replace(/[<>:"/\\|?*]/g, '').substring(0, 50) || 'Media';
   }
 
   generateTimestamp() {
@@ -552,11 +538,11 @@ class VideoDetectorBackground {
         fileName = url.slice(url.lastIndexOf("/") + 1, url.length);
       }
       
-      // Add timestamp to make it unique
+      // Add timestamp to make it unique (no underscores)
       const timestamp = this.generateTimestamp();
       const baseName = fileName.split('.')[0] || 'media';
       
-      return `${baseName}_${timestamp}.${format}`;
+      return `${baseName} ${timestamp}.${format}`;
       
     } catch (error) {
       return `media_${Date.now()}.${format}`;

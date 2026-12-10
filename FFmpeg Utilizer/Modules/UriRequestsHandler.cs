@@ -1,11 +1,14 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
+using System.Web;
 using System.Windows.Forms;
+using FFmpeg_Utilizer.Data;
 
 namespace FFmpeg_Utilizer.Modules
 {
@@ -15,7 +18,13 @@ namespace FFmpeg_Utilizer.Modules
         private int port;
         private TcpListener tcpListener;
         private Thread tcpListenerThread;
-        private bool isServerStarted = false;
+        private volatile bool isServerStarted = false;
+        private readonly ConcurrentQueue<M3U8Argument> pendingMediaItems = new ConcurrentQueue<M3U8Argument>();
+        private const string RefererHeader = "X-FFmpeg-Referer";
+        private const string UserAgentHeader = "X-FFmpeg-User-Agent";
+        private static readonly string[] MediaCredentialNames = { "Cookie", "Authorization", "Origin" };
+        private const string MediaCredentialPrefix = "X-FFmpeg-Media-";
+        private int uiDrainScheduled;
 
         // Enhanced media type validation
         private readonly HashSet<string> supportedVideoFormats = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -35,7 +44,7 @@ namespace FFmpeg_Utilizer.Modules
 
         private readonly HashSet<string> supportedMethods = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "GET", "HEAD", "OPTIONS"
+            "GET", "HEAD", "OPTIONS", "POST"
         };
 
         public UriRequestsHandler(Main _main, int _port)
@@ -49,13 +58,13 @@ namespace FFmpeg_Utilizer.Modules
             try
             {
                 tcpListener = new TcpListener(IPAddress.Parse("127.0.0.1"), port);
+                tcpListener.Start();
+                isServerStarted = true;
                 tcpListenerThread = new Thread(new ThreadStart(ListenForClientRequests))
                 {
                     IsBackground = true
                 };
-                tcpListener.Start();
                 tcpListenerThread.Start();
-                isServerStarted = true;
 
                 //main.notice.SetNotice($"URI Server started on port {port}", NoticeModule.TypeNotice.Success);
                 main.SetURIServerStatus(true);
@@ -63,11 +72,15 @@ namespace FFmpeg_Utilizer.Modules
             }
             catch (SocketException ex)
             {
+                isServerStarted = false;
+                tcpListener?.Stop();
                 main.notice.SetNotice($"Failed to start server on port {port}: {ex.Message}", NoticeModule.TypeNotice.Error);
                 return false;
             }
             catch (Exception ex)
             {
+                isServerStarted = false;
+                tcpListener?.Stop();
                 main.notice.SetNotice($"Unexpected error starting server: {ex.Message}", NoticeModule.TypeNotice.Error);
                 return false;
             }
@@ -91,7 +104,7 @@ namespace FFmpeg_Utilizer.Modules
             }
             catch (SocketException ex)
             {
-                if (isServerStarted) // Only log if server should be running
+                if (isServerStarted)
                 {
                     main.notice.SetNotice($"Socket error in listener: {ex.Message}", NoticeModule.TypeNotice.Error);
                 }
@@ -106,44 +119,53 @@ namespace FFmpeg_Utilizer.Modules
         {
             try
             {
-                byte[] bytes = new byte[1024];
-                NetworkStream stream = client.GetStream();
+                client.ReceiveTimeout = 5000;
+                client.SendTimeout = 5000;
 
-                int length = stream.Read(bytes, 0, bytes.Length);
-                if (length == 0) return;
-
-                string request = Encoding.UTF8.GetString(bytes, 0, length);
-                var httpRequest = ParseHttpRequest(request);
-
-                if (httpRequest == null)
+                using (NetworkStream stream = client.GetStream())
                 {
-                    SendErrorResponse(stream, "400 Bad Request", "Invalid HTTP request");
-                    return;
-                }
+                    string request = ReadHttpRequest(stream);
 
-                // Validate HTTP method against supported methods
-                if (!supportedMethods.Contains(httpRequest.Method))
-                {
-                    SendErrorResponse(stream, "405 Method Not Allowed", $"Method \'{httpRequest.Method}\' not supported. Supported methods: {string.Join(", ", supportedMethods)}");
-                    return;
-                }
+                    if (string.IsNullOrWhiteSpace(request))
+                    {
+                        return;
+                    }
 
-                // Handle different HTTP methods
-                switch (httpRequest.Method.ToUpper())
-                {
-                    case "OPTIONS":
-                        HandleOptionsRequest(stream, httpRequest);
-                        break;
-                    case "HEAD":
-                        HandleHeadRequest(stream, httpRequest);
-                        break;
-                    case "GET":
-                        HandleGetRequest(stream, httpRequest);
-                        break;
-                    default:
-                        // This should never happen due to the validation above, but keeping for safety
-                        SendErrorResponse(stream, "405 Method Not Allowed", "Method not supported");
-                        break;
+                    var httpRequest = ParseHttpRequest(request);
+
+                    if (httpRequest == null)
+                    {
+                        SendErrorResponse(stream, "400 Bad Request", "Invalid HTTP request");
+                        Console.WriteLine("400 Bad Request - Invalid HTTP request");
+                        return;
+                    }
+
+                    if (!supportedMethods.Contains(httpRequest.Method))
+                    {
+                        SendErrorResponse(stream, "405 Method Not Allowed", $"Method '{httpRequest.Method}' not supported.", httpRequest);
+                        Console.WriteLine($"405 Method Not Allowed - Method {httpRequest.Method} not supported.");
+                        return;
+                    }
+
+                    switch (httpRequest.Method.ToUpperInvariant())
+                    {
+                        case "OPTIONS":
+                            HandleOptionsRequest(stream, httpRequest);
+                            break;
+                        case "HEAD":
+                            HandleHeadRequest(stream, httpRequest);
+                            break;
+                        case "GET":
+                            HandleGetRequest(stream, httpRequest);
+                            break;
+                        case "POST":
+                            HandlePreviewRequest(stream, httpRequest);
+                            break;
+                        default:
+                            SendErrorResponse(stream, "405 Method Not Allowed", "Method not supported", httpRequest);
+                            Console.WriteLine($"405 Method Not Allowed - Method {httpRequest.Method} not supported.");
+                            break;
+                    }
                 }
             }
             catch (Exception ex)
@@ -152,49 +174,88 @@ namespace FFmpeg_Utilizer.Modules
             }
         }
 
+        private string ReadHttpRequest(NetworkStream stream)
+        {
+            try
+            {
+                byte[] buffer = new byte[4096];
+                StringBuilder requestBuilder = new StringBuilder();
+
+                int totalBytesRead = 0;
+                int maxBytesToRead = 64 * 1024;
+
+                while (totalBytesRead < maxBytesToRead)
+                {
+                    int bytesRead = stream.Read(buffer, 0, buffer.Length);
+                    if (bytesRead <= 0)
+                    {
+                        break;
+                    }
+
+                    totalBytesRead += bytesRead;
+                    requestBuilder.Append(Encoding.UTF8.GetString(buffer, 0, bytesRead));
+
+                    if (requestBuilder.ToString().Contains("\r\n\r\n"))
+                    {
+                        break;
+                    }
+                }
+
+                return requestBuilder.ToString();
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         private HttpRequestInfo ParseHttpRequest(string request)
         {
             try
             {
-                string[] lines = request.Split(new[] { "\r\n\r\n", "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
+                string[] headerLines = request.Split(new[] { "\r\n" }, StringSplitOptions.None);
+                if (headerLines.Length == 0) return null;
 
-                if (lines.Length == 0) return null;
+                string requestLine = headerLines[0];
+                if (string.IsNullOrWhiteSpace(requestLine)) return null;
 
-                string[] firstLine = lines[0].Split(' ');
+                string[] firstLine = requestLine.Split(' ');
                 if (firstLine.Length < 3) return null;
 
                 var httpRequest = new HttpRequestInfo
                 {
-                    Method = firstLine[0],
-                    RawUrl = firstLine[1],
-                    HttpVersion = firstLine[2]
+                    Method = firstLine[0].Trim(),
+                    RawUrl = firstLine[1].Trim(),
+                    HttpVersion = firstLine[2].Trim(),
+                    Headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
+                    QueryParameters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
                 };
 
-                // Parse URL and query parameters
-                if (httpRequest.RawUrl.Contains('?'))
+                if (httpRequest.RawUrl.Contains("?"))
                 {
-                    string[] urlParts = httpRequest.RawUrl.Split('?');
-                    httpRequest.Path = urlParts[0];
-                    httpRequest.QueryString = urlParts[1];
+                    int queryIndex = httpRequest.RawUrl.IndexOf('?');
+                    httpRequest.Path = httpRequest.RawUrl.Substring(0, queryIndex);
+                    httpRequest.QueryString = queryIndex < httpRequest.RawUrl.Length - 1
+                        ? httpRequest.RawUrl.Substring(queryIndex + 1)
+                        : string.Empty;
                     httpRequest.QueryParameters = ParseQueryParameters(httpRequest.QueryString);
                 }
                 else
                 {
                     httpRequest.Path = httpRequest.RawUrl;
-                    httpRequest.QueryParameters = new Dictionary<string, string>();
+                    httpRequest.QueryString = string.Empty;
                 }
 
-                // Parse headers
-                httpRequest.Headers = new Dictionary<string, string>();
-                for (int i = 1; i < lines.Length; i++)
+                for (int i = 1; i < headerLines.Length; i++)
                 {
-                    if (string.IsNullOrWhiteSpace(lines[i])) break;
+                    string line = headerLines[i];
+                    if (string.IsNullOrWhiteSpace(line)) break;
 
-                    int colonIndex = lines[i].IndexOf(':');
+                    int colonIndex = line.IndexOf(':');
                     if (colonIndex > 0)
                     {
-                        string headerName = lines[i].Substring(0, colonIndex).Trim();
-                        string headerValue = lines[i].Substring(colonIndex + 1).Trim();
+                        string headerName = line.Substring(0, colonIndex).Trim();
+                        string headerValue = line.Substring(colonIndex + 1).Trim();
                         httpRequest.Headers[headerName] = headerValue;
                     }
                 }
@@ -209,7 +270,7 @@ namespace FFmpeg_Utilizer.Modules
 
         private Dictionary<string, string> ParseQueryParameters(string queryString)
         {
-            var parameters = new Dictionary<string, string>();
+            var parameters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
             if (string.IsNullOrEmpty(queryString)) return parameters;
 
@@ -218,13 +279,23 @@ namespace FFmpeg_Utilizer.Modules
                 string[] pairs = queryString.Split('&');
                 foreach (string pair in pairs)
                 {
-                    string[] keyValue = pair.Split('=');
-                    if (keyValue.Length == 2)
+                    if (string.IsNullOrWhiteSpace(pair)) continue;
+
+                    int equalsIndex = pair.IndexOf('=');
+                    if (equalsIndex < 0)
                     {
-                        string key = Uri.UnescapeDataString(keyValue[0]);
-                        string value = Uri.UnescapeDataString(keyValue[1]);
-                        parameters[key] = value;
+                        string keyOnly = Uri.UnescapeDataString(pair);
+                        parameters[keyOnly] = string.Empty;
+                        continue;
                     }
+
+                    string rawKey = pair.Substring(0, equalsIndex);
+                    string rawValue = equalsIndex < pair.Length - 1 ? pair.Substring(equalsIndex + 1) : string.Empty;
+
+                    string key = Uri.UnescapeDataString(rawKey ?? string.Empty);
+                    string value = Uri.UnescapeDataString(rawValue ?? string.Empty);
+
+                    parameters[key] = value;
                 }
             }
             catch (Exception ex)
@@ -237,39 +308,180 @@ namespace FFmpeg_Utilizer.Modules
 
         private void HandleOptionsRequest(NetworkStream stream, HttpRequestInfo request)
         {
-            // Handle CORS preflight request
-            string response = BuildHttpResponse("200 OK", "", new Dictionary<string, string>
+            var headers = GetCorsHeaders(request);
+            if (request.Path == "/preview")
             {
-                ["Access-Control-Allow-Origin"] = "*",
-                ["Access-Control-Allow-Methods"] = "GET, HEAD, OPTIONS",
-                ["Access-Control-Allow-Headers"] = "Content-Type, Authorization",
-                ["Access-Control-Max-Age"] = "86400"
-            });
+                if (!request.Headers.TryGetValue("Origin", out string origin) || !IsExtensionOrigin(origin))
+                {
+                    SendErrorResponse(stream, "403 Forbidden", "Preview is available to Chromium extensions.", request);
+                    return;
+                }
 
+                headers["Access-Control-Allow-Methods"] = "POST";
+                headers["Access-Control-Allow-Headers"] = "X-FFmpeg-Utilizer";
+            }
+            if (request.Headers.TryGetValue("Origin", out string extensionOrigin) && IsExtensionOrigin(extensionOrigin))
+                headers["Access-Control-Allow-Headers"] += $", {RefererHeader}, {UserAgentHeader}, " +
+                    string.Join(", ", MediaCredentialNames.Select(name => MediaCredentialPrefix + name));
+
+            string response = BuildHttpResponse("204 No Content", "", headers);
             byte[] responseBytes = Encoding.UTF8.GetBytes(response);
             stream.Write(responseBytes, 0, responseBytes.Length);
         }
 
+        private static bool IsExtensionOrigin(string origin) =>
+            System.Text.RegularExpressions.Regex.IsMatch(origin, @"\Achrome-extension://[a-p]{32}\z");
+
+        private void HandlePreviewRequest(NetworkStream stream, HttpRequestInfo request)
+        {
+            if (request.Path != "/preview")
+            {
+                SendErrorResponse(stream, "405 Method Not Allowed", "POST is only supported for preview.", request);
+                return;
+            }
+
+            if ((request.Headers.TryGetValue("Origin", out string origin) && !IsExtensionOrigin(origin)) ||
+                !request.Headers.TryGetValue("X-FFmpeg-Utilizer", out string action) || action != "preview")
+            {
+                SendErrorResponse(stream, "403 Forbidden", "Preview requires an extension request.", request);
+                return;
+            }
+
+            if (!request.QueryParameters.TryGetValue("url", out string url) ||
+                !Uri.TryCreate(url, UriKind.Absolute, out Uri mediaUri) ||
+                (mediaUri.Scheme != Uri.UriSchemeHttp && mediaUri.Scheme != Uri.UriSchemeHttps))
+            {
+                SendErrorResponse(stream, "400 Bad Request", "An HTTP or HTTPS media URL is required.", request);
+                return;
+            }
+
+            if (!TryReadProgram(request, out int? program))
+            {
+                SendErrorResponse(stream, "400 Bad Request", "Invalid HLS quality selection.", request);
+                return;
+            }
+
+            if (!TryReadMediaContext(request, out string referer, out string userAgent) ||
+                !TryReadMediaCredentials(request, out string requestHeaders))
+            {
+                SendErrorResponse(stream, "400 Bad Request", "Invalid media request headers.", request);
+                return;
+            }
+
+            try
+            {
+                bool started = (bool)main.Invoke(new Func<bool>(() =>
+                    main.StartMediaPreview(mediaUri.AbsoluteUri, program, referer, userAgent, requestHeaders)));
+                if (!started)
+                {
+                    SendErrorResponse(stream, "503 Service Unavailable", "Set the ffplay path in Settings.", request);
+                    return;
+                }
+
+                byte[] response = Encoding.UTF8.GetBytes(BuildHttpResponse("202 Accepted", "", GetCorsHeaders(request)));
+                stream.Write(response, 0, response.Length);
+            }
+            catch (Exception)
+            {
+                SendErrorResponse(stream, "500 Internal Server Error", "Could not launch ffplay.", request);
+            }
+        }
+
+        private static bool TryReadMediaContext(HttpRequestInfo request, out string referer, out string userAgent)
+        {
+            referer = null;
+            userAgent = null;
+            bool hasReferer = request.Headers.TryGetValue(RefererHeader, out string rawReferer);
+            bool hasAgent = request.Headers.TryGetValue(UserAgentHeader, out string rawAgent);
+            if (!hasReferer && !hasAgent) return true;
+            if (request.Headers.TryGetValue("Origin", out string origin) && !IsExtensionOrigin(origin))
+                return false;
+
+            if (hasReferer)
+            {
+                string decoded = Uri.UnescapeDataString(rawReferer);
+                if (!IsSafeHttpOption(decoded, 2048) || !Uri.TryCreate(decoded, UriKind.Absolute, out Uri uri) ||
+                    (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) || uri.UserInfo.Length != 0)
+                    return false;
+                referer = new UriBuilder(uri) { Fragment = "" }.Uri.AbsoluteUri;
+            }
+
+            if (hasAgent)
+            {
+                userAgent = Uri.UnescapeDataString(rawAgent);
+                if (!IsSafeHttpOption(userAgent, 512)) return false;
+            }
+            return true;
+        }
+
+        private static bool IsSafeHttpOption(string value, int limit) =>
+            value.Length > 0 && value.Length <= limit && !value.Contains("\"") &&
+            !value.EndsWith("\\", StringComparison.Ordinal) && !value.Any(char.IsControl);
+
+        private static bool TryReadMediaCredentials(HttpRequestInfo request, out string requestHeaders)
+        {
+            requestHeaders = null;
+            var headers = new StringBuilder();
+            foreach (string name in MediaCredentialNames)
+            {
+                if (!request.Headers.TryGetValue(MediaCredentialPrefix + name, out string raw))
+                    continue;
+                if (request.Headers.TryGetValue("Origin", out string origin) && !IsExtensionOrigin(origin))
+                    return false;
+
+                string value = Uri.UnescapeDataString(raw);
+                if (value.Length == 0 || value.Length > 8192 || value.Any(char.IsControl))
+                    return false;
+                headers.Append(name).Append(": ").Append(value).Append("\r\n");
+            }
+
+            if (headers.Length != 0) requestHeaders = headers.ToString();
+            return true;
+        }
+
+        private static bool TryReadProgram(HttpRequestInfo request, out int? program)
+        {
+            program = null;
+            if (!request.QueryParameters.TryGetValue("program", out string value))
+                return true;
+            if (!int.TryParse(value, System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture, out int index))
+                return false;
+            program = index;
+            return true;
+        }
+
         private void HandleHeadRequest(NetworkStream stream, HttpRequestInfo request)
         {
-            // HEAD request should return the same headers as GET but no body
             if (IsValidDownloadRequest(request))
             {
-                string response = BuildHttpResponse("202 Accepted", "", GetCorsHeaders());
+                string response = BuildHttpResponse("202 Accepted", "", GetCorsHeaders(request));
                 byte[] responseBytes = Encoding.UTF8.GetBytes(response);
                 stream.Write(responseBytes, 0, responseBytes.Length);
             }
             else
             {
-                SendErrorResponse(stream, "400 Bad Request", "");
+                SendErrorResponse(stream, "400 Bad Request", "", request);
             }
         }
 
         private void HandleGetRequest(NetworkStream stream, HttpRequestInfo request)
         {
+            if (string.Equals(request.Path, "/health", StringComparison.Ordinal))
+            {
+                var headers = GetCorsHeaders(request);
+                headers["Cache-Control"] = "no-store";
+                string response = BuildHttpResponse("200 OK",
+                    "{\"app\":\"ffmpeg-utilizer\",\"protocolVersion\":1,\"hlsQuality\":true,\"requestContext\":true,\"mediaCredentials\":true}", headers, "application/json");
+                byte[] bytes = Encoding.UTF8.GetBytes(response);
+                stream.Write(bytes, 0, bytes.Length);
+                return;
+            }
+
             if (!IsValidDownloadRequest(request))
             {
-                SendErrorResponse(stream, "400 Bad Request", "Invalid request parameters");
+                SendErrorResponse(stream, "400 Bad Request", "Invalid request parameters", request);
+                Console.WriteLine("400 Bad Request - Invalid request parameters");
                 return;
             }
 
@@ -278,45 +490,63 @@ namespace FFmpeg_Utilizer.Modules
                 string filename = request.QueryParameters["addName"];
                 string url = request.QueryParameters["addURL"];
 
-                // Additional validation
                 if (!IsValidUrl(url))
                 {
-                    SendErrorResponse(stream, "400 Bad Request", "Invalid URL format");
+                    SendErrorResponse(stream, "400 Bad Request", "Invalid URL format", request);
+                    Console.WriteLine("400 Bad Request - Invalid URL format");
                     return;
                 }
 
                 if (!IsValidFilename(filename))
                 {
-                    SendErrorResponse(stream, "400 Bad Request", "Invalid filename");
+                    SendErrorResponse(stream, "400 Bad Request", "Invalid filename", request);
+                    Console.WriteLine("400 Bad Request - Invalid filename");
                     return;
                 }
 
                 if (!IsValidMediaFile(url, filename))
                 {
-                    SendErrorResponse(stream, "400 Bad Request", "Unsupported media format");
+                    SendErrorResponse(stream, "400 Bad Request", "Unsupported media format", request);
+                    Console.WriteLine("400 Bad Request - Unsupported media format");
                     return;
                 }
 
-                // Process the request (add to M3U8 list)
-                AddToM3U8List(filename, url);
+                Console.WriteLine($"Filename: {filename} - URL: {url}");
 
-                // Send success response
-                string response = BuildHttpResponse("202 Accepted", "Request processed successfully", GetCorsHeaders());
+                if (!TryReadProgram(request, out int? program))
+                {
+                    SendErrorResponse(stream, "400 Bad Request", "Invalid HLS quality selection.", request);
+                    return;
+                }
+
+                if (!TryReadMediaContext(request, out string referer, out string userAgent) ||
+                    !TryReadMediaCredentials(request, out string requestHeaders))
+                {
+                    SendErrorResponse(stream, "400 Bad Request", "Invalid media request headers.", request);
+                    return;
+                }
+
+                pendingMediaItems.Enqueue(new M3U8Argument(filename, url, program, referer, userAgent, requestHeaders));
+                SchedulePendingMediaItems();
+
+                string response = BuildHttpResponse("202 Accepted", "Request processed successfully", GetCorsHeaders(request));
                 byte[] responseBytes = Encoding.UTF8.GetBytes(response);
                 stream.Write(responseBytes, 0, responseBytes.Length);
 
-                //main.notice.SetNotice($"Added: {filename} -> {url}", NoticeModule.TypeNotice.Success);
+                Console.WriteLine($"Response: {response} - ResponseBytes: {responseBytes.Length}");
             }
             catch (Exception ex)
             {
                 main.notice.SetNotice($"Error handling GET request: {ex.Message}", NoticeModule.TypeNotice.Error);
-                SendErrorResponse(stream, "500 Internal Server Error", "Server error occurred");
+                SendErrorResponse(stream, "500 Internal Server Error", "Server error occurred", request);
             }
         }
 
         private bool IsValidDownloadRequest(HttpRequestInfo request)
         {
-            return request.QueryParameters.ContainsKey("addName") &&
+            return request != null &&
+                   request.QueryParameters != null &&
+                   request.QueryParameters.ContainsKey("addName") &&
                    request.QueryParameters.ContainsKey("addURL") &&
                    !string.IsNullOrWhiteSpace(request.QueryParameters["addName"]) &&
                    !string.IsNullOrWhiteSpace(request.QueryParameters["addURL"]);
@@ -328,13 +558,8 @@ namespace FFmpeg_Utilizer.Modules
             {
                 if (string.IsNullOrWhiteSpace(url)) return false;
 
-                // Decode the URL if it\'s encoded
-                string decodedUrl = Uri.UnescapeDataString(url);
+                Uri uri = new Uri(url);
 
-                // Check if it\'s a valid URI
-                Uri uri = new Uri(decodedUrl);
-
-                // Must be HTTP or HTTPS
                 return uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps;
             }
             catch
@@ -349,7 +574,6 @@ namespace FFmpeg_Utilizer.Modules
 
             try
             {
-                // Check for invalid filename characters
                 char[] invalidChars = System.IO.Path.GetInvalidFileNameChars();
                 return !filename.Any(c => invalidChars.Contains(c));
             }
@@ -363,24 +587,20 @@ namespace FFmpeg_Utilizer.Modules
         {
             try
             {
-                // Extract extension from filename first
                 string extension = System.IO.Path.GetExtension(filename)?.TrimStart('.') ?? "";
 
-                // If no extension in filename, try to extract from URL
                 if (string.IsNullOrEmpty(extension))
                 {
-                    Uri uri = new Uri(Uri.UnescapeDataString(url));
+                    Uri uri = new Uri(url);
                     extension = System.IO.Path.GetExtension(uri.AbsolutePath)?.TrimStart('.') ?? "";
                 }
 
-                // Check URL content for stream formats
-                string lowerUrl = url.ToLower();
+                string lowerUrl = url.ToLowerInvariant();
                 if (lowerUrl.Contains("m3u8") || lowerUrl.Contains(".mpd") || lowerUrl.Contains(".ts"))
                 {
                     return true;
                 }
 
-                // Check if extension is supported
                 return !string.IsNullOrEmpty(extension) &&
                        (supportedVideoFormats.Contains(extension) ||
                         supportedAudioFormats.Contains(extension) ||
@@ -392,79 +612,135 @@ namespace FFmpeg_Utilizer.Modules
             }
         }
 
-        private void AddToM3U8List(string filename, string url)
+        private void SchedulePendingMediaItems()
         {
+            if (Interlocked.CompareExchange(ref uiDrainScheduled, 1, 0) != 0)
+            {
+                return;
+            }
+
             try
             {
-                // Invoke on UI thread to safely update the ListView
-                main.Invoke((Action)(() =>
+                main.BeginInvoke((Action)DrainPendingMediaItems);
+            }
+            catch
+            {
+                Interlocked.Exchange(ref uiDrainScheduled, 0);
+                throw;
+            }
+        }
+
+        private void DrainPendingMediaItems()
+        {
+            bool itemAdded = false;
+
+            try
+            {
+                while (pendingMediaItems.TryDequeue(out M3U8Argument pendingItem))
                 {
-                    var item = new ListViewItem(filename)
+                    var item = new ListViewItem(pendingItem.name)
                     {
-                        SubItems = { Uri.UnescapeDataString(url), "• Waiting" }
+                        SubItems = { pendingItem.url, "• Waiting" },
+                        Tag = pendingItem
                     };
                     main.M3U8_listView.Items.Add(item);
+                    itemAdded = true;
+                }
 
+                if (itemAdded)
+                {
                     Core.ChangeTab(Core.Tabs.M3U8);
                     main.BringToFront();
                     Core.BringWindowToFront(main);
-                }));
+                }
             }
             catch (Exception ex)
             {
                 main.notice.SetNotice($"Error adding to M3U8 list: {ex.Message}", NoticeModule.TypeNotice.Error);
             }
-        }
-
-        private Dictionary<string, string> GetCorsHeaders()
-        {
-            return new Dictionary<string, string>
+            finally
             {
-                ["Access-Control-Allow-Origin"] = "*",
-                ["Access-Control-Allow-Methods"] = "GET, HEAD, OPTIONS",
-                ["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
-            };
+                Interlocked.Exchange(ref uiDrainScheduled, 0);
+
+                if (!pendingMediaItems.IsEmpty)
+                {
+                    SchedulePendingMediaItems();
+                }
+            }
         }
 
-        private string BuildHttpResponse(string statusCode, string body, Dictionary<string, string> additionalHeaders = null)
+        private Dictionary<string, string> GetCorsHeaders(HttpRequestInfo request = null)
+        {
+            string allowOrigin = "*";
+
+            if (request != null &&
+                request.Headers != null &&
+                request.Headers.ContainsKey("Origin") &&
+                !string.IsNullOrWhiteSpace(request.Headers["Origin"]))
+            {
+                string origin = request.Headers["Origin"].Trim();
+
+                if (origin.StartsWith("chrome-extension://", StringComparison.OrdinalIgnoreCase) ||
+                    origin.StartsWith("http://127.0.0.1", StringComparison.OrdinalIgnoreCase) ||
+                    origin.StartsWith("http://localhost", StringComparison.OrdinalIgnoreCase))
+                {
+                    allowOrigin = origin;
+                }
+            }
+
+            var headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["Access-Control-Allow-Origin"] = allowOrigin,
+                ["Access-Control-Allow-Methods"] = "GET, HEAD, OPTIONS",
+                ["Access-Control-Allow-Headers"] = "Content-Type, Authorization",
+                ["Access-Control-Max-Age"] = "86400",
+                ["Connection"] = "close"
+            };
+
+            if (allowOrigin != "*")
+            {
+                headers["Vary"] = "Origin";
+            }
+
+            if (request != null &&
+                request.Headers != null &&
+                request.Headers.ContainsKey("Access-Control-Request-Private-Network") &&
+                string.Equals(request.Headers["Access-Control-Request-Private-Network"], "true", StringComparison.OrdinalIgnoreCase))
+            {
+                headers["Access-Control-Allow-Private-Network"] = "true";
+            }
+
+            return headers;
+        }
+
+        private string BuildHttpResponse(string statusCode, string body, Dictionary<string, string> additionalHeaders = null,
+            string contentType = "text/plain")
         {
             var headers = new StringBuilder();
             headers.AppendLine($"HTTP/1.1 {statusCode}");
             headers.AppendLine($"Server: {Core.softwareName} {Core.GetVersion()}");
-            headers.AppendLine("Content-Type: text/plain; charset=utf-8");
+            headers.AppendLine($"Content-Type: {contentType}; charset=utf-8");
             headers.AppendLine($"Content-Length: {Encoding.UTF8.GetByteCount(body)}");
             headers.AppendLine("Accept-Ranges: bytes");
+            headers.AppendLine("Connection: close");
 
-            // Add CORS headers
-            var corsHeaders = GetCorsHeaders();
+            var corsHeaders = additionalHeaders ?? new Dictionary<string, string>();
             foreach (var header in corsHeaders)
             {
                 headers.AppendLine($"{header.Key}: {header.Value}");
             }
 
-            // Add additional headers
-            if (additionalHeaders != null)
-            {
-                foreach (var header in additionalHeaders)
-                {
-                    if (!corsHeaders.ContainsKey(header.Key))
-                    {
-                        headers.AppendLine($"{header.Key}: {header.Value}");
-                    }
-                }
-            }
-
-            headers.AppendLine(); // Empty line before body
+            headers.AppendLine();
             headers.Append(body);
 
             return headers.ToString();
         }
 
-        private void SendErrorResponse(NetworkStream stream, string statusCode, string message)
+        private void SendErrorResponse(NetworkStream stream, string statusCode, string message, HttpRequestInfo request = null)
         {
             try
             {
-                string response = BuildHttpResponse(statusCode, message);
+                string response = BuildHttpResponse(statusCode, message, GetCorsHeaders(request));
                 byte[] responseBytes = Encoding.UTF8.GetBytes(response);
                 stream.Write(responseBytes, 0, responseBytes.Length);
             }
@@ -480,7 +756,7 @@ namespace FFmpeg_Utilizer.Modules
             {
                 isServerStarted = false;
                 tcpListener?.Stop();
-                tcpListenerThread?.Join(1000); // Wait up to 1 second for thread to finish
+                tcpListenerThread?.Join(1000);
                 //main.notice.SetNotice("URI Server stopped", NoticeModule.TypeNotice.Info);
             }
             catch (Exception ex)
@@ -500,12 +776,11 @@ namespace FFmpeg_Utilizer.Modules
                 isServerStarted = false;
                 tcpListener?.Stop();
 
-                // More aggressive shutdown - abort thread if it doesn\'t finish quickly
                 if (tcpListenerThread != null)
                 {
-                    if (!tcpListenerThread.Join(500)) // Wait only 500ms
+                    if (!tcpListenerThread.Join(500))
                     {
-                        tcpListenerThread.Abort(); // Force terminate if needed
+                        tcpListenerThread.Abort();
                     }
                 }
 
@@ -521,7 +796,6 @@ namespace FFmpeg_Utilizer.Modules
             }
         }
 
-        // Helper class to hold parsed HTTP request information
         private class HttpRequestInfo
         {
             public string Method { get; set; }

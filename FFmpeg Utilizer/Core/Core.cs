@@ -19,8 +19,6 @@ namespace FFmpeg_Utilizer
         public static string authorRealName = "Victor";
         public static string authorName = "N0tiC";
         public static string companyName = "ByteVault Studio";
-        public static string authorContact = "contact@bytevaultstudio.se";
-        public static string companyWebsite = "http://bytevaultstudio.se/";
         public static string softwareGIT = "Git /n0tic/FFmpeg-UI-Utilizer";
         public static string softwareGITURL = "https://github.com/n0tic/FFmpeg-UI-Utilizer";
 
@@ -28,8 +26,8 @@ namespace FFmpeg_Utilizer
 
         public static BuildTypes buildType = BuildTypes.Alpha;
         public static int majorVersion = 0;
-        public static int minorVersion = 1;
-        public static int buildVersion = 9;
+        public static int minorVersion = 2;
+        public static int buildVersion = 2;
 
         public enum BuildTypes
         {
@@ -180,22 +178,17 @@ namespace FFmpeg_Utilizer
             catch (IOException x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
         }
 
-        public static bool WriteToFile(List<string> data, string file = "tmp.txt")
+        public static bool WriteConcatFile(IEnumerable<string> paths, string file)
         {
             try
             {
-                if (File.Exists(GetSubfolder(SubFolders.tmp) + file)) File.Delete(GetSubfolder(SubFolders.tmp) + file);
-
-                using (StreamWriter sw = File.AppendText(GetSubfolder(SubFolders.tmp) + file))
+                using (var writer = new StreamWriter(Path.Combine(GetSubfolder(SubFolders.tmp), file)))
                 {
-                    foreach (string f in data)
+                    foreach (string path in paths)
                     {
-                        if (!f.Contains("#"))
-                            sw.WriteLine("file '" + f + "'");
-                        else
-                            sw.WriteLine(f);
+                        // Close the quoted token to escape a literal apostrophe, then reopen it.
+                        writer.WriteLine("file '" + path.Replace("'", "'\\''") + "'");
                     }
-                    sw.Close();
                 }
                 return true;
             }

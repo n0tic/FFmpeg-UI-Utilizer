@@ -1,0 +1,11 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync('js/background/classifier.js', 'utf8');
+const context = vm.createContext({ URL, globalThis: {} }); vm.runInContext(source, context);
+const classifier = new context.globalThis.MediaClassifier();
+test('classifies extension URLs', () => assert.equal(classifier.fromRequest('https://cdn.test/movie.mp4').mediaType, 'video'));
+test('classifies response MIME types without extensions', () => assert.equal(classifier.fromResponse('https://cdn.test/media', [{ name: 'Content-Type', value: 'audio/mpeg' }]).mediaType, 'audio'));
+test('ignores common stream segments', () => assert.equal(classifier.fromRequest('https://cdn.test/chunk.m4s'), null));
+test('recognizes HLS MIME', () => assert.equal(classifier.fromResponse('https://cdn.test/play', [{ name: 'content-type', value: 'application/vnd.apple.mpegurl' }]).format, 'm3u8'));

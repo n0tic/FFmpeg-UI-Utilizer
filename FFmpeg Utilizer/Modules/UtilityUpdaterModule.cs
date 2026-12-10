@@ -88,7 +88,7 @@ namespace FFmpeg_Utilizer.Modules
 
             if (updating)
             {
-                main.notice.SetNotice("You can not check for updates while already updating.", NoticeModule.TypeNotice.Warning);
+                main.notice.SetNotice("You cannot check for updates while already updating.", NoticeModule.TypeNotice.Warning);
                 return;
             }
             else if (CheckingVersion)
@@ -98,57 +98,62 @@ namespace FFmpeg_Utilizer.Modules
             }
 
             CheckingVersion = true;
-
-            client = new WebClient();
-
             ResetUI();
-
             main.Update_StatusLabel.Text = "Status: Getting Version...";
             main.Refresh();
 
-            client.DownloadStringCompleted += (s, e) => ClientVersionCheckCompleted(s, e, notify);
-            client.DownloadStringAsync(new Uri(Core.FFmpeg64BitURLVersion));
+            try
+            {
+                var client = new WebClient();
+                client.DownloadStringCompleted += (s, e) => ClientVersionCheckCompleted(s, e, notify);
+                client.DownloadStringAsync(new Uri(Core.FFmpeg64BitURLVersion));
+            }
+            catch (Exception ex)
+            {
+                main.notice.SetNotice("Failed to start update check: " + ex.Message, NoticeModule.TypeNotice.Error);
+                CheckingVersion = false;
+            }
         }
 
         private void ClientVersionCheckCompleted(object sender, DownloadStringCompletedEventArgs e, bool notify)
         {
             ResetUI();
+
+            if (e.Error != null)
+            {
+                main.notice.SetNotice("Error checking for updates: " + e.Error.Message, NoticeModule.TypeNotice.Error);
+                CheckingVersion = false;
+                return;
+            }
+
+            if (e.Cancelled)
+            {
+                main.notice.SetNotice("Update check cancelled.", NoticeModule.TypeNotice.Warning);
+                CheckingVersion = false;
+                return;
+            }
+
             main.Settings_OnlineVerLabel.Text = e.Result;
             main.Update_OnlineVerLabel.Text = e.Result;
 
-            if (e.Result != main.settings.ffVersion && main.settings.ffVersion != "")
+            if (!string.IsNullOrEmpty(main.settings.ffVersion) && e.Result != main.settings.ffVersion)
             {
-                SetUtilityDownloader(UtilityType.Update);
+                SetUtilityDownloader(UtilityUpdaterModule.UtilityType.Update);
                 main.notice.SetNotice("An update seems to be available. It is recommended to update.", NoticeModule.TypeNotice.Warning);
-            }
-            else if (e.Result == main.settings.ffVersion && main.settings.ffVersion != "")
-            {
-                SetUtilityDownloader(UtilityUpdaterModule.UtilityType.Download);
-                if (notify) main.notice.SetNotice("You are running the latest version of FFmpeg.", NoticeModule.TypeNotice.Success);
-            }
-            else if (main.settings.ffVersion == "" && e.Result != "LOCALVERSION")
-            {
-                SetUtilityDownloader(UtilityUpdaterModule.UtilityType.Download);
-                if (notify) main.notice.SetNotice("You are running the latest version of FFmpeg.", NoticeModule.TypeNotice.Success);
             }
             else
             {
-                //If default files was not found and settings are loaded.
-                if (main.settings.loaded && !File.Exists(main.settings.ffmpegPath) || !File.Exists(main.settings.ffplayPath))
-                {
-                    //Console.WriteLine("test1");
-                    SetUtilityDownloader(UtilityUpdaterModule.UtilityType.Download);
-                }
-                else if (!main.settings.loaded && !File.Exists(Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffmpeg)) || !File.Exists(Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffplay)))
-                {
-                    //Console.WriteLine("test2");
-                    SetUtilityDownloader(UtilityUpdaterModule.UtilityType.Download);
-                }
-                else
-                {
-                    SetUtilityDownloader(UtilityUpdaterModule.UtilityType.Download);
-                    //Console.WriteLine("test3");
-                }
+                SetUtilityDownloader(UtilityUpdaterModule.UtilityType.Download);
+                if (notify) main.notice.SetNotice("You are running the latest version of FFmpeg.", NoticeModule.TypeNotice.Success);
+            }
+
+            // Check for missing FFmpeg/FFplay files
+            string ffmpegPath = main.settings.loaded ? main.settings.ffmpegPath : Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffmpeg);
+            string ffplayPath = main.settings.loaded ? main.settings.ffplayPath : Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffplay);
+
+            if (!File.Exists(ffmpegPath) || !File.Exists(ffplayPath))
+            {
+                SetUtilityDownloader(UtilityUpdaterModule.UtilityType.Download);
             }
 
             if (main.checkForUpdateButtonOverride && main.settings.ffVersion != e.Result)

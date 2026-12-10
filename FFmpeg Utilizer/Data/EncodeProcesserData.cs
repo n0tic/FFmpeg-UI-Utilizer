@@ -1,6 +1,5 @@
 ﻿using FFmpeg_Utilizer.Data;
 using System.Collections.Generic;
-using System.IO;
 
 namespace FFMPEG_Utilizer.Data
 {
@@ -16,7 +15,5 @@ namespace FFMPEG_Utilizer.Data
             this.hideConsole = hideConsole;
         }
 
-        public void Add(Libs.Overwrite overwrite, FileInfo originalFile, Libs.VCodec vCodec, Libs.ACodec aCodec, Libs.Tune tuner, Libs.Preset preset, Libs.Frames fps, Libs.Size res, Libs.VideoFileExtensions ext) =>
-            queue.Enqueue(new EncoderArgument(overwrite, originalFile, vCodec, aCodec, tuner, preset, fps, res, outputFolder, Path.GetFileNameWithoutExtension(originalFile.Name), ext));
     }
 }

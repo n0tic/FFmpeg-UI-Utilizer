@@ -1,10 +1,13 @@
-﻿using FFmpeg_Utilizer.Data;
+using FFmpeg_Utilizer.Data;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Media;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -13,210 +16,165 @@ namespace FFmpeg_Utilizer.Modules
 {
     public class M3U8Processor
     {
-        public Main main;
-        public Color backColor;
-        internal bool inProcess = false;
-        private M3U8ProcesserData processQueue;
-        private CancellationTokenSource cancellationTokenSource;
+        private readonly Main main;
+        private CancellationTokenSource cancellation;
 
-        public M3U8Processor(Main _main)
-        {
-            this.main = _main;
-            backColor = main.M3U8_listView.BackColor;
-        }
+        internal bool inProcess => cancellation != null;
+
+        public M3U8Processor(Main main) => this.main = main;
 
         internal async Task ProcessFileQueue(M3U8ProcesserData data, bool multiDownload, int simultaneousDownloads = 1)
         {
             if (inProcess)
             {
-                await StopProcessing();
+                cancellation.Cancel();
                 return;
             }
 
-            if (!File.Exists(main.settings.ffmpegPath))
+            string ffmpegPath = main.settings.ffmpegPath;
+            if (!File.Exists(ffmpegPath))
             {
                 main.notice.SetNotice("You need to specify a location of \"ffmpeg.exe\" to use this function.", NoticeModule.TypeNotice.Error);
                 return;
             }
 
-            processQueue = data;
-            inProcess = true;
-            cancellationTokenSource = new CancellationTokenSource();
-
+            var rows = main.M3U8_listView.Items.Cast<ListViewItem>().ToArray();
+            var jobs = data.queue.ToArray();
+            var outputNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            main.M3U8_listView.ShowItemToolTips = true;
             main.M3U8_ProgressBar.Value = 0;
-            main.M3U8_ProgressBar.Maximum = data.queue.Count;
+            main.M3U8_ProgressBar.Maximum = jobs.Length;
             main.M3U8_StartButton.Text = "Stop M3U8";
             main.M3U8_StartButton.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 128);
 
-            try
+            using (var source = new CancellationTokenSource())
+            using (var slots = new SemaphoreSlim(multiDownload ? Math.Max(1, simultaneousDownloads) : 1))
             {
-                if (multiDownload)
+                cancellation = source;
+                try
                 {
-                    await ProcessFilesParallelAsync(simultaneousDownloads);
+                    var tasks = new Task[jobs.Length];
+                    for (int i = 0; i < jobs.Length; i++)
+                    {
+                        ListViewItem row = rows[i];
+                        row.SubItems[2].Text = "• Waiting";
+                        row.BackColor = main.M3U8_listView.BackColor;
+                        row.ToolTipText = "";
+
+                        string outputName = ReserveOutputName(jobs[i].name, outputNames);
+                        tasks[i] = DownloadAsync(jobs[i], row, outputName, data, ffmpegPath, slots, source.Token);
+                    }
+
+                    await Task.WhenAll(tasks);
                 }
-                else
+                finally
                 {
-                    await ProcessFilesSequentialAsync();
-                }
-            }
-            finally
-            {
-                await main.InvokeAsync(() =>
-                {
-                    SystemSounds.Exclamation.Play();
+                    cancellation = null;
                     main.M3U8_StartButton.Text = "Start M3U8";
                     main.M3U8_StartButton.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229);
-                    inProcess = false;
-                });
-                cancellationTokenSource.Dispose();
+                    if (!source.IsCancellationRequested)
+                        SystemSounds.Exclamation.Play();
+                }
             }
         }
 
-        private async Task ProcessFilesParallelAsync(int simultaneousDownloads)
-        {
-            var semaphore = new SemaphoreSlim(simultaneousDownloads);
-            var tasks = new List<Task>();
-
-            while (processQueue.queue.Count > 0)
-            {
-                var itemData = processQueue.queue.Dequeue();
-                var listItem = main.M3U8_listView.FindItemWithText(itemData.url);
-
-                await main.InvokeAsync(() =>
-                {
-                    listItem.SubItems[2].Text = "Working...";
-                });
-
-                await semaphore.WaitAsync(cancellationTokenSource.Token);
-                if (cancellationTokenSource.Token.IsCancellationRequested) break;
-
-                tasks.Add(ProcessSingleFileAsync(itemData, listItem)
-                    .ContinueWith(_ => semaphore.Release(), TaskContinuationOptions.ExecuteSynchronously));
-            }
-
-            await Task.WhenAll(tasks);
-        }
-
-        private async Task ProcessFilesSequentialAsync()
-        {
-            while (processQueue.queue.Count > 0 && !cancellationTokenSource.Token.IsCancellationRequested)
-            {
-                var itemData = processQueue.queue.Dequeue();
-                var listItem = main.M3U8_listView.FindItemWithText(itemData.url);
-
-                await main.InvokeAsync(() =>
-                {
-                    listItem.SubItems[2].Text = "Working...";
-                });
-
-                await ProcessSingleFileAsync(itemData, listItem);
-            }
-        }
-
-        private async Task ProcessSingleFileAsync(M3U8Argument itemData, ListViewItem listItem)
+        private async Task DownloadAsync(M3U8Argument job, ListViewItem row, string outputName, M3U8ProcesserData data,
+            string ffmpegPath, SemaphoreSlim slots, CancellationToken token)
         {
             try
             {
-                var outputFile = Path.Combine(processQueue.outputFolder, $"{itemData.name.Substring(0, Math.Min(100, itemData.name.Length))}.mp4");
+                await slots.WaitAsync(token);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
 
-                var process = new Process
-                {
-                    StartInfo = new ProcessStartInfo
-                    {
-                        FileName = main.settings.ffmpegPath,
-                        Arguments = $"-y -i \"{itemData.url}\" -c copy \"{outputFile}\" -report",
-                        UseShellExecute = false,
-                        CreateNoWindow = processQueue.hideConsole
-                    }
-                };
-
-                await Task.Run(() =>
-                {
-                    process.Start();
-                    process.WaitForExit();
-                }, cancellationTokenSource.Token);
-
-                FileInfo file = new FileInfo(outputFile);
-                bool success = File.Exists(file.FullName) && file.Length > 0;
-
-                await main.InvokeAsync(() =>
-                {
-                    listItem.SubItems[2].Text = success ? "✓ Finished" : "✗ Failed";
-                    listItem.BackColor = success ? Color.FromArgb(192, 255, 192) : Color.FromArgb(255, 192, 192);
-                    main.M3U8_ProgressBar.Value++;
-                });
+            string details;
+            bool success = false;
+            try
+            {
+                token.ThrowIfCancellationRequested();
+                row.SubItems[2].Text = "Working...";
+                string path = Path.Combine(data.outputFolder, outputName);
+                int exitCode = await Task.Run(() => Download(ffmpegPath, job, path, data.hideConsole, token), token);
+                var file = new FileInfo(path);
+                success = exitCode == 0 && file.Exists && file.Length > 0;
+                details = success ? file.FullName : exitCode == 0
+                    ? $"FFmpeg did not produce a nonempty file at {file.FullName}."
+                    : $"FFmpeg exited with code {exitCode}. Output path: {file.FullName}";
+            }
+            catch (OperationCanceledException)
+            {
+                details = "Download cancelled. FFmpeg may have left a partial file.";
             }
             catch (Exception ex)
             {
-                await main.InvokeAsync(() =>
-                {
-                    listItem.SubItems[2].Text = "✗ Failed";
-                    listItem.BackColor = Color.FromArgb(255, 192, 192);
-                    main.M3U8_ProgressBar.Value++;
-                    main.notice.SetNotice(ex.Message, NoticeModule.TypeNotice.Error);
-                });
+                details = ex.Message;
             }
+            finally
+            {
+                slots.Release();
+            }
+
+            row.SubItems[2].Text = success ? "✓ Finished" : "✗ Failed";
+            row.BackColor = success ? Color.FromArgb(192, 255, 192) : Color.FromArgb(255, 192, 192);
+            row.ToolTipText = details;
+            main.M3U8_ProgressBar.Value++;
         }
 
-        private async Task StopProcessing()
+        internal static string BuildDownloadArguments(M3U8Argument job, string path)
         {
-            if (inProcess)
-            {
-                cancellationTokenSource.Cancel();
+            string selection = job.program.HasValue ? $" -map 0:p:{job.program.Value}:v:0 -map 0:p:{job.program.Value}:a:0?" : "";
+            return $"-y{M3U8Argument.HttpInputOptions(job.referer, job.userAgent, job.requestHeaders)} -i \"{job.url}\"{selection} -c copy \"{path}\"";
+        }
 
-                foreach (ListViewItem item in main.M3U8_listView.Items)
+        private static int Download(string ffmpegPath, M3U8Argument job, string path, bool hideConsole, CancellationToken token)
+        {
+            using (var process = new Process
+            {
+                StartInfo = new ProcessStartInfo(ffmpegPath, BuildDownloadArguments(job, path))
                 {
-                    await main.InvokeAsync(() =>
-                    {
-                        switch (item.SubItems[2].Text)
-                        {
-                            case "Working...":
-                                item.SubItems[2].Text = "✗ Aborted";
-                                item.BackColor = Color.FromArgb(255, 192, 192);
-                                break;
-                            case "✗ Aborted":
-                            case "✗ Failed":
-                                item.SubItems[2].Text = "• Waiting";
-                                item.BackColor = backColor;
-                                break;
-                        }
-                    });
+                    UseShellExecute = false,
+                    CreateNoWindow = hideConsole
                 }
-
-                inProcess = false;
-                main.M3U8_ProgressBar.Value = 0;
-                main.M3U8_StartButton.Text = "Start M3U8";
-                main.M3U8_StartButton.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229);
+            })
+            {
+                if (!string.IsNullOrEmpty(job.requestHeaders))
+                    process.StartInfo.EnvironmentVariables.Remove("FFREPORT");
+                token.ThrowIfCancellationRequested();
+                process.Start();
+                using (token.Register(() =>
+                {
+                    try { process.Kill(); }
+                    catch (InvalidOperationException) { }
+                    catch (Win32Exception) { }
+                }))
+                {
+                    process.WaitForExit();
+                    token.ThrowIfCancellationRequested();
+                    return process.ExitCode;
+                }
             }
         }
-    }
 
-    public static class ControlExtensions
-    {
-        public static Task InvokeAsync(this Control control, Action action)
+        private static string ReserveOutputName(string title, HashSet<string> outputNames)
         {
-            if (control.InvokeRequired)
-            {
-                var tcs = new TaskCompletionSource<bool>();
-                control.Invoke(new Action(() =>
-                {
-                    try
-                    {
-                        action();
-                        tcs.SetResult(true);
-                    }
-                    catch (Exception ex)
-                    {
-                        tcs.SetException(ex);
-                    }
-                }));
-                return tcs.Task;
-            }
-            else
-            {
-                action();
-                return Task.CompletedTask;
-            }
+            char[] invalid = Path.GetInvalidFileNameChars();
+            string name = new string(title.Select(c => Array.IndexOf(invalid, c) >= 0 ? '_' : c).ToArray());
+            name = Regex.Replace(name,
+                @"\.(m3u8|mpd|ts|mp4|avi|mov|wmv|flv|mkv|webm|ogv|3gp|m4v|mp3|wav|ogg|aac|m4a|flac|wma)$",
+                "", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            name = name.Substring(0, Math.Min(100, name.Length)).Trim().TrimEnd('.', ' ');
+            if (string.IsNullOrEmpty(name))
+                name = "Stream";
+            if (Regex.IsMatch(name, @"^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])\s*(\.|$)", RegexOptions.IgnoreCase))
+                name = "_" + name;
+
+            string filename = name + ".mp4";
+            for (int suffix = 2; !outputNames.Add(filename); suffix++)
+                filename = $"{name} ({suffix}).mp4";
+            return filename;
         }
     }
 }

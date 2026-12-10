@@ -1,4 +1,5 @@
-﻿using FFMPEG_Utilizer.Data;
+﻿using FFmpeg_Utilizer.Data;
+using FFMPEG_Utilizer.Data;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -82,6 +83,13 @@ namespace FFmpeg_Utilizer.Modules
                 }
 
                 processQueue = data;
+                foreach (EncoderArgument job in data.queue)
+                {
+                    var item = main.Encoder_FilesList.FindItemWithText(job.inputFile.FullName, false, 0, false);
+                    if (item != null)
+                        item.Tag = job.BuildProcessArguments();
+                }
+
                 main.Encoder_ProgressBar.Value = 0;
                 main.Encoder_ProgressBar.Maximum = data.queue.Count;
 
@@ -169,7 +177,9 @@ namespace FFmpeg_Utilizer.Modules
 
         private void StartEncodingProcess()
         {
-            string args = processQueue.queue.Peek().ExecuteArgs();
+            string args = processQueue.queue.Peek().BuildProcessArguments();
+
+            Console.WriteLine($"args: {args}");
 
             encodingProcess = new Process
             {
@@ -185,7 +195,7 @@ namespace FFmpeg_Utilizer.Modules
 
             try
             {
-                encodingProcess.Start(); // ffmpegProcess.Id
+                encodingProcess.Start();
                 encodingProcess.WaitForExit();
             }
             catch (ObjectDisposedException x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }

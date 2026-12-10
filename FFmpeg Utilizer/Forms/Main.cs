@@ -163,8 +163,7 @@ namespace FFmpeg_Utilizer
             foreach (Libs.Overwrite ow in (Libs.Overwrite[])Enum.GetValues(typeof(Libs.Overwrite)))
                 Settings_OverwriteDropdown.Items.Add(ow);
 
-            foreach (Libs.VCodec codec in (Libs.VCodec[])Enum.GetValues(typeof(Libs.VCodec)))
-                Settings_VideoCodecDropdown.Items.Add(codec);
+            PopulateVideoCodecDropdown(Settings_VideoCodecDropdown);
 
             foreach (Libs.ACodec codec in (Libs.ACodec[])Enum.GetValues(typeof(Libs.ACodec)))
                 Settings_AudioCodecDropdown.Items.Add(codec);
@@ -196,7 +195,7 @@ namespace FFmpeg_Utilizer
                 }
 
                 Settings_OverwriteDropdown.SelectedIndex = Settings_OverwriteDropdown.FindStringExact(settings.overwrite.ToString());
-                Settings_VideoCodecDropdown.SelectedIndex = Settings_VideoCodecDropdown.FindStringExact(settings.vCodec.ToString());
+                Settings_VideoCodecDropdown.SelectedItem = settings.vCodec;
                 Settings_AudioCodecDropdown.SelectedIndex = Settings_AudioCodecDropdown.FindStringExact(settings.aCodec.ToString());
                 Settings_QualityDropdown.SelectedIndex = Settings_QualityDropdown.FindStringExact(settings.quality.ToString());
 
@@ -228,7 +227,7 @@ namespace FFmpeg_Utilizer
                 Settings_DefaultOutputPathBox.Text = Core.GetSubfolder(Core.SubFolders.Output);
 
                 Settings_OverwriteDropdown.SelectedIndex = 0;
-                Settings_VideoCodecDropdown.SelectedIndex = 2;
+                Settings_VideoCodecDropdown.SelectedItem = Libs.VCodec.libx264;
                 Settings_AudioCodecDropdown.SelectedIndex = 2;
                 Settings_QualityDropdown.SelectedIndex = 0;
             }
@@ -241,8 +240,7 @@ namespace FFmpeg_Utilizer
             foreach (Libs.Overwrite ow in (Libs.Overwrite[])Enum.GetValues(typeof(Libs.Overwrite)))
                 Encoder_OverwriteBox.Items.Add(ow);
 
-            foreach (Libs.VCodec codec in (Libs.VCodec[])Enum.GetValues(typeof(Libs.VCodec)))
-                Encoder_VideoCodecBox.Items.Add(codec);
+            PopulateVideoCodecDropdown(Encoder_VideoCodecBox);
 
             foreach (Libs.ACodec codec in (Libs.ACodec[])Enum.GetValues(typeof(Libs.ACodec)))
                 Encoder_AudioCodecBox.Items.Add(codec);
@@ -250,7 +248,13 @@ namespace FFmpeg_Utilizer
             foreach (Libs.Preset quality in (Libs.Preset[])Enum.GetValues(typeof(Libs.Preset)))
                 Encoder_PresetsBox.Items.Add(quality);
 
+            //
             foreach (Libs.VideoFileExtensions ext in (Libs.VideoFileExtensions[])Enum.GetValues(typeof(Libs.VideoFileExtensions)))
+                Encoder_ExtensionBox.Items.Add(ext);
+
+            Encoder_ExtensionBox.Items.Add("---DIVIDER---");
+
+            foreach (Libs.AudioFileExtensions ext in (Libs.AudioFileExtensions[])Enum.GetValues(typeof(Libs.AudioFileExtensions)))
                 Encoder_ExtensionBox.Items.Add(ext);
 
             foreach (Libs.Tune tune in (Libs.Tune[])Enum.GetValues(typeof(Libs.Tune)))
@@ -265,7 +269,7 @@ namespace FFmpeg_Utilizer
             if (settings.loaded)
             {
                 Encoder_OverwriteBox.SelectedIndex = Encoder_OverwriteBox.FindStringExact(settings.overwrite.ToString());
-                Encoder_VideoCodecBox.SelectedIndex = Encoder_VideoCodecBox.FindStringExact(settings.vCodec.ToString());
+                Encoder_VideoCodecBox.SelectedItem = settings.vCodec;
                 Encoder_AudioCodecBox.SelectedIndex = Encoder_AudioCodecBox.FindStringExact(settings.aCodec.ToString());
                 Encoder_PresetsBox.SelectedIndex = Encoder_PresetsBox.FindStringExact(settings.quality.ToString());
                 Encoder_ExtensionBox.SelectedIndex = 0;
@@ -282,7 +286,7 @@ namespace FFmpeg_Utilizer
             else //Default settings
             {
                 Encoder_OverwriteBox.SelectedIndex = 0;
-                Encoder_VideoCodecBox.SelectedIndex = 2;
+                Encoder_VideoCodecBox.SelectedItem = Libs.VCodec.libx264;
                 Encoder_AudioCodecBox.SelectedIndex = 2;
                 Encoder_PresetsBox.SelectedIndex = 0;
                 Encoder_ExtensionBox.SelectedIndex = 0;
@@ -294,6 +298,9 @@ namespace FFmpeg_Utilizer
                 if (Directory.Exists(Core.GetSubfolder(Core.SubFolders.Output)))
                     Encoder_OutputFolderTextBox.Text = Core.GetSubfolder(Core.SubFolders.Output);
             }
+
+            Encoder_VideoCodecBox.SelectedIndexChanged += Encoder_VideoCodecBox_SelectedIndexChanged;
+            Encoder_VideoCodecBox_SelectedIndexChanged(Encoder_VideoCodecBox, EventArgs.Empty);
 
             #endregion Encoder
 
@@ -339,8 +346,7 @@ namespace FFmpeg_Utilizer
 
             #region Cut
 
-            foreach (Libs.VCodec codec in (Libs.VCodec[])Enum.GetValues(typeof(Libs.VCodec)))
-                Cut_VideoCodecBox.Items.Add(codec);
+            PopulateVideoCodecDropdown(Cut_VideoCodecBox);
 
             foreach (Libs.ACodec codec in (Libs.ACodec[])Enum.GetValues(typeof(Libs.ACodec)))
                 Cut_AudioCodecBox.Items.Add(codec);
@@ -354,7 +360,7 @@ namespace FFmpeg_Utilizer
             if (settings.loaded)
             {
                 Cut_HideConsoleToggle.Checked = settings.hideConsole;
-                Cut_VideoCodecBox.SelectedIndex = Cut_VideoCodecBox.FindStringExact(settings.vCodec.ToString());
+                Cut_VideoCodecBox.SelectedItem = settings.vCodec;
                 Cut_AudioCodecBox.SelectedIndex = Cut_AudioCodecBox.FindStringExact(settings.aCodec.ToString());
 
                 Cut_CRFBox.SelectedIndex = 0;
@@ -366,7 +372,7 @@ namespace FFmpeg_Utilizer
             }
             else
             {
-                Cut_VideoCodecBox.SelectedIndex = 3;
+                Cut_VideoCodecBox.SelectedItem = Libs.VCodec.libx265;
                 Cut_AudioCodecBox.SelectedIndex = 2;
 
                 Cut_CRFBox.SelectedIndex = 0;
@@ -400,6 +406,56 @@ namespace FFmpeg_Utilizer
             SoftwareLabel.Text = Core.softwareName + " " + Core.GetVersion();
             AuthorLabel.Text = Core.authorRealName + " AKA " + Core.authorName;
             GitLabel.Text = Core.softwareGIT;
+        }
+
+        private static void PopulateVideoCodecDropdown(ComboBox dropdown)
+        {
+            dropdown.Format += (sender, e) =>
+            {
+                if (e.ListItem is Libs.VCodec codec)
+                {
+                    string category;
+                    if (codec == Libs.VCodec.Default || codec == Libs.VCodec.copy)
+                        category = "Copy";
+                    else if (Libs.IsAmdAmfEncoder(codec))
+                        category = "GPU AMD";
+                    else if (Libs.IsNvidiaNvencEncoder(codec))
+                        category = "GPU NVIDIA";
+                    else
+                        category = "CPU";
+
+                    string hint;
+                    switch (codec)
+                    {
+                        case Libs.VCodec.libx264:
+                        case Libs.VCodec.h264_amf:
+                        case Libs.VCodec.h264_nvenc:
+                            hint = " — widest playback support";
+                            break;
+                        case Libs.VCodec.libx265:
+                        case Libs.VCodec.hevc_amf:
+                        case Libs.VCodec.hevc_nvenc:
+                            hint = " — smaller files";
+                            break;
+                        case Libs.VCodec.av1_amf:
+                        case Libs.VCodec.av1_nvenc:
+                            hint = " — best compression";
+                            break;
+                        default:
+                            hint = "";
+                            break;
+                    }
+
+                    e.Value = $"({category}) {codec}{hint}";
+                }
+            };
+
+            foreach (Libs.VCodec codec in Enum.GetValues(typeof(Libs.VCodec)))
+            {
+                dropdown.Items.Add(codec);
+                int labelWidth = TextRenderer.MeasureText(dropdown.GetItemText(codec), dropdown.Font).Width;
+                dropdown.DropDownWidth = Math.Max(dropdown.DropDownWidth, labelWidth + SystemInformation.VerticalScrollBarWidth + 8);
+            }
         }
 
         #region Tabs
@@ -539,6 +595,7 @@ namespace FFmpeg_Utilizer
             mergeProcessor?.KillThreads();
             uriRequestHandler?.KillServer();
             argumentsProcesser?.KillThreads();
+            normalizeAudioProcesser?.KillThreads();
         }
 
         #endregion Software Window
@@ -610,7 +667,7 @@ namespace FFmpeg_Utilizer
             if (Directory.Exists(Settings_DefaultOutputPathBox.Text)) settings.outputLocation = Settings_DefaultOutputPathBox.Text;
 
             settings.overwrite = (Libs.Overwrite)Enum.Parse(typeof(Libs.Overwrite), Settings_OverwriteDropdown.Text);
-            settings.vCodec = (Libs.VCodec)Enum.Parse(typeof(Libs.VCodec), Settings_VideoCodecDropdown.Text);
+            settings.vCodec = (Libs.VCodec)Settings_VideoCodecDropdown.SelectedItem;
             settings.aCodec = (Libs.ACodec)Enum.Parse(typeof(Libs.ACodec), Settings_AudioCodecDropdown.Text);
             settings.quality = (Libs.Preset)Enum.Parse(typeof(Libs.Preset), Settings_QualityDropdown.Text);
             settings.hideConsole = Settings_HideConsoleCheckbox.Checked;
@@ -634,7 +691,7 @@ namespace FFmpeg_Utilizer
             Settings_DefaultOutputPathBox.Text = "";
 
             Settings_OverwriteDropdown.SelectedIndex = 0;
-            Settings_VideoCodecDropdown.SelectedIndex = 2;
+            Settings_VideoCodecDropdown.SelectedItem = Libs.VCodec.libx264;
             Settings_AudioCodecDropdown.SelectedIndex = 2;
             Settings_QualityDropdown.SelectedIndex = 0;
             Settings_HideConsoleCheckbox.Checked = false;
@@ -888,13 +945,42 @@ namespace FFmpeg_Utilizer
 
             //For every file...
             for (int i = 0; i < Encoder_FilesList.Items.Count; i++)
-            {
+            { 
                 FileInfo file = new FileInfo(Encoder_FilesList.Items[i].Text);
-                processQueueData.Add((Libs.Overwrite)Enum.Parse(typeof(Libs.Overwrite), Encoder_OverwriteBox.Text, true), file, (Libs.VCodec)Enum.Parse(typeof(Libs.VCodec), Encoder_VideoCodecBox.Text, true), (Libs.ACodec)Enum.Parse(typeof(Libs.ACodec), Encoder_AudioCodecBox.Text, true), (Libs.Tune)Enum.Parse(typeof(Libs.Tune), Encoder_TunerBox.Text, true), (Libs.Preset)Enum.Parse(typeof(Libs.Preset), Encoder_PresetsBox.Text, true), (Libs.Frames)Enum.Parse(typeof(Libs.Frames), Encoder_FPSBox.Text, true), (Libs.Size)Enum.Parse(typeof(Libs.Size), Encoder_ResolutionBox.Text, true), (Libs.VideoFileExtensions)Enum.Parse(typeof(Libs.VideoFileExtensions), Encoder_ExtensionBox.Text, true));
+                processQueueData.queue.Enqueue(CreateEncoderArgument(file));
             }
 
             //Start the encoding process.
             encodingProcessor.ProcessFileQueue(processQueueData);
+        }
+
+        private void Encoder_VideoCodecBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool isHardwareEncoder = Encoder_VideoCodecBox.SelectedItem is Libs.VCodec codec && Libs.IsHardwareEncoder(codec);
+            if (isHardwareEncoder)
+            {
+                Encoder_TunerBox.SelectedItem = Libs.Tune.Default;
+                Encoder_PresetsBox.SelectedItem = Libs.Preset.Default;
+            }
+
+            Encoder_TunerBox.Enabled = !isHardwareEncoder;
+            Encoder_PresetsBox.Enabled = !isHardwareEncoder;
+        }
+
+        private void Encoder_ExtensionBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string selected = Encoder_ExtensionBox.Text;
+
+            if (selected == "---DIVIDER---")
+            {
+                Encoder_StartEncodingProcessButton.Enabled = false;
+                return;
+            }
+
+            Libs.AudioFileExtensions parsed;
+            bool isAudio = Enum.TryParse(selected, true, out parsed);
+            Encoder_VideoCodecBox.Enabled = !isAudio;
+            Encoder_StartEncodingProcessButton.Enabled = true;
         }
 
         #endregion Encoder
@@ -932,7 +1018,7 @@ namespace FFmpeg_Utilizer
                 return;
             }
 
-            if (M3U8_listView.SelectedItems.Count > 0) M3U8_listView.Items.Remove(M3U8_listView.SelectedItems[0]);
+            RemoveSelectedRows(M3U8_listView);
         }
 
         /// <summary>
@@ -942,11 +1028,25 @@ namespace FFmpeg_Utilizer
         /// <param name="e"></param>
         private void HLS_PlayButton_Click(object sender, EventArgs e)
         {
-            if (!File.Exists(settings.ffplayPath))
-            {
-                notice.SetNotice("You need to specify the location of \"ffplay.exe\" to enable this function.", NoticeModule.TypeNotice.Error);
+            if (M3U8_listView.SelectedItems.Count == 0)
                 return;
+
+            try
+            {
+                var item = M3U8_listView.SelectedItems[0];
+                var source = item.Tag as M3U8Argument;
+                if (!StartMediaPreview(item.SubItems[1].Text, source?.program, source?.referer, source?.userAgent, source?.requestHeaders))
+                    notice.SetNotice("Set the path to ffplay.exe in Settings.", NoticeModule.TypeNotice.Error);
             }
+            catch (Win32Exception ex) { notice.SetNotice(ex.Message, NoticeModule.TypeNotice.Error); }
+            catch (InvalidOperationException ex) { notice.SetNotice(ex.Message, NoticeModule.TypeNotice.Error); }
+        }
+
+        internal bool StartMediaPreview(string url, int? program = null, string referer = null, string userAgent = null,
+            string requestHeaders = null)
+        {
+            if (!File.Exists(settings.ffplayPath))
+                return false;
 
             try
             {
@@ -956,21 +1056,26 @@ namespace FFmpeg_Utilizer
             catch (NotSupportedException) { }
             catch (InvalidOperationException) { }
 
-            //check if there is a selected item in the listview.
-            if (M3U8_listView.SelectedItems.Count > 0)
+            PlayProcess?.Dispose();
+            PlayProcess = new Process
             {
-                PlayProcess = new Process
+                StartInfo = new ProcessStartInfo
                 {
-                    StartInfo =
-                    {
-                        FileName = settings.ffplayPath,
-                        Arguments = "\"" + M3U8_listView.SelectedItems[0].SubItems[1].Text + "\" -hide_banner -loglevel error -autoexit",
-                        UseShellExecute = false
-                    }
-                };
+                    FileName = settings.ffplayPath,
+                    Arguments = BuildMediaPreviewArguments(url, program, referer, userAgent, requestHeaders),
+                    UseShellExecute = false
+                }
+            };
+            if (!string.IsNullOrEmpty(requestHeaders))
+                PlayProcess.StartInfo.EnvironmentVariables.Remove("FFREPORT");
+            return PlayProcess.Start();
+        }
 
-                PlayProcess.Start();
-            }
+        internal static string BuildMediaPreviewArguments(string url, int? program, string referer, string userAgent,
+            string requestHeaders = null)
+        {
+            string selection = program.HasValue ? $" -vst p:{program.Value}:v:0 -ast p:{program.Value}:a:0" : "";
+            return $"-hide_banner -loglevel error -autoexit{selection}{M3U8Argument.HttpInputOptions(referer, userAgent, requestHeaders)} -i \"{url}\"";
         }
 
         /// <summary>
@@ -1048,8 +1153,8 @@ namespace FFmpeg_Utilizer
             M3U8ProcesserData processQueueData = new M3U8ProcesserData(M3U8_OutputFolderTextbox.Text, M3U8_HideConsoleCheckbox.Checked);
 
             //For every file...
-            for (int i = 0; i < M3U8_listView.Items.Count; i++)
-                processQueueData.Add(M3U8_listView.Items[i].SubItems[0].Text, M3U8_listView.Items[i].SubItems[1].Text);
+            foreach (ListViewItem item in M3U8_listView.Items)
+                processQueueData.Add(item.SubItems[0].Text, item.SubItems[1].Text, item.Tag as M3U8Argument);
 
 
             //Start the encoding process.
@@ -1098,36 +1203,14 @@ namespace FFmpeg_Utilizer
         /// Convert input to strings
         /// </summary>
         /// <returns></returns>
-        private string GetTimespanString()
-        {
-            Decimal startHour = Cut_StartHours.Value;
-            Decimal startMinute = Cut_StartMinutes.Value;
-            Decimal startSeconds = Cut_StartSeconds.Value;
-            Decimal startMiliseconds = Cut_StartMiliseconds.Value;
+        private TimeSpan GetCutStart() => new TimeSpan(0, (int)Cut_StartHours.Value,
+            (int)Cut_StartMinutes.Value, (int)Cut_StartSeconds.Value, (int)Cut_StartMiliseconds.Value);
 
-            Decimal endHour = Cut_EndHours.Value;
-            Decimal endMinute = Cut_EndMinutes.Value;
-            Decimal endSeconds = Cut_EndSeconds.Value;
-            Decimal endMiliseconds = Cut_EndMiliseconds.Value;
+        private TimeSpan GetCutEnd() => new TimeSpan(0, (int)Cut_EndHours.Value,
+            (int)Cut_EndMinutes.Value, (int)Cut_EndSeconds.Value, (int)Cut_EndMiliseconds.Value);
 
-            string startMinutes;
-            if (startMinute < 10) startMinutes = "0" + startMinute.ToString();
-            else startMinutes = startMinute.ToString();
-
-            string endMinutes;
-            if (endMinute < 10) endMinutes = "0" + endMinute.ToString();
-            else endMinutes = endMinute.ToString();
-
-            string start = startHour.ToString() + ":" + startMinutes + ":" + startSeconds.ToString() + "." + startMiliseconds.ToString();
-            string end = endHour.ToString() + ":" + endMinutes + ":" + endSeconds.ToString() + "." + endMiliseconds.ToString();
-
-            decimal _end = endHour + endMinute + endSeconds + endMiliseconds;
-
-            if (_end == 0) Cut_PreviewLabel.ForeColor = Color.FromArgb(255, 128, 128);
-            else Cut_PreviewLabel.ForeColor = Color.FromArgb(0, 0, 0);
-
-            return start + " - " + end;
-        }
+        private static string FormatCutRange(TimeSpan start, TimeSpan end) =>
+            $"{TimeStamps.Format(start)} - {TimeStamps.Format(end)}";
 
         /// <summary>
         /// Add timespans if they don't already exist.
@@ -1142,14 +1225,17 @@ namespace FFmpeg_Utilizer
                 return;
             }
 
-            string timespan = GetTimespanString();
-            string end = timespan.Split(' ')[2];
-
-            if (end != "0:00:0.0" && Cut_listView.FindItemWithText(timespan) == null)
+            TimeSpan start = GetCutStart();
+            TimeSpan end = GetCutEnd();
+            if (end <= start)
             {
-                ListViewItem item = new ListViewItem(timespan);
-                Cut_listView.Items.Add(item);
+                notice.SetNotice("The end timestamp must be after the start timestamp.", NoticeModule.TypeNotice.Warning);
+                return;
             }
+
+            string timespan = FormatCutRange(start, end);
+            if (Cut_listView.FindItemWithText(timespan) == null)
+                Cut_listView.Items.Add(new ListViewItem(timespan) { Tag = new TimeStamps(start, end, 0) });
         }
 
         /// <summary>
@@ -1157,7 +1243,13 @@ namespace FFmpeg_Utilizer
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void Cut_StartHours_ValueChanged(object sender, EventArgs e) => Cut_PreviewLabel.Text = GetTimespanString();
+        private void Cut_StartHours_ValueChanged(object sender, EventArgs e)
+        {
+            TimeSpan start = GetCutStart();
+            TimeSpan end = GetCutEnd();
+            Cut_PreviewLabel.ForeColor = end <= start ? Color.FromArgb(255, 128, 128) : Color.Black;
+            Cut_PreviewLabel.Text = FormatCutRange(start, end);
+        }
 
         /// <summary>
         /// Remove timespan
@@ -1172,7 +1264,7 @@ namespace FFmpeg_Utilizer
                 return;
             }
 
-            if (Cut_listView.SelectedItems.Count > 0) Cut_listView.Items.Remove(Cut_listView.SelectedItems[0]);
+            RemoveSelectedRows(Cut_listView);
         }
 
         /// <summary>
@@ -1203,17 +1295,13 @@ namespace FFmpeg_Utilizer
             Queue<TimeStamps> queue = new Queue<TimeStamps>();
 
             //For every file...
-            for (int i = 0; i < Cut_listView.Items.Count; i++)
+            foreach (ListViewItem item in Cut_listView.Items)
             {
-                string start, end;
-                string[] split = Cut_listView.Items[i].Text.Split(' ');
-                start = split[0];
-                end = split[2];
-
-                queue.Enqueue(new TimeStamps(start, end, queue.Count + 1));
+                var range = (TimeStamps)item.Tag;
+                queue.Enqueue(new TimeStamps(range.Start, range.End, queue.Count + 1));
             }
 
-            CutArgument processQueueData = new CutArgument(new FileInfo(Cut_MediaInputTextbox.Text), Cut_OutputDirectoryBox.Text, queue, (Libs.VCodec)Enum.Parse(typeof(Libs.VCodec), Cut_VideoCodecBox.Text, true), (Libs.ACodec)Enum.Parse(typeof(Libs.ACodec), Cut_AudioCodecBox.Text, true), Cut_CRFBox.Text, (Libs.Preset)Enum.Parse(typeof(Libs.Preset), Cut_PresetBox.Text, true));
+            CutArgument processQueueData = new CutArgument(new FileInfo(Cut_MediaInputTextbox.Text), Cut_OutputDirectoryBox.Text, queue, (Libs.VCodec)Cut_VideoCodecBox.SelectedItem, (Libs.ACodec)Enum.Parse(typeof(Libs.ACodec), Cut_AudioCodecBox.Text, true), Cut_CRFBox.Text, (Libs.Preset)Enum.Parse(typeof(Libs.Preset), Cut_PresetBox.Text, true));
 
             //Start the encoding process.
             cutProcessor.ProcessFileQueue(processQueueData);
@@ -1303,17 +1391,18 @@ namespace FFmpeg_Utilizer
         /// <param name="e"></param>
         private void Merge_StartButton_Click(object sender, EventArgs e)
         {
-            if (Merge_listView.Items[0].SubItems[1].Text == "Drag and drop a folder or multiple files here to add them for processing.")
+            if (Merge_listView.Items.Count == 0 ||
+                Merge_listView.Items[0].SubItems[1].Text == "Drag and drop a folder or multiple files here to add them for processing.")
             {
                 notice.SetNotice("The file list cannot be empty. Drag files onto the list.", NoticeModule.TypeNotice.Error);
                 return;
             }
 
-            List<string> data = new List<string>() { "# This is the list, in order, from which the new file will be generated." };
+            var data = new List<string>();
             foreach (ListViewItem item in Merge_listView.Items)
                 data.Add(item.SubItems[1].Text);
 
-            if (Core.WriteToFile(data, "tmptest.txt") && Directory.Exists(Merge_OutputDirectoryTextbox.Text) && Core.IsValidFilename(Merge_OutputFileName.Text))
+            if (Core.WriteConcatFile(data, "tmptest.txt") && Directory.Exists(Merge_OutputDirectoryTextbox.Text) && Core.IsValidFilename(Merge_OutputFileName.Text))
             {
                 MergeProcesserData processData = new MergeProcesserData(Core.GetSubfolder(Core.SubFolders.tmp) + "tmptest.txt", Merge_OutputDirectoryTextbox.Text, Merge_OutputFileName.Text, Path.GetExtension(Merge_listView.Items[0].SubItems[1].Text), Merge_HideConsoleToggle.Checked);
                 mergeProcessor.ProcessMerge(processData);
@@ -1376,8 +1465,53 @@ namespace FFmpeg_Utilizer
         /// <param name="e"></param>
         private void Argument_ShowEncodeButton_Click(object sender, EventArgs e)
         {
-            EncoderArgument args = new EncoderArgument((Libs.Overwrite)Enum.Parse(typeof(Libs.Overwrite), Encoder_OverwriteBox.Text, true), null, (Libs.VCodec)Enum.Parse(typeof(Libs.VCodec), Encoder_VideoCodecBox.Text, true), (Libs.ACodec)Enum.Parse(typeof(Libs.ACodec), Encoder_AudioCodecBox.Text, true), (Libs.Tune)Enum.Parse(typeof(Libs.Tune), Encoder_TunerBox.Text, true), (Libs.Preset)Enum.Parse(typeof(Libs.Preset), Encoder_PresetsBox.Text, true), (Libs.Frames)Enum.Parse(typeof(Libs.Frames), Encoder_FPSBox.Text, true), (Libs.Size)Enum.Parse(typeof(Libs.Size), Encoder_ResolutionBox.Text, true), Encoder_OutputFolderTextBox.Text, "filename", (Libs.VideoFileExtensions)Enum.Parse(typeof(Libs.VideoFileExtensions), Encoder_ExtensionBox.Text, true));
-            Argument_PreviewBox.Text = args.ExecuteArgs();
+            ShowEncoderArguments(false);
+        }
+
+        private void Encoder_ViewCommandButton_Click(object sender, EventArgs e) => ShowEncoderArguments(true);
+
+        private void ShowEncoderArguments(bool fromEncoder)
+        {
+            var selected = Encoder_FilesList.SelectedItems.Count > 0 ? Encoder_FilesList.SelectedItems[0] : null;
+            string path = selected?.Text;
+            bool hasFile = Path.IsPathRooted(path);
+            if (fromEncoder && !hasFile)
+            {
+                notice.SetNotice("Select a file in the Encoder list to view its command.", NoticeModule.TypeNotice.Info);
+                return;
+            }
+
+            string arguments = selected?.Tag as string;
+            if (arguments == null)
+            {
+                if (!Encoder_StartEncodingProcessButton.Enabled)
+                {
+                    notice.SetNotice("Select an output format in the Encoder first.", NoticeModule.TypeNotice.Warning);
+                    return;
+                }
+
+                arguments = CreateEncoderArgument(hasFile ? new FileInfo(path) : null).BuildProcessArguments();
+            }
+
+            Argument_PreviewBox.Text = arguments;
+            if (fromEncoder)
+                Core.ChangeTab(Core.Tabs.Argument);
+        }
+
+        private EncoderArgument CreateEncoderArgument(FileInfo inputFile)
+        {
+            return new EncoderArgument(
+                (Libs.Overwrite)Encoder_OverwriteBox.SelectedItem,
+                inputFile,
+                (Libs.VCodec)Encoder_VideoCodecBox.SelectedItem,
+                (Libs.ACodec)Encoder_AudioCodecBox.SelectedItem,
+                (Libs.Tune)Encoder_TunerBox.SelectedItem,
+                (Libs.Preset)Encoder_PresetsBox.SelectedItem,
+                (Libs.Frames)Encoder_FPSBox.SelectedItem,
+                (Libs.Size)Encoder_ResolutionBox.SelectedItem,
+                Encoder_OutputFolderTextBox.Text,
+                inputFile == null ? "filename" : Path.GetFileNameWithoutExtension(inputFile.Name),
+                Encoder_ExtensionBox.Text);
         }
 
         /// <summary>
@@ -1388,9 +1522,9 @@ namespace FFmpeg_Utilizer
         private void Argument_ShowCutButton_Click(object sender, EventArgs e)
         {
             Queue<TimeStamps> queue = new Queue<TimeStamps>();
-            queue.Enqueue(new TimeStamps("00:00:00.000", "00:00:30.000", 0));
+            queue.Enqueue(new TimeStamps(TimeSpan.Zero, TimeSpan.FromSeconds(30), 0));
 
-            CutArgument args = new CutArgument(null, Core.GetSubfolder(Core.SubFolders.Output) + "output.mp4", queue, (Libs.VCodec)Enum.Parse(typeof(Libs.VCodec), Cut_VideoCodecBox.Text, true), (Libs.ACodec)Enum.Parse(typeof(Libs.ACodec), Cut_AudioCodecBox.Text, true), Cut_CRFBox.Text, (Libs.Preset)Enum.Parse(typeof(Libs.Preset), Cut_PresetBox.Text, true));
+            CutArgument args = new CutArgument(null, Core.GetSubfolder(Core.SubFolders.Output) + "output.mp4", queue, (Libs.VCodec)Cut_VideoCodecBox.SelectedItem, (Libs.ACodec)Enum.Parse(typeof(Libs.ACodec), Cut_AudioCodecBox.Text, true), Cut_CRFBox.Text, (Libs.Preset)Enum.Parse(typeof(Libs.Preset), Cut_PresetBox.Text, true));
 
             Argument_PreviewBox.Text = args.ExecuteArgs();
         }
@@ -1415,6 +1549,21 @@ namespace FFmpeg_Utilizer
         /// <param name="sender"></param>
         /// <param name="e"></param>
         private void Argument_RunArgumentButton_Click(object sender, EventArgs e) => argumentsProcesser.ProcessArgs(Argument_PreviewBox.Text);
+
+        private void Argument_CopyCommandButton_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(Argument_PreviewBox.Text))
+                return;
+
+            try
+            {
+                Clipboard.SetText(Argument_PreviewBox.Text);
+            }
+            catch (System.Runtime.InteropServices.ExternalException)
+            {
+                notice.SetNotice("Could not copy the command. The clipboard may be in use.", NoticeModule.TypeNotice.Warning);
+            }
+        }
 
         /// <summary>
         /// Clear argument box
@@ -1461,18 +1610,36 @@ namespace FFmpeg_Utilizer
             M3U8_listView.Items.Clear();
         }
 
-        private void Encoder_FilesList_KeyDown(object sender, KeyEventArgs e)
+        private void MediaList_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Delete)
+            if (e.KeyData != Keys.Delete || !(sender is ListView list) || list.SelectedItems.Count == 0)
+                return;
+
+            e.SuppressKeyPress = true;
+            if (list == M3U8_listView)
             {
-                if (Encoder_FilesList.SelectedItems.Count > 0)
-                {
-                    foreach (ListViewItem item in Encoder_FilesList.SelectedItems)
-                    {
-                        Encoder_FilesList.Items.Remove(item);
-                    }
-                }
+                HLS_RemoveHLSButton_Click(sender, e);
+                return;
             }
+            if (list == Cut_listView)
+            {
+                Cut_RemoveSelectedButton_Click(sender, e);
+                return;
+            }
+
+            bool busy = (list == Encoder_FilesList && encodingProcessor.encodingInProcess) ||
+                (list == NormalizeAudio_ListView && normalizeAudioProcesser.normalizeAudioInProcess) ||
+                (list == Merge_listView && mergeProcessor.inProcess);
+            if (busy) return;
+
+            RemoveSelectedRows(list);
+            if (list == Merge_listView) RenumberItems();
+        }
+
+        private static void RemoveSelectedRows(ListView list)
+        {
+            for (int i = list.SelectedItems.Count - 1; i >= 0; i--)
+                list.Items.Remove(list.SelectedItems[i]);
         }
 
         private void Cut_MediaInputTextbox_DragDrop(object sender, DragEventArgs e)
@@ -1572,11 +1739,6 @@ namespace FFmpeg_Utilizer
             }
         }
 
-        private void CompanyButton_Click(object sender, EventArgs e)
-        {
-            Process.Start("https://bytevaultstudio.se/");
-        }
-
         private void M3U8_MultiDownload_CheckBox_CheckedChanged(object sender, EventArgs e)
         {
             if (M3U8_MultiDownload_CheckBox.Checked)
@@ -1596,15 +1758,11 @@ namespace FFmpeg_Utilizer
 
         private void NormalizeAudio_ListView_DragDrop(object sender, DragEventArgs e)
         {
-            // TODO: Fix for Normalize Audio
-
             if (normalizeAudioProcesser.normalizeAudioInProcess)
             {
                 notice.SetNotice("The Normalizer is currently processing. Adding or removing elements from the list is not allowed while the process is active.", NoticeModule.TypeNotice.Error);
                 return;
             }
-
-            List<string> allowedExtensions = Libs.GetAllowedExtension();
 
             //Clear listview.
             NormalizeAudio_ListView.Items.Clear();
@@ -1613,20 +1771,16 @@ namespace FFmpeg_Utilizer
             string[] files = (string[])e.Data.GetData(DataFormats.FileDrop);
 
             //Detect if there was a directory. Use gather the files inside..
+            if (files == null || files.Length == 0) return;
             if (Directory.Exists(files[0])) files = Directory.GetFiles(files[0]);
 
             //Add data to the listview.
             foreach (string file in files)
             {
                 FileInfo f = new FileInfo(file);
-                foreach (string ext in allowedExtensions)
+                if (NormalizeAudioProcesser.SupportsExtension(f.Extension))
                 {
-                    if ("." + ext == f.Extension.ToLower())
-                    {
-                        ListViewItem item = new ListViewItem(new[] { file, "• Waiting" });
-                        NormalizeAudio_ListView.Items.Add(item);
-                        break;
-                    }
+                    NormalizeAudio_ListView.Items.Add(new ListViewItem(new[] { file, "• Waiting" }));
                 }
             }
 
@@ -1639,20 +1793,6 @@ namespace FFmpeg_Utilizer
         private void NormalizeAudio_ListView_DragEnter(object sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(DataFormats.FileDrop)) e.Effect = DragDropEffects.Copy;
-        }
-
-        private void NormalizeAudio_ListView_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Delete)
-            {
-                if (NormalizeAudio_ListView.SelectedItems.Count > 0)
-                {
-                    foreach (ListViewItem item in NormalizeAudio_ListView.SelectedItems)
-                    {
-                        NormalizeAudio_ListView.Items.Remove(item);
-                    }
-                }
-            }
         }
 
         private void NormalizeAudio_SetOutputButton_Click(object sender, EventArgs e)
@@ -1670,10 +1810,16 @@ namespace FFmpeg_Utilizer
             NormalizeAudio_OutputDirectory.Text = Core.GetSubfolder(Core.SubFolders.Output);
         }
 
-        private void NormalizeAudio_OpenOutputDirectory_Click(object sender, EventArgs e) => Core.OpenDirectory(Encoder_OutputFolderTextBox.Text);
+        private void NormalizeAudio_OpenOutputDirectory_Click(object sender, EventArgs e) => Core.OpenDirectory(NormalizeAudio_OutputDirectory.Text);
 
         private void NormalizeAudio_StartNormalizingAudioButton_Click(object sender, EventArgs e)
         {
+            if (normalizeAudioProcesser.normalizeAudioInProcess)
+            {
+                normalizeAudioProcesser.KillThreads();
+                return;
+            }
+
             //Stop if there are no files or application to work with.
             if (!File.Exists(settings.ffmpegPath))
             {
@@ -1687,16 +1833,15 @@ namespace FFmpeg_Utilizer
             }
 
             //Create a queue to process.
-            NormalizeAudioData processQueueData = new NormalizeAudioData(NormalizeAudio_OutputDirectory.Text, NormalizeAudio_HideConsoleCheckbox.Checked);
+            NormalizeAudioData processQueueData = new NormalizeAudioData(NormalizeAudio_OutputDirectory.Text,
+                NormalizeAudio_HideConsoleCheckbox.Checked, NormalizeAudio_Target.Value,
+                NormalizeAudio_TwoPass.Checked, NormalizeAudio_ExportFlac.Checked);
 
             //For every file...
             for (int i = 0; i < NormalizeAudio_ListView.Items.Count; i++)
             {
                 processQueueData.Add(NormalizeAudio_ListView.Items[i].Text);
             }
-
-            processQueueData.outputFolder = NormalizeAudio_OutputDirectory.Text;
-            processQueueData.hideConsole = NormalizeAudio_HideConsoleCheckbox.Checked;
 
             //Start the encoding process.
             normalizeAudioProcesser.ProcessFileQueue(processQueueData);
@@ -1707,18 +1852,5 @@ namespace FFmpeg_Utilizer
             Core.ChangeTab(Core.Tabs.RecordStream);
         }
 
-        private void Merge_listView_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Delete)
-            {
-                if (Merge_listView.SelectedItems.Count > 0)
-                {
-                    foreach (ListViewItem item in Merge_listView.SelectedItems)
-                    {
-                        Merge_listView.Items.Remove(item);
-                    }
-                }
-            }
-        }
     }
 }

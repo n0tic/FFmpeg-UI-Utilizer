@@ -26,6 +26,7 @@ FFMPEG Utilizer is NOT affiliated, associated, endorsed by, or in any way offici
 - [Install](#install)
 - [Bugs](#bugs)
 - [Issues](#issues)
+- [To do](#to-do)
 - [Disclamer](#disclamer)
 - [License](#license)
 - More previews at the bottom...
@@ -55,7 +56,9 @@ NOTE: THIS IS A WORK IN PROGRESS AND THESE ARE THE PLANNED FEATURES. EVERYTHING 
             Video Max Bufsize (Bitrate) (To be added)
             File Exstension / Type
 * Normalize Audio
-	* Auto-adjust audio volume for consistency. (-23LUFS)
+	* Adjusts each audio track to an editable loudness target (default: −24 LUFS). Optional two-pass normalization measures each track first.
+	* Copies video and compatible subtitles and chapters. Selects audio encoding based on the output format, with an option to export one FLAC file per track.
+	* Keeps existing files and adds a suffix when an output filename is already taken.
 * Cut and Merge files
     * Cut
     	* This feature will extract video/audio from user timestamps.
@@ -166,6 +169,10 @@ Templates to use
 - [Create Feature request](https://github.com/n0tic/FFMPEG-UI-Utilizer/issues/new?assignees=&labels=&template=feature_request.md&title=)
 - [Ask a question](https://github.com/n0tic/FFMPEG-UI-Utilizer/issues/new?assignees=&labels=&template=ask-a-question.md&title=)
 
+## To do
+
+- [ ] Add a **Check for app updates** button that compares the running desktop version with the latest published GitHub release and opens the release page when a newer build is available.
+
 ## Disclamer
 
 Gyan FFmpeg:
@@ -178,18 +185,9 @@ FFMPEG Utilizer and all its content is provided "as is" and "with all faults." I
 
 ## License
 
-[GNU GENERAL PUBLIC LICENSE © 2020 N0tiC](LICENSE)
+FFmpeg Utilizer was created by **N0tiC**. Copyright © 2020 N0tiC.
 
-```
-GNU GENERAL PUBLIC LICENSE
-                       Version 3, 29 June 2007
-
- Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
- Everyone is permitted to copy and distribute verbatim copies
- of this license document, but changing it is not allowed.
- 
-Continue reading LICESE in repo...
-```
+The desktop application is released under the [MIT License](LICENSE). Copies and substantial portions must retain the copyright and permission notices. External FFmpeg and ffplay binaries are covered by their own [license terms](https://ffmpeg.org/legal.html).
 
 ## Previews
 
@@ -201,7 +199,6 @@ Below are screenshots showcasing the features of FFmpeg Utilizer:
 
 ### Encoder
 ![Encoder](FFmpeg%20Utilizer/Screenshots/Encoder.png)
-![Normalize Audio](FFmpeg%20Utilizer/Screenshots/NormalizeAudio.png)
 ![Cut](FFmpeg%20Utilizer/Screenshots/Cut.png)
 ![Merge](FFmpeg%20Utilizer/Screenshots/Merge.png)
 ![M3U8](FFmpeg%20Utilizer/Screenshots/M3U8.png)

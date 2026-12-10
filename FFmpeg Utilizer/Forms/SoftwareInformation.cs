@@ -13,16 +13,12 @@ namespace FFmpeg_Utilizer.Forms
             SoftwareNameLabel.Text = Core.softwareName;
             SoftwareVersionLabel.Text = Core.GetVersion();
             SoftwareAuthorLabel.Text = Core.authorRealName + " AKA " + Core.authorName;
-            SoftwareCompanyWebsite.Text = Core.companyWebsite;
             SoftwareGithubRepoLabel.Text = Core.softwareGIT;
-            ContactLabel.Text = Core.authorContact;
         }
 
         private void TopPanel_MouseDown(object sender, MouseEventArgs e) => Core.MoveWindow(this, e);
 
         private void CloseButton_Click(object sender, EventArgs e) => Close();
-
-        private void SoftwareCompanyWebsite_Click(object sender, EventArgs e) => Process.Start(Core.companyWebsite);
 
         private void SoftwareGithubRepoLabel_Click(object sender, EventArgs e) => Process.Start(Core.softwareGITURL);
 

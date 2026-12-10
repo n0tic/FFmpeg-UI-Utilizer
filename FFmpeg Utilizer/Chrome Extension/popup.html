@@ -10,7 +10,7 @@
   <div class="container">
     <div class="header">
       <h1>FFmpeg Utilizer Media Detector</h1>
-      <button id="clearBtn" class="clear-btn" title="Clear List">
+      <button id="clearBtn" class="clear-btn" title="Clear media detected for this tab">
         <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
           <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1H2.5zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5zM8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5zm3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0z"/>
         </svg>
@@ -19,7 +19,7 @@
     
     <div class="settings">
       <label for="portInput">Local Server Port:</label>
-      <input type="number" id="portInput" placeholder="Port" value="288" min="1" max="65535">
+      <input type="number" id="portInput" placeholder="Port" value="288" min="275" max="300">
       <button id="scanBtn" class="port-btn scan-btn" title="Scan for open server">
         <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
           <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
@@ -37,6 +37,15 @@
 
     <div id="portStatus" class="port-status" style="display: none;">
       <div class="status-message"></div>
+    </div>
+
+    <div id="mediaStatus" class="media-status info">
+      <span id="mediaStatusMessage">Loading detected media...</span>
+      <button id="refreshBtn" class="status-action" type="button" title="Reconnect and reload this tab's media">Refresh</button>
+    </div>
+    <div class="diagnostic-controls">
+      <label><input id="debugToggle" type="checkbox"> Debug logging</label>
+      <button id="copyDiagnosticsBtn" class="status-action" type="button">Copy diagnostics</button>
     </div>
 
     <!-- Category Filter Tabs -->
@@ -60,7 +69,39 @@
         </svg>
         Audio <span class="count" id="countAudio">0</span>
       </button>
+      <button class="filter-tab" data-filter="settings">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.46 1.46 0 0 1-2.105.87l-.31-.17c-1.286-.698-2.688.704-1.99 1.99l.17.31a1.46 1.46 0 0 1-.87 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.46 1.46 0 0 1 .87 2.105l-.17.31c-.698 1.286.704 2.688 1.99 1.99l.31-.17a1.46 1.46 0 0 1 2.105.87l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.46 1.46 0 0 1 2.105-.87l.31.17c1.286.698 2.688-.704 1.99-1.99l-.17-.31a1.46 1.46 0 0 1 .87-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.46 1.46 0 0 1-.87-2.105l.17-.31c.698-1.286-.704-2.688-1.99-1.99l-.31.17a1.46 1.46 0 0 1-2.105-.87l-.1-.34zM8 10.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        Settings
+      </button>
     </div>
+
+    <button id="sendAllBtn" class="send-all-btn" type="button">
+      Send all visible items to FFmpeg Utilizer
+    </button>
+
+    <section id="settingsPanel" class="settings-panel" hidden>
+      <h2>Detection settings</h2>
+      <label for="mediaLimitInput">Maximum retained media per tab</label>
+      <div class="settings-row">
+        <input id="mediaLimitInput" type="number" min="25" max="5000" step="25" value="800">
+        <button id="saveMediaLimitBtn" class="save-settings-btn" type="button">Save</button>
+      </div>
+      <p>Newest detections are retained when the limit is reached. Lowering the limit trims existing lists immediately.</p>
+      <label for="bulkSendRateInput" class="settings-label-spaced">Bulk send rate (items per second)</label>
+      <div class="settings-row">
+        <input id="bulkSendRateInput" type="number" min="1" max="10" step="1" value="5">
+        <button id="saveBulkSendRateBtn" class="save-settings-btn" type="button">Save</button>
+      </div>
+      <p>Bulk sending is limited to 10 items per second. A lower rate gives the listener more time to process each item.</p>
+      <div id="settingsStatus" class="settings-status" aria-live="polite"></div>
+      <label class="settings-label-spaced">
+        <input id="siteCredentials" type="checkbox" checked>
+        Use this site's cookies and authorization
+      </label>
+      <p>Extension version <span id="extensionVersion"></span></p>
+    </section>
 
     <div id="noVideos" class="no-videos">
       <div class="icon">📹</div>
@@ -70,6 +111,10 @@
     <div id="videoList" class="video-list"></div>
   </div>
 
-  <script src="js/popup.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/popup/server-client.js"></script>
+  <script src="js/popup/hls-quality.js"></script>
+  <script src="js/popup/renderer.js"></script>
+  <script src="js/popup-v2.js"></script>
 </body>
 </html>

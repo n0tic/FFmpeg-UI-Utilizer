@@ -26,7 +26,7 @@ namespace FFmpeg_Utilizer.Data
 
         private static readonly Dictionary<string, string> framesData = new Dictionary<string, string>() {
             { "FPS24", "24" },
-            { "FPS23_976", "24.976" },
+            { "FPS23_976", "24000/1001" },
             { "FPS25", "25" },
             { "FPS29_97", "29.97" },
             { "FPS30", "30" },
@@ -158,7 +158,13 @@ namespace FFmpeg_Utilizer.Data
             copy,
             libx264, // Works with all args currently + aCodec
             libx265, // Bad quality? No args?!
-            libxvid // Pretty fast, bad quality
+            libxvid, // Pretty fast, bad quality
+            h264_amf, // AMD AMF H.264 Encoder (codec h264)
+            hevc_amf, // AMF HEVC encoder (codec hevc)
+            av1_amf, // AMD AMF AV1 encoder (codec av1)
+            h264_nvenc,
+            hevc_nvenc,
+            av1_nvenc
         }
 
         public enum ACodec
@@ -167,11 +173,21 @@ namespace FFmpeg_Utilizer.Data
             copy,
             aac,
             ac3,
+            AacMixdown,
             ac3_fixed,
 
             //opus, Experimental
             libopus
         }
+
+        public static bool IsAmdAmfEncoder(VCodec codec) =>
+            codec == VCodec.h264_amf || codec == VCodec.hevc_amf || codec == VCodec.av1_amf;
+
+        public static bool IsNvidiaNvencEncoder(VCodec codec) =>
+            codec == VCodec.h264_nvenc || codec == VCodec.hevc_nvenc || codec == VCodec.av1_nvenc;
+
+        public static bool IsHardwareEncoder(VCodec codec) =>
+            IsAmdAmfEncoder(codec) || IsNvidiaNvencEncoder(codec);
 
         #endregion Codec
 

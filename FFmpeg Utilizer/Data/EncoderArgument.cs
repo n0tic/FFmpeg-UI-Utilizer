@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.IO;
 
 namespace FFmpeg_Utilizer.Data
@@ -16,11 +17,11 @@ namespace FFmpeg_Utilizer.Data
         public Libs.Size res = Libs.Size.Default;
         public string outputFolder;
         public string outputName;
-        public Libs.VideoFileExtensions outputExtension;
+        public string outputExtension;
 
         public string latestArgOutput = "";
 
-        public EncoderArgument(Libs.Overwrite _overwrite, FileInfo inputFile, Libs.VCodec vC, Libs.ACodec aC, Libs.Tune _tuner, Libs.Preset _preset, Libs.Frames frames, Libs.Size res, string outputDir, string fileName, Libs.VideoFileExtensions fileExt)
+        public EncoderArgument(Libs.Overwrite _overwrite, FileInfo inputFile, Libs.VCodec vC, Libs.ACodec aC, Libs.Tune _tuner, Libs.Preset _preset, Libs.Frames frames, Libs.Size res, string outputDir, string fileName, string fileExt)
         {
             overwrite = _overwrite;
             this.inputFile = inputFile;
@@ -60,19 +61,58 @@ namespace FFmpeg_Utilizer.Data
             // TODO: Add check for when deleting file during encoding
             // TODO: Add check for when file with the same name exist in encoding to stop overwriting
             if (vCodec != Libs.VCodec.Default) args += " -c:v " + vCodec.ToString(); else args += " -c:v copy";
-            if (aCodec != Libs.ACodec.Default) args += " -c:a " + aCodec.ToString(); else args += " -c:a copy";
-            if (tuner != Libs.Tune.Default) args += " -tune " + tuner.ToString();
-            if (preset != Libs.Preset.Default) args += " -preset " + preset.ToString();
+            if (aCodec != Libs.ACodec.Default)
+            {
+                if (aCodec == Libs.ACodec.AacMixdown)
+                    args += " -c:a aac -ac 2";
+                else
+                    args += " -c:a " + aCodec.ToString();
+            }
+            else
+            {
+                args += " -c:a copy";
+            }
+            if (!Libs.IsHardwareEncoder(vCodec))
+            {
+                if (tuner != Libs.Tune.Default) args += " -tune " + tuner.ToString();
+                if (preset != Libs.Preset.Default) args += " -preset " + preset.ToString();
+            }
             if (fps != Libs.Frames.Default) args += " -filter:v fps=fps=" + Libs.GetFramesCount(fps);
             if (res != Libs.Size.Default) args += " -s " + Libs.GetSize(res);
-
-            args += " -f " + outputExtension.ToString();
+            if (string.Equals(outputExtension, "mp4", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(outputExtension, "mov", StringComparison.OrdinalIgnoreCase))
+                args += " -movflags +faststart";
 
             args += " \"" + outputFolder + @"\" + outputName + "." + outputExtension + "\"";
 
             latestArgOutput = args;
 
             return args;
+        }
+
+        internal string BuildProcessArguments()
+        {
+            string extension = outputExtension.ToLowerInvariant();
+            if (!Enum.TryParse(extension, out Libs.AudioFileExtensions audioFormat) ||
+                !Enum.IsDefined(typeof(Libs.AudioFileExtensions), audioFormat))
+                return ExecuteArgs() + " -report";
+
+            string audioEncoder;
+            switch (audioFormat)
+            {
+                case Libs.AudioFileExtensions.mp3:
+                    audioEncoder = "libmp3lame";
+                    break;
+                case Libs.AudioFileExtensions.wav:
+                    audioEncoder = "pcm_s16le";
+                    break;
+                default:
+                    audioEncoder = "copy";
+                    break;
+            }
+
+            string inputPath = inputFile?.FullName ?? @"C:\inputfile.avi";
+            return $"-y -i \"{inputPath}\" -vn -acodec {audioEncoder} \"{outputFolder}\\{outputName}.{outputExtension}\" -report";
         }
     }
 }
