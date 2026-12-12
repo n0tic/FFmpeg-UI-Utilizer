@@ -42,8 +42,6 @@ namespace FFmpeg_Utilizer
         // Main's "global" has Internet
         private bool hasInternet = true;
 
-        public bool checkForUpdateButtonOverride = false;
-
         #region Software Initialization
 
         public Main()
@@ -80,7 +78,7 @@ namespace FFmpeg_Utilizer
         {
             //Init Modules
             Core.main = this;
-            notice = new NoticeModule(this);
+            notice = new NoticeModule(this, ToNotificationButton, toolTip);
             notice.CloseNotice();
             encodingProcessor = new EncodingProcessor(this);
             m3u8Processor = new M3U8Processor(this);
@@ -171,22 +169,16 @@ namespace FFmpeg_Utilizer
             foreach (Libs.Preset quality in (Libs.Preset[])Enum.GetValues(typeof(Libs.Preset)))
                 Settings_QualityDropdown.Items.Add(quality);
 
+            string tools = Core.GetSubfolder(Core.SubFolders.Tools);
+            string managedFFmpeg = Path.Combine(tools, Core.GetTool(Core.Tools.ffmpeg));
+            string managedFFplay = Path.Combine(tools, Core.GetTool(Core.Tools.ffplay));
+            if (!File.Exists(settings.ffmpegPath) && File.Exists(managedFFmpeg)) settings.ffmpegPath = managedFFmpeg;
+            if (!File.Exists(settings.ffplayPath) && File.Exists(managedFFplay)) settings.ffplayPath = managedFFplay;
+            Settings_FFmpegPathBox.Text = settings.ffmpegPath;
+            Settings_FFplayPathBox.Text = settings.ffplayPath;
+
             if (settings.loaded)
             {
-                if (File.Exists(settings.ffmpegPath)) Settings_FFmpegPathBox.Text = settings.ffmpegPath;
-                else if (File.Exists(Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffmpeg)))
-                {
-                    settings.ffmpegPath = Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffmpeg);
-                    Settings_FFmpegPathBox.Text = Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffmpeg);
-                }
-
-                if (File.Exists(settings.ffplayPath)) Settings_FFplayPathBox.Text = settings.ffplayPath;
-                else if (File.Exists(Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffplay)))
-                {
-                    settings.ffplayPath = Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffplay);
-                    Settings_FFplayPathBox.Text = Core.GetSubfolder(Core.SubFolders.Tools) + Core.GetTool(Core.Tools.ffplay);
-                }
-
                 if (Directory.Exists(settings.outputLocation)) Settings_DefaultOutputPathBox.Text = settings.outputLocation;
                 else if (Directory.Exists(Core.GetSubfolder(Core.SubFolders.Output)))
                 {
@@ -475,7 +467,6 @@ namespace FFmpeg_Utilizer
             Core.AddTab(Menu_SettingsTab, Menu_SettingsTabIndicator, Menu_SettingsTabLabel, SettingsMainPanel);
             Core.AddTab(Menu_UpdatesTab, Menu_UpdatesTabIndicator, Menu_UpdatesTabLabel, UpdateMainPanel, hasInternet);
             Core.AddTab(Menu_NormalizeAudioTab, Menu_NormalizeAudioIndicator, Menu_NormalizeAudioLabel, NormalizeAudioMainPanel);
-            Core.AddTab(Menu_StreamRecorderTab, Menu_StreamRecorderIndicator, Menu_StreamRecorderLabel, StreamRecorderMainPanel);
         }
 
         private void Menu_EncoderTabIndicator_Click(object sender, EventArgs e) => Core.ChangeTab(Core.Tabs.Encoder);
@@ -551,6 +542,8 @@ namespace FFmpeg_Utilizer
         /// <param name="e"></param>
         private void NoticeCloseButton_Click(object sender, EventArgs e) => notice.CloseNotice();
 
+        private void ToNotificationButton_Click(object sender, EventArgs e) => notice.ShowHistory();
+
         /// <summary>
         /// Close/Quit software.
         /// </summary>
@@ -588,13 +581,9 @@ namespace FFmpeg_Utilizer
             catch (InvalidOperationException) { }
 
             //Kill all modules and their respective threads.
-            encodingProcessor?.KillThreads();
             // TODO: Fix possible crash...
             //m3u8Processor?.KillThreads();
-            cutProcessor?.KillThreads();
-            mergeProcessor?.KillThreads();
             uriRequestHandler?.KillServer();
-            argumentsProcesser?.KillThreads();
             normalizeAudioProcesser?.KillThreads();
         }
 
@@ -928,6 +917,12 @@ namespace FFmpeg_Utilizer
         /// <param name="e"></param>
         private void Encoder_StartEncodingProcessButton_Click(object sender, EventArgs e)
         {
+            if (encodingProcessor.encodingInProcess)
+            {
+                encodingProcessor.ProcessFileQueue(null);
+                return;
+            }
+
             //Stop if there are no files or application to work with.
             if (!File.Exists(settings.ffmpegPath))
             {
@@ -1137,6 +1132,12 @@ namespace FFmpeg_Utilizer
         /// <param name="e"></param>
         private async void M3U8_StartButton_Click(object sender, EventArgs e)
         {
+            if (m3u8Processor.inProcess)
+            {
+                m3u8Processor.StopAndSave();
+                return;
+            }
+
             //Stop if there are no files or application to work with.
             if (!File.Exists(settings.ffmpegPath))
             {
@@ -1274,6 +1275,12 @@ namespace FFmpeg_Utilizer
         /// <param name="e"></param>
         private void Cut_StartCuttingButton_Click(object sender, EventArgs e)
         {
+            if (cutProcessor.inProcess)
+            {
+                cutProcessor.ProcessFileQueue(null);
+                return;
+            }
+
             //Stop if there are no files or application to work with.
             if (!File.Exists(settings.ffmpegPath))
             {
@@ -1391,6 +1398,12 @@ namespace FFmpeg_Utilizer
         /// <param name="e"></param>
         private void Merge_StartButton_Click(object sender, EventArgs e)
         {
+            if (mergeProcessor.inProcess)
+            {
+                mergeProcessor.ProcessMerge(null);
+                return;
+            }
+
             if (Merge_listView.Items.Count == 0 ||
                 Merge_listView.Items[0].SubItems[1].Text == "Drag and drop a folder or multiple files here to add them for processing.")
             {
@@ -1845,11 +1858,6 @@ namespace FFmpeg_Utilizer
 
             //Start the encoding process.
             normalizeAudioProcesser.ProcessFileQueue(processQueueData);
-        }
-
-        private void Menu_StreamRecorderIndicator_Click(object sender, EventArgs e)
-        {
-            Core.ChangeTab(Core.Tabs.RecordStream);
         }
 
     }

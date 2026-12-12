@@ -1,7 +1,5 @@
 ﻿using FFmpeg_Utilizer.Data;
 using System;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Media;
@@ -11,120 +9,59 @@ namespace FFmpeg_Utilizer.Modules
 {
     public class MergeProcessor
     {
-        public Main main;
+        private readonly Main main;
+        private CancellationTokenSource cancellation;
+        internal bool inProcess => cancellation != null;
 
-        internal bool inProcess = false;
+        public MergeProcessor(Main main) => this.main = main;
 
-        private MergeProcesserData data;
-
-        internal Thread mergeWorkerThread;
-        internal Thread checkerThread;
-
-        private Process mergeProcess;
-
-        public MergeProcessor(Main _main) => this.main = _main;
-
-        internal void ProcessMerge(MergeProcesserData data)
+        internal async void ProcessMerge(MergeProcesserData data)
         {
             if (inProcess)
             {
+                cancellation.Cancel();
+                return;
+            }
+
+            string executable = main.settings.ffmpegPath;
+            if (!File.Exists(executable))
+            {
+                main.notice.SetNotice("You need to specify a location of \"ffmpeg.exe\" to use this function.", NoticeModule.TypeNotice.Error);
+                return;
+            }
+
+            var button = main.Merge_StartButton;
+            main.Merge_ProgressBar.Value = 0;
+            main.Merge_ProgressBar.Maximum = 1;
+            button.Text = "Stop Merging";
+            button.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 128);
+            using (var source = new CancellationTokenSource())
+            {
+                cancellation = source;
                 try
                 {
-                    mergeProcess.Kill();
+                    string output = Path.Combine(data.outputFolder, data.outputname + data.ext);
+                    string args = $"-y -f concat -safe 0 -i \"{data.file}\" -c copy \"{output}\"";
+                    await FFmpegJob.RunAsync(executable, args, output, data.hideConsole, source.Token);
+                    main.Merge_ProgressBar.Value = 1;
+                    SystemSounds.Exclamation.Play();
+                    main.notice.SetNotice("Merge finished.", NoticeModule.TypeNotice.Success);
                 }
-                catch (Win32Exception) { }
-                catch (NotSupportedException) { }
-                catch (InvalidOperationException) { }
-
-                KillThreads();
-
-                main.Merge_ProgressBar.Value = 0;
-                main.Merge_StartButton.Text = "Start Merging";
-                main.Merge_StartButton.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229); // 99, 172, 229 blue | 255, 128, 128 red
-            }
-            else
-            {
-                if (!File.Exists(main.settings.ffmpegPath))
+                catch (OperationCanceledException)
                 {
-                    main.notice.SetNotice("You need to specify a location of \"ffmpeg.exe\" to use this function.", NoticeModule.TypeNotice.Error);
-                    return;
+                    main.notice.SetNotice("Merge cancelled.", NoticeModule.TypeNotice.Info);
                 }
-
-                this.data = data;
-                main.Merge_ProgressBar.Value = 0;
-                main.Merge_ProgressBar.Maximum = 1;
-
-                checkerThread = new Thread(() => StartQueueProcess());
-                checkerThread.Start();
-
-                inProcess = true;
-                main.Merge_StartButton.Text = "Stop Merging";
-                main.Merge_StartButton.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 128);
-            }
-        }
-
-        private void StartQueueProcess()
-        {
-            mergeWorkerThread = new Thread(() => StartEncodingProcess());
-            mergeWorkerThread.Start();
-
-            //Give time for application to start. Is it needed?
-            Thread.Sleep(100);
-
-            while (mergeProcess != null) Thread.Sleep(25);
-
-            main.Invoke(new Action(() =>
-            {
-                //Don't reset if successful.
-                SystemSounds.Exclamation.Play();
-                main.Merge_StartButton.Text = "Start Merging";
-                main.Merge_StartButton.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229);
-            }));
-
-            inProcess = false;
-        }
-
-        private void StartEncodingProcess()
-        {
-            string args = "-y -f concat -safe 0 -i \"" + data.file + "\" -c copy \"" + data.outputFolder + "\\" + data.outputname + data.ext + "\"";
-            //Console.WriteLine(args);
-
-            mergeProcess = new Process
-            {
-                StartInfo =
+                catch (Exception ex)
                 {
-                    FileName = main.settings.ffmpegPath,
-                    Arguments = args,
-                    UseShellExecute = false
+                    main.notice.SetNotice("Merge failed. " + ex.Message, NoticeModule.TypeNotice.Error);
                 }
-            };
-
-            if (data.hideConsole) mergeProcess.StartInfo.CreateNoWindow = true;
-
-            try
-            {
-                mergeProcess.Start(); // ffmpegProcess.Id
-                mergeProcess.WaitForExit();
+                finally
+                {
+                    cancellation = null;
+                    button.Text = "Start Merging";
+                    button.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229);
+                }
             }
-            catch (ObjectDisposedException x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
-            catch (InvalidOperationException x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
-            catch (Win32Exception x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
-            catch (PlatformNotSupportedException x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
-            finally { mergeProcess = null; }
-        }
-
-        internal void KillThreads()
-        {
-            try
-            {
-                checkerThread?.Abort();
-                mergeWorkerThread?.Abort();
-            }
-            catch (PlatformNotSupportedException) { }
-            catch (System.Security.SecurityException) { }
-            catch (ThreadStateException) { }
-
-            inProcess = false;
         }
     }
 }

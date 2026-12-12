@@ -22,7 +22,6 @@ FFmpeg Utilizer is a portable Windows app for encoding, cutting, merging, and no
 - [Install](#install)
 - [Chromium extension](#chromium-extension)
 - [Issues](#issues)
-- [To do](#to-do)
 - [Disclaimer](#disclaimer)
 - [License](#license)
 - [Screenshots](#screenshots)
@@ -40,9 +39,9 @@ UI & Styling may change.
 | **Encoder** | Convert video and audio, copy streams, or change resolution and frame rate. Supports CPU encoders and AMD AMF or NVIDIA NVENC for H.264, HEVC, and AV1 where the GPU, driver, and FFmpeg build support them. |
 | **Normalize Audio** | Normalize each audio track to an editable target of −24 LUFS by default. Optional two-pass processing measures tracks first. Copies video and preserves compatible subtitles and chapters. Can export one FLAC file per track and adds a suffix when the output filename is taken. |
 | **Cut / Merge** | Cut clips between start and end timestamps with millisecond precision, or join compatible files in the order you choose. |
-| **M3U8** | Add HLS URLs, preview with ffplay, and download to MP4. Failed or cancelled downloads appear in red. Hover over a row for the output path or failure details. |
+| **M3U8** | Preview HLS URLs with ffplay, download on-demand video, or record live streams to MP4. Use **Stop & Save** to finish active recordings and cancel queued items. Hover over a row for the output path or failure details. |
 | **Arguments** | Inspect, edit, copy, or run FFmpeg arguments. In Encoder, select a file and click **View Command** to open its arguments with the actual input and output paths. |
-| **Updates** | Check for and download Gyan's FFmpeg and ffplay binaries. Desktop app releases are published separately. |
+| **Updates** | Check for and download Gyan's FFmpeg and ffplay binaries from GitHub Releases. Desktop app releases are published separately. |
 
 In Encoder, Normalize Audio, Cut, Merge, and M3U8, use **Ctrl+click** to select individual rows or **Shift+click** to select a range. Press **Delete** to remove the selected entries from an idle list. Source files stay on disk.
 
@@ -51,7 +50,7 @@ See the [changelog](CHANGELOG.md) for recent changes.
 ## Requirements
 
 - Windows with [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48).
-- `ffmpeg.exe` for processing and `ffplay.exe` for previews. Set their paths in **Settings**, or have the app download the [Gyan Essentials build](https://www.gyan.dev/ffmpeg/builds/).
+- `ffmpeg.exe` for processing and `ffplay.exe` for previews. Set their paths in **Settings**, or have the app download the [Gyan Essentials build from GitHub](https://github.com/GyanD/codexffmpeg/releases/latest).
 - A Chromium browser for the optional Media Detector extension. Internet access is needed for remote streams and tool downloads.
 
 ## Install
@@ -79,10 +78,6 @@ Templates to use
 - [Create Feature request](https://github.com/n0tic/FFMPEG-UI-Utilizer/issues/new?assignees=&labels=&template=feature_request.md&title=)
 - [Ask a question](https://github.com/n0tic/FFMPEG-UI-Utilizer/issues/new?assignees=&labels=&template=ask-a-question.md&title=)
 
-## To do
-
-- [ ] Add a desktop app self-updater. Check GitHub Releases for a newer build, download and verify the release archive, then unpack it into a staging folder. After active jobs finish and the app closes, have an updater helper replace the app files and restart FFmpeg Utilizer. Keep a backup so a failed update can restore the previous build.
-
 ## Disclaimer
 
 Gyan FFmpeg:
@@ -101,13 +96,12 @@ The desktop application is released under the [MIT License](LICENSE). Copies and
 
 ## Screenshots
 
-Screenshots are from earlier builds. The Stream Recorder screenshot shows a work-in-progress screen.
+Screenshots are from earlier builds.
 
 ![Encoder](FFmpeg%20Utilizer/Screenshots/Encoder.png)
 ![Cut](FFmpeg%20Utilizer/Screenshots/Cut.png)
 ![Merge](FFmpeg%20Utilizer/Screenshots/Merge.png)
 ![M3U8](FFmpeg%20Utilizer/Screenshots/M3U8.png)
-![Stream Recorder](FFmpeg%20Utilizer/Screenshots/StreamRecorder.png)
 ![Arguments](FFmpeg%20Utilizer/Screenshots/Arguments.png)
 ![Settings](FFmpeg%20Utilizer/Screenshots/Settings.png)
 ![Updates](FFmpeg%20Utilizer/Screenshots/Updates.png)

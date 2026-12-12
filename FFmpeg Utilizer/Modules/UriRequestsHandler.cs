@@ -20,6 +20,8 @@ namespace FFmpeg_Utilizer.Modules
         private Thread tcpListenerThread;
         private volatile bool isServerStarted = false;
         private readonly ConcurrentQueue<M3U8Argument> pendingMediaItems = new ConcurrentQueue<M3U8Argument>();
+        private readonly HashSet<Guid> queuedRequestIds = new HashSet<Guid>();
+        private readonly Queue<KeyValuePair<Guid, DateTime>> recentRequests = new Queue<KeyValuePair<Guid, DateTime>>();
         private const string RefererHeader = "X-FFmpeg-Referer";
         private const string UserAgentHeader = "X-FFmpeg-User-Agent";
         private static readonly string[] MediaCredentialNames = { "Cookie", "Authorization", "Origin" };
@@ -472,7 +474,7 @@ namespace FFmpeg_Utilizer.Modules
                 var headers = GetCorsHeaders(request);
                 headers["Cache-Control"] = "no-store";
                 string response = BuildHttpResponse("200 OK",
-                    "{\"app\":\"ffmpeg-utilizer\",\"protocolVersion\":1,\"hlsQuality\":true,\"requestContext\":true,\"mediaCredentials\":true}", headers, "application/json");
+                    "{\"app\":\"ffmpeg-utilizer\",\"protocolVersion\":1,\"hlsQuality\":true,\"requestContext\":true,\"mediaCredentials\":true,\"sendRequestIds\":true}", headers, "application/json");
                 byte[] bytes = Encoding.UTF8.GetBytes(response);
                 stream.Write(bytes, 0, bytes.Length);
                 return;
@@ -526,7 +528,16 @@ namespace FFmpeg_Utilizer.Modules
                     return;
                 }
 
-                pendingMediaItems.Enqueue(new M3U8Argument(filename, url, program, referer, userAgent, requestHeaders));
+                Guid requestId = Guid.Empty;
+                bool hasRequestId = request.QueryParameters.TryGetValue("requestId", out string requestIdText);
+                if (hasRequestId && (!Guid.TryParseExact(requestIdText, "D", out requestId) || requestId == Guid.Empty))
+                {
+                    SendErrorResponse(stream, "400 Bad Request", "Invalid request ID.", request);
+                    return;
+                }
+
+                if (!hasRequestId || RememberRequest(requestId))
+                    pendingMediaItems.Enqueue(new M3U8Argument(filename, url, program, referer, userAgent, requestHeaders));
                 SchedulePendingMediaItems();
 
                 string response = BuildHttpResponse("202 Accepted", "Request processed successfully", GetCorsHeaders(request));
@@ -610,6 +621,20 @@ namespace FFmpeg_Utilizer.Modules
             {
                 return false;
             }
+        }
+
+        private bool RememberRequest(Guid id)
+        {
+            DateTime now = DateTime.UtcNow;
+            DateTime cutoff = now.AddMinutes(-10);
+            while (recentRequests.Count > 0 && recentRequests.Peek().Value <= cutoff)
+                queuedRequestIds.Remove(recentRequests.Dequeue().Key);
+
+            if (!queuedRequestIds.Add(id)) return false;
+            recentRequests.Enqueue(new KeyValuePair<Guid, DateTime>(id, now));
+            if (recentRequests.Count > 4096)
+                queuedRequestIds.Remove(recentRequests.Dequeue().Key);
+            return true;
         }
 
         private void SchedulePendingMediaItems()

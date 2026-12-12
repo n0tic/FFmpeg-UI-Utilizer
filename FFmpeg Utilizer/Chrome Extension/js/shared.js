@@ -31,8 +31,8 @@
     return name;
   }
 
-  function createState(tabId, pageUrl = '', pageTitle = '') {
-    return { schemaVersion: SCHEMA_VERSION, tabId, pageUrl, pageTitle, media: [], totalDetected: 0, truncated: false, updatedAt: Date.now() };
+  function createState(tabId, pageUrl = '', pageTitle = '', documentId = '') {
+    return { schemaVersion: SCHEMA_VERSION, tabId, pageUrl, pageTitle, documentId, media: [], totalDetected: 0, truncated: false, updatedAt: Date.now() };
   }
 
   function sanitizeMedia(value) {
@@ -86,6 +86,7 @@
       tabId,
       pageUrl: typeof source.pageUrl === 'string' ? source.pageUrl : '',
       pageTitle: typeof source.pageTitle === 'string' ? source.pageTitle : '',
+      documentId: typeof source.documentId === 'string' ? source.documentId : '',
       media,
       totalDetected: Math.max(media.length, Number.isFinite(source.totalDetected) ? source.totalDetected : media.length),
       truncated: Boolean(source.truncated) || rawMedia.length > limit,

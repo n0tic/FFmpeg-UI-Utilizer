@@ -4,7 +4,16 @@ The desktop app and Chromium extension have independent version numbers.
 
 ## Desktop app
 
-### 0.2.2 Alpha (current source version)
+### 0.2.3 Alpha (current source version)
+
+- Added a notification history window and timed banners.
+- Switched the FFmpeg and ffplay updater to GitHub Releases.
+- Cancelled M3U8 jobs update their queue status and batch progress even if they were still waiting.
+- Removed the unfinished Stream Recorder tab. M3U8 records live streams and can stop and save active recordings.
+- Changing Windows regional formats no longer prevents settings from loading.
+- Cut and Merge handle an immediate stop and report FFmpeg failures. Encoder distinguishes failed jobs from files skipped because overwrite is disabled.
+
+### 0.2.2 Alpha
 
 #### Added
 
@@ -31,6 +40,18 @@ The desktop app and Chromium extension have independent version numbers.
 - GPU codecs use FFmpeg's hardware encoder defaults in place of the software preset and tuner options.
 
 ## Chromium extension
+
+### 0.1.11
+
+- Send All continues after the popup closes and shows the latest batch progress when reopened.
+
+### 0.1.10
+
+- Reloading a page clears the previous document’s detected media and request credentials, even when the URL is unchanged.
+
+### 0.1.9
+
+- Prevents duplicate queue entries when a Send request is retried against a compatible desktop listener.
 
 ### 0.1.8
 

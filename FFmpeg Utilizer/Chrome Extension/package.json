@@ -1,6 +1,6 @@
 {
   "name": "ffmpeg-utilizer-media-detector",
-  "version": "0.1.8",
+  "version": "0.1.11",
   "private": true,
   "scripts": {
     "test": "node --test tests/unit/*.test.js",

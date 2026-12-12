@@ -49,11 +49,14 @@ namespace FFmpeg_Utilizer.Data
             args += " -map 0";
 
             if (inputMedia != null)
-                args += " \"" + outputFolder + "\\" + Path.GetFileNameWithoutExtension(inputMedia.Name) + "_" + timestamps.Peek().id.ToString() + inputMedia.Extension + "\"";
+                args += " \"" + GetOutputPath(range) + "\"";
             else args += " \"C:\\outputfolder\\outputfile_num.ext\"";
 
             return args;
         }
+
+        internal string GetOutputPath(TimeStamps range) => Path.Combine(outputFolder,
+            Path.GetFileNameWithoutExtension(inputMedia.Name) + "_" + range.id + inputMedia.Extension);
     }
 
     public class TimeStamps

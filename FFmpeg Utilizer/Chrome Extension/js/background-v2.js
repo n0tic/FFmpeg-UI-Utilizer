@@ -1,4 +1,4 @@
-importScripts('shared.js', 'background/diagnostics.js', 'background/classifier.js');
+importScripts('shared.js', 'background/diagnostics.js', 'background/classifier.js', 'popup/server-client.js', 'background/bulk-sender.js');
 
 class MediaBackground {
   constructor() {
@@ -9,11 +9,13 @@ class MediaBackground {
     this.requestContext = new Map();
     this.diagnostics = new Diagnostics('media-background');
     this.classifier = new MediaClassifier();
+    this.bulkSender = new BulkSender();
     this.mediaLimit = MediaState.MAX_MEDIA_PER_TAB;
     this.videoPattern = /\.(mp4|avi|mov|wmv|flv|mkv|webm|ogv|3gp|m4v)([?#].*)?$/i;
     this.audioPattern = /\.(mp3|wav|ogg|aac|m4a|flac|wma)([?#].*)?$/i;
     this.streamPattern = /(\.m3u8|playlist\.m3u8|index\.m3u8|stream\.mpd|video\.mpd|dash\.mpd)([?#].*)?$/i;
     this.listen();
+    this.bulkSender.resume();
     this.start().catch(error => console.error('[media-detector] Startup failed', error));
   }
 
@@ -71,6 +73,18 @@ class MediaBackground {
     const classification = suppliedClassification || this.classifier.fromRequest(details.url);
     if (!classification) return;
     try {
+      const tab = await chrome.tabs.get(details.tabId);
+      let navigation = this.navigations.get(details.tabId);
+      if (details.frameId === 0 && details.documentId && navigation?.documentId !== details.documentId) {
+        const frame = await chrome.webNavigation.getFrame({ tabId: details.tabId, frameId: 0 });
+        if (frame?.documentId !== details.documentId) return;
+        navigation = this.trackNavigation(details.tabId, frame.url, frame.documentId);
+      }
+      await navigation?.ready;
+      const pageUrl = navigation?.url || tab.url || '';
+      const state = await this.getState(details.tabId, pageUrl, tab.title || '');
+      if (this.navigations.get(details.tabId) !== navigation || (state.pageUrl && pageUrl && state.pageUrl !== pageUrl)) return;
+
       if (context) {
         const key = MediaState.credentialsKey(details.tabId, details.url);
         const credentials = {};
@@ -82,16 +96,6 @@ class MediaBackground {
           else await chrome.storage.session.remove(key);
         } catch (_) { /* Session storage can be full; detection still works. */ }
       }
-      const tab = await chrome.tabs.get(details.tabId);
-      let navigation = this.navigations.get(details.tabId);
-      if (details.frameId === 0 && details.documentId && navigation?.documentId !== details.documentId) {
-        const frame = await chrome.webNavigation.getFrame({ tabId: details.tabId, frameId: 0 });
-        if (frame?.documentId !== details.documentId) return;
-        navigation = this.trackNavigation(details.tabId, frame.url, frame.documentId);
-      }
-      await navigation?.ready;
-      const pageUrl = navigation?.url || tab.url || '';
-      const state = await this.getState(details.tabId, pageUrl, tab.title || '');
       if (this.navigations.get(details.tabId) !== navigation || (state.pageUrl && pageUrl && state.pageUrl !== pageUrl)) return;
       const added = MediaState.addMedia(state, {
         name: this.mediaTitle(details.url, tab.title || state.pageTitle),
@@ -106,7 +110,7 @@ class MediaBackground {
         pageUrl: pageUrl || state.pageUrl,
         pageTitle: this.cleanTitle(tab.title || state.pageTitle),
         media: [added.updatedContext || added.state.media.at(-1)]
-      }, true);
+      }, true, navigation);
     } catch (error) {
       console.warn('[media-detector] Detection failed', { tabId: details.tabId, error });
     }
@@ -129,6 +133,10 @@ class MediaBackground {
     if (!request || typeof request.action !== 'string') throw new Error('Invalid request');
     if (!MediaState.isValidTabId(request.tabId)) throw new Error('Invalid tab ID');
     await chrome.tabs.get(request.tabId);
+    if (request.action === 'startBulkSend') {
+      await this.bulkSender.start(request);
+      return { success: true };
+    }
     if (request.action === 'getMediaForTab') {
       const state = await this.getState(request.tabId);
       await this.badge(request.tabId, state.media.length);
@@ -136,7 +144,7 @@ class MediaBackground {
     }
     if (request.action === 'clearMediaForTab') {
       const old = await this.getState(request.tabId);
-      return { success: true, state: await this.commit(MediaState.createState(request.tabId, old.pageUrl, old.pageTitle)) };
+      return { success: true, state: await this.commit(MediaState.createState(request.tabId, old.pageUrl, old.pageTitle, old.documentId)) };
     }
     if (request.action === 'setDebug') {
       this.diagnostics.setEnabled(Boolean(request.enabled));
@@ -187,12 +195,13 @@ class MediaBackground {
     return state;
   }
 
-  commit(state, mergeMedia = false) {
+  commit(state, mergeMedia = false, navigation) {
     const tabId = state.tabId;
     const queued = (this.queues.get(tabId) || Promise.resolve()).catch(() => {}).then(async () => {
       const valid = MediaState.normalizeState(state, tabId, this.mediaLimit);
       if (!valid) throw new Error('Invalid media state');
       if (mergeMedia) {
+        if (this.navigations.get(tabId) !== navigation) return this.states.get(tabId);
         const current = this.states.get(tabId);
         if (current) {
           if (current.pageUrl && valid.pageUrl && current.pageUrl !== valid.pageUrl) return current;
@@ -220,16 +229,18 @@ class MediaBackground {
     return queued.finally(() => { if (this.queues.get(tabId) === queued) this.queues.delete(tabId); });
   }
 
-  async navigate(tabId, url) {
+  async navigate(tabId, url, documentId) {
     const old = await this.getState(tabId);
-    if (old.pageUrl !== url) await this.commit(MediaState.createState(tabId, url, ''));
+    if (old.pageUrl === url && (!documentId || old.documentId === documentId)) return;
+    await this.commit(MediaState.createState(tabId, url, '', documentId));
+    await this.clearCredentials(tabId);
   }
 
   trackNavigation(tabId, url, documentId) {
     const previous = this.navigations.get(tabId);
     if (previous && previous.url === url && previous.documentId === documentId) return previous;
     const ready = (previous?.ready || Promise.resolve())
-      .then(() => this.navigate(tabId, url))
+      .then(() => this.navigate(tabId, url, documentId))
       .catch(console.error);
     const navigation = { url, documentId, ready };
     this.navigations.set(tabId, navigation);
@@ -240,6 +251,10 @@ class MediaBackground {
     this.states.delete(tabId); this.loading.delete(tabId); this.queues.delete(tabId);
     this.navigations.delete(tabId);
     await chrome.storage.local.remove([MediaState.storageKey(tabId), MediaState.legacyStorageKey(tabId)]);
+    await this.clearCredentials(tabId);
+  }
+
+  async clearCredentials(tabId) {
     const keys = Object.keys(await chrome.storage.session.get(null));
     await chrome.storage.session.remove(keys.filter(key => key.startsWith(MediaState.credentialsPrefix(tabId))));
   }

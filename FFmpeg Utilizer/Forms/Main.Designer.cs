@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
+            "Drag and drop a folder or multiple files here...",
+            ""}, -1);
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Main));
             System.Windows.Forms.ListViewItem listViewItem2 = new System.Windows.Forms.ListViewItem(new string[] {
             "Drag and drop a folder or multiple files here...",
@@ -36,18 +39,37 @@
             System.Windows.Forms.ListViewItem listViewItem3 = new System.Windows.Forms.ListViewItem(new string[] {
             "0",
             "Drag & drop here..."}, -1);
-            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
-            "Drag and drop a folder or multiple files here...",
-            ""}, -1);
             this.FullPanel = new System.Windows.Forms.Panel();
             this.ContainerPanel = new System.Windows.Forms.Panel();
+            this.NormalizeAudioMainPanel = new System.Windows.Forms.Panel();
+            this.NormalizeAudio_TargetLabel = new System.Windows.Forms.Label();
+            this.NormalizeAudio_Target = new System.Windows.Forms.NumericUpDown();
+            this.NormalizeAudio_TwoPass = new System.Windows.Forms.CheckBox();
+            this.NormalizeAudio_ExportFlac = new System.Windows.Forms.CheckBox();
+            this.NormalizeAudio_HideConsoleCheckbox = new System.Windows.Forms.CheckBox();
+            this.NormalizeAudio_ListView = new System.Windows.Forms.ListView();
+            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.panel102 = new System.Windows.Forms.Panel();
+            this.label43 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.panel103 = new System.Windows.Forms.Panel();
+            this.NormalizeAudio_ResetDefaultButton = new System.Windows.Forms.Button();
+            this.NormalizeAudio_OpenOutputDirectory = new System.Windows.Forms.Button();
+            this.NormalizeAudio_SetOutputButton = new System.Windows.Forms.Button();
+            this.NormalizeAudio_Progressbar = new System.Windows.Forms.ProgressBar();
+            this.NormalizeAudio_OutputDirectory = new System.Windows.Forms.TextBox();
+            this.NormalizeAudio_StartNormalizingAudioButton = new System.Windows.Forms.Button();
+            this.panel104 = new System.Windows.Forms.Panel();
+            this.label42 = new System.Windows.Forms.Label();
+            this.panel105 = new System.Windows.Forms.Panel();
+            this.panel106 = new System.Windows.Forms.Panel();
             this.UpdateMainPanel = new System.Windows.Forms.Panel();
             this.panel94 = new System.Windows.Forms.Panel();
             this.label40 = new System.Windows.Forms.Label();
             this.panel96 = new System.Windows.Forms.Panel();
             this.label41 = new System.Windows.Forms.Label();
             this.panel97 = new System.Windows.Forms.Panel();
-            this.pictureBox11 = new System.Windows.Forms.PictureBox();
             this.panel40 = new System.Windows.Forms.Panel();
             this.SpeedLabel = new System.Windows.Forms.Label();
             this.Update_ProgressBar = new System.Windows.Forms.ProgressBar();
@@ -148,7 +170,6 @@
             this.panel83 = new System.Windows.Forms.Panel();
             this.label19 = new System.Windows.Forms.Label();
             this.panel84 = new System.Windows.Forms.Panel();
-            this.pictureBox10 = new System.Windows.Forms.PictureBox();
             this.panel44 = new System.Windows.Forms.Panel();
             this.Settings_OverwriteDropdown = new System.Windows.Forms.ComboBox();
             this.label21 = new System.Windows.Forms.Label();
@@ -220,60 +241,7 @@
             this.label48 = new System.Windows.Forms.Label();
             this.label56 = new System.Windows.Forms.Label();
             this.panel61 = new System.Windows.Forms.Panel();
-            this.NormalizeAudioMainPanel = new System.Windows.Forms.Panel();
-            this.NormalizeAudio_TargetLabel = new System.Windows.Forms.Label();
-            this.NormalizeAudio_Target = new System.Windows.Forms.NumericUpDown();
-            this.NormalizeAudio_TwoPass = new System.Windows.Forms.CheckBox();
-            this.NormalizeAudio_ExportFlac = new System.Windows.Forms.CheckBox();
-            this.NormalizeAudio_HideConsoleCheckbox = new System.Windows.Forms.CheckBox();
-            this.NormalizeAudio_ListView = new System.Windows.Forms.ListView();
-            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.panel102 = new System.Windows.Forms.Panel();
-            this.label43 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.panel103 = new System.Windows.Forms.Panel();
-            this.NormalizeAudio_ResetDefaultButton = new System.Windows.Forms.Button();
-            this.NormalizeAudio_OpenOutputDirectory = new System.Windows.Forms.Button();
-            this.NormalizeAudio_SetOutputButton = new System.Windows.Forms.Button();
-            this.NormalizeAudio_Progressbar = new System.Windows.Forms.ProgressBar();
-            this.NormalizeAudio_OutputDirectory = new System.Windows.Forms.TextBox();
-            this.NormalizeAudio_StartNormalizingAudioButton = new System.Windows.Forms.Button();
-            this.panel104 = new System.Windows.Forms.Panel();
-            this.label42 = new System.Windows.Forms.Label();
-            this.panel105 = new System.Windows.Forms.Panel();
-            this.panel106 = new System.Windows.Forms.Panel();
-            this.StreamRecorderMainPanel = new System.Windows.Forms.Panel();
-            this.button10 = new System.Windows.Forms.Button();
-            this.numericUpDown2 = new System.Windows.Forms.NumericUpDown();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.panel113 = new System.Windows.Forms.Panel();
-            this.checkBox5 = new System.Windows.Forms.CheckBox();
-            this.button11 = new System.Windows.Forms.Button();
-            this.button12 = new System.Windows.Forms.Button();
-            this.button13 = new System.Windows.Forms.Button();
-            this.button14 = new System.Windows.Forms.Button();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
-            this.listView1 = new System.Windows.Forms.ListView();
-            this.columnHeader5 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnHeader13 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.panel99 = new System.Windows.Forms.Panel();
-            this.label57 = new System.Windows.Forms.Label();
-            this.label58 = new System.Windows.Forms.Label();
-            this.panel109 = new System.Windows.Forms.Panel();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
-            this.progressBar1 = new System.Windows.Forms.ProgressBar();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.button8 = new System.Windows.Forms.Button();
-            this.panel110 = new System.Windows.Forms.Panel();
-            this.label59 = new System.Windows.Forms.Label();
-            this.panel111 = new System.Windows.Forms.Panel();
-            this.panel112 = new System.Windows.Forms.Panel();
             this.M3U8MainPanel = new System.Windows.Forms.Panel();
-            this.button4 = new System.Windows.Forms.Button();
             this.M3U8_NumDownloadsAsync = new System.Windows.Forms.NumericUpDown();
             this.M3U8_MultiDownload_CheckBox = new System.Windows.Forms.CheckBox();
             this.panel98 = new System.Windows.Forms.Panel();
@@ -376,7 +344,6 @@
             this.Menu_UpdatesTab = new System.Windows.Forms.Panel();
             this.Menu_UpdatesTabLabel = new System.Windows.Forms.Label();
             this.panel38 = new System.Windows.Forms.Panel();
-            this.pictureBox9 = new System.Windows.Forms.PictureBox();
             this.panel39 = new System.Windows.Forms.Panel();
             this.Menu_UpdatesTabIndicator = new System.Windows.Forms.Panel();
             this.panel33 = new System.Windows.Forms.Panel();
@@ -386,55 +353,41 @@
             this.Menu_SettingsTab = new System.Windows.Forms.Panel();
             this.Menu_SettingsTabLabel = new System.Windows.Forms.Label();
             this.panel19 = new System.Windows.Forms.Panel();
-            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.panel20 = new System.Windows.Forms.Panel();
             this.Menu_SettingsTabIndicator = new System.Windows.Forms.Panel();
             this.Menu_ArgumentsTab = new System.Windows.Forms.Panel();
             this.Menu_ArgumentsTabLabel = new System.Windows.Forms.Label();
             this.panel15 = new System.Windows.Forms.Panel();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.panel16 = new System.Windows.Forms.Panel();
             this.Menu_ArgumentsTabIndicator = new System.Windows.Forms.Panel();
-            this.Menu_StreamRecorderTab = new System.Windows.Forms.Panel();
-            this.Menu_StreamRecorderLabel = new System.Windows.Forms.Label();
-            this.panel107 = new System.Windows.Forms.Panel();
-            this.Menu_StreamRecorderIcon = new System.Windows.Forms.PictureBox();
-            this.panel108 = new System.Windows.Forms.Panel();
-            this.Menu_StreamRecorderIndicator = new System.Windows.Forms.Panel();
             this.Menu_M3U8Tab = new System.Windows.Forms.Panel();
             this.Menu_M3U8TabLabel = new System.Windows.Forms.Label();
             this.panel11 = new System.Windows.Forms.Panel();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.panel12 = new System.Windows.Forms.Panel();
             this.Menu_M3U8TabIndicator = new System.Windows.Forms.Panel();
             this.Menu_MergeTab = new System.Windows.Forms.Panel();
             this.Menu_MergeTabLabel = new System.Windows.Forms.Label();
             this.panel29 = new System.Windows.Forms.Panel();
-            this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.panel30 = new System.Windows.Forms.Panel();
             this.Menu_MergeTabIndicator = new System.Windows.Forms.Panel();
             this.Menu_CutTab = new System.Windows.Forms.Panel();
             this.Menu_CutTabLabel = new System.Windows.Forms.Label();
             this.panel25 = new System.Windows.Forms.Panel();
-            this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.panel26 = new System.Windows.Forms.Panel();
             this.Menu_CutTabIndicator = new System.Windows.Forms.Panel();
             this.Menu_CutMergeTab = new System.Windows.Forms.Panel();
             this.Menu_CutMergeTabLabel = new System.Windows.Forms.Label();
             this.panel7 = new System.Windows.Forms.Panel();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.panel8 = new System.Windows.Forms.Panel();
             this.Menu_CutMergeTabIndicator = new System.Windows.Forms.Panel();
             this.Menu_NormalizeAudioTab = new System.Windows.Forms.Panel();
             this.Menu_NormalizeAudioLabel = new System.Windows.Forms.Label();
             this.panel100 = new System.Windows.Forms.Panel();
-            this.pictureBox12 = new System.Windows.Forms.PictureBox();
             this.panel101 = new System.Windows.Forms.Panel();
             this.Menu_NormalizeAudioIndicator = new System.Windows.Forms.Panel();
             this.Menu_EncoderTab = new System.Windows.Forms.Panel();
             this.Menu_EncoderTabLabel = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.Menu_EncoderTabIndicator = new System.Windows.Forms.Panel();
             this.MenuSpacerTop = new System.Windows.Forms.Panel();
@@ -443,29 +396,45 @@
             this.AuthorLabel = new System.Windows.Forms.Label();
             this.SoftwareLabel = new System.Windows.Forms.Label();
             this.InfoText = new System.Windows.Forms.Label();
-            this.InfoIcon = new System.Windows.Forms.PictureBox();
             this.FooterPanel = new System.Windows.Forms.Panel();
             this.BottomRightPanel = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
-            this.pictureBox8 = new System.Windows.Forms.PictureBox();
             this.label10 = new System.Windows.Forms.Label();
             this.panel22 = new System.Windows.Forms.Panel();
             this.CompanyButton = new System.Windows.Forms.Label();
             this.TopPanel = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
-            this.ToTrayButton = new System.Windows.Forms.PictureBox();
             this.ApplicationMinimizeButton = new System.Windows.Forms.Label();
             this.ApplicationCloseButton = new System.Windows.Forms.Label();
-            this.TopLogo = new System.Windows.Forms.PictureBox();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.TraySystem = new System.Windows.Forms.NotifyIcon(this.components);
+            this.pictureBox11 = new System.Windows.Forms.PictureBox();
+            this.pictureBox10 = new System.Windows.Forms.PictureBox();
+            this.pictureBox9 = new System.Windows.Forms.PictureBox();
+            this.pictureBox5 = new System.Windows.Forms.PictureBox();
+            this.pictureBox4 = new System.Windows.Forms.PictureBox();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.pictureBox7 = new System.Windows.Forms.PictureBox();
+            this.pictureBox6 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.pictureBox12 = new System.Windows.Forms.PictureBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.InfoIcon = new System.Windows.Forms.PictureBox();
+            this.pictureBox8 = new System.Windows.Forms.PictureBox();
+            this.ToNotificationButton = new System.Windows.Forms.PictureBox();
+            this.ToTrayButton = new System.Windows.Forms.PictureBox();
+            this.TopLogo = new System.Windows.Forms.PictureBox();
             this.FullPanel.SuspendLayout();
             this.ContainerPanel.SuspendLayout();
+            this.NormalizeAudioMainPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NormalizeAudio_Target)).BeginInit();
+            this.panel102.SuspendLayout();
+            this.panel103.SuspendLayout();
+            this.panel104.SuspendLayout();
             this.UpdateMainPanel.SuspendLayout();
             this.panel94.SuspendLayout();
             this.panel96.SuspendLayout();
             this.panel97.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
             this.panel40.SuspendLayout();
             this.panel42.SuspendLayout();
             this.panel73.SuspendLayout();
@@ -498,7 +467,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.Settings_URIServerPort)).BeginInit();
             this.panel83.SuspendLayout();
             this.panel84.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
             this.panel44.SuspendLayout();
             this.panel78.SuspendLayout();
             this.panel43.SuspendLayout();
@@ -512,16 +480,6 @@
             this.panel58.SuspendLayout();
             this.panel59.SuspendLayout();
             this.panel57.SuspendLayout();
-            this.NormalizeAudioMainPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.NormalizeAudio_Target)).BeginInit();
-            this.panel102.SuspendLayout();
-            this.panel103.SuspendLayout();
-            this.panel104.SuspendLayout();
-            this.StreamRecorderMainPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
-            this.panel99.SuspendLayout();
-            this.panel109.SuspendLayout();
-            this.panel110.SuspendLayout();
             this.M3U8MainPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.M3U8_NumDownloadsAsync)).BeginInit();
             this.panel49.SuspendLayout();
@@ -548,42 +506,42 @@
             this.MenuPanel.SuspendLayout();
             this.Menu_UpdatesTab.SuspendLayout();
             this.panel38.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             this.panel33.SuspendLayout();
             this.Menu_SettingsTab.SuspendLayout();
             this.panel19.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.Menu_ArgumentsTab.SuspendLayout();
             this.panel15.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
-            this.Menu_StreamRecorderTab.SuspendLayout();
-            this.panel107.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.Menu_StreamRecorderIcon)).BeginInit();
             this.Menu_M3U8Tab.SuspendLayout();
             this.panel11.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.Menu_MergeTab.SuspendLayout();
             this.panel29.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
             this.Menu_CutTab.SuspendLayout();
             this.panel25.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             this.Menu_CutMergeTab.SuspendLayout();
             this.panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.Menu_NormalizeAudioTab.SuspendLayout();
             this.panel100.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
             this.Menu_EncoderTab.SuspendLayout();
             this.panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.InfoIcon)).BeginInit();
             this.FooterPanel.SuspendLayout();
             this.BottomRightPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
             this.panel22.SuspendLayout();
             this.TopPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.InfoIcon)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ToNotificationButton)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ToTrayButton)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.TopLogo)).BeginInit();
             this.SuspendLayout();
@@ -608,7 +566,6 @@
             this.ContainerPanel.Controls.Add(this.EncoderMainPanel);
             this.ContainerPanel.Controls.Add(this.SettingsMainPanel);
             this.ContainerPanel.Controls.Add(this.MergeMainPanel);
-            this.ContainerPanel.Controls.Add(this.StreamRecorderMainPanel);
             this.ContainerPanel.Controls.Add(this.M3U8MainPanel);
             this.ContainerPanel.Controls.Add(this.CutMainPanel);
             this.ContainerPanel.Controls.Add(this.ArgumentMainPanel);
@@ -617,6 +574,283 @@
             this.ContainerPanel.Name = "ContainerPanel";
             this.ContainerPanel.Size = new System.Drawing.Size(919, 495);
             this.ContainerPanel.TabIndex = 12;
+            // 
+            // NormalizeAudioMainPanel
+            // 
+            this.NormalizeAudioMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_TargetLabel);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_Target);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_TwoPass);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_ExportFlac);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_HideConsoleCheckbox);
+            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_ListView);
+            this.NormalizeAudioMainPanel.Controls.Add(this.panel102);
+            this.NormalizeAudioMainPanel.Controls.Add(this.panel103);
+            this.NormalizeAudioMainPanel.Controls.Add(this.panel106);
+            this.NormalizeAudioMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.NormalizeAudioMainPanel.Location = new System.Drawing.Point(0, 0);
+            this.NormalizeAudioMainPanel.Name = "NormalizeAudioMainPanel";
+            this.NormalizeAudioMainPanel.Size = new System.Drawing.Size(919, 495);
+            this.NormalizeAudioMainPanel.TabIndex = 6;
+            // 
+            // NormalizeAudio_TargetLabel
+            // 
+            this.NormalizeAudio_TargetLabel.AutoSize = true;
+            this.NormalizeAudio_TargetLabel.Location = new System.Drawing.Point(126, 46);
+            this.NormalizeAudio_TargetLabel.Name = "NormalizeAudio_TargetLabel";
+            this.NormalizeAudio_TargetLabel.Size = new System.Drawing.Size(74, 13);
+            this.NormalizeAudio_TargetLabel.TabIndex = 0;
+            this.NormalizeAudio_TargetLabel.Text = "Target (LUFS)";
+            // 
+            // NormalizeAudio_Target
+            // 
+            this.NormalizeAudio_Target.DecimalPlaces = 1;
+            this.NormalizeAudio_Target.Location = new System.Drawing.Point(210, 42);
+            this.NormalizeAudio_Target.Maximum = new decimal(new int[] {
+            5,
+            0,
+            0,
+            -2147483648});
+            this.NormalizeAudio_Target.Minimum = new decimal(new int[] {
+            70,
+            0,
+            0,
+            -2147483648});
+            this.NormalizeAudio_Target.Name = "NormalizeAudio_Target";
+            this.NormalizeAudio_Target.Size = new System.Drawing.Size(63, 20);
+            this.NormalizeAudio_Target.TabIndex = 90;
+            this.NormalizeAudio_Target.Value = new decimal(new int[] {
+            24,
+            0,
+            0,
+            -2147483648});
+            // 
+            // NormalizeAudio_TwoPass
+            // 
+            this.NormalizeAudio_TwoPass.AutoSize = true;
+            this.NormalizeAudio_TwoPass.Location = new System.Drawing.Point(289, 44);
+            this.NormalizeAudio_TwoPass.Name = "NormalizeAudio_TwoPass";
+            this.NormalizeAudio_TwoPass.Size = new System.Drawing.Size(136, 17);
+            this.NormalizeAudio_TwoPass.TabIndex = 91;
+            this.NormalizeAudio_TwoPass.Text = "Two-pass normalization";
+            this.NormalizeAudio_TwoPass.UseVisualStyleBackColor = true;
+            // 
+            // NormalizeAudio_ExportFlac
+            // 
+            this.NormalizeAudio_ExportFlac.AutoSize = true;
+            this.NormalizeAudio_ExportFlac.Location = new System.Drawing.Point(455, 44);
+            this.NormalizeAudio_ExportFlac.Name = "NormalizeAudio_ExportFlac";
+            this.NormalizeAudio_ExportFlac.Size = new System.Drawing.Size(128, 17);
+            this.NormalizeAudio_ExportFlac.TabIndex = 92;
+            this.NormalizeAudio_ExportFlac.Text = "Export audio as FLAC";
+            this.NormalizeAudio_ExportFlac.UseVisualStyleBackColor = true;
+            // 
+            // NormalizeAudio_HideConsoleCheckbox
+            // 
+            this.NormalizeAudio_HideConsoleCheckbox.AutoSize = true;
+            this.NormalizeAudio_HideConsoleCheckbox.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
+            this.NormalizeAudio_HideConsoleCheckbox.Location = new System.Drawing.Point(27, 46);
+            this.NormalizeAudio_HideConsoleCheckbox.Name = "NormalizeAudio_HideConsoleCheckbox";
+            this.NormalizeAudio_HideConsoleCheckbox.Size = new System.Drawing.Size(82, 16);
+            this.NormalizeAudio_HideConsoleCheckbox.TabIndex = 89;
+            this.NormalizeAudio_HideConsoleCheckbox.Text = "Hide Console";
+            this.NormalizeAudio_HideConsoleCheckbox.UseVisualStyleBackColor = true;
+            // 
+            // NormalizeAudio_ListView
+            // 
+            this.NormalizeAudio_ListView.AllowDrop = true;
+            this.NormalizeAudio_ListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader3,
+            this.columnHeader4});
+            this.NormalizeAudio_ListView.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.NormalizeAudio_ListView.FullRowSelect = true;
+            this.NormalizeAudio_ListView.GridLines = true;
+            this.NormalizeAudio_ListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            this.NormalizeAudio_ListView.HideSelection = false;
+            this.NormalizeAudio_ListView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
+            listViewItem1});
+            this.NormalizeAudio_ListView.Location = new System.Drawing.Point(27, 68);
+            this.NormalizeAudio_ListView.Name = "NormalizeAudio_ListView";
+            this.NormalizeAudio_ListView.ShowItemToolTips = true;
+            this.NormalizeAudio_ListView.Size = new System.Drawing.Size(882, 303);
+            this.NormalizeAudio_ListView.TabIndex = 43;
+            this.NormalizeAudio_ListView.UseCompatibleStateImageBehavior = false;
+            this.NormalizeAudio_ListView.View = System.Windows.Forms.View.Details;
+            this.NormalizeAudio_ListView.DragDrop += new System.Windows.Forms.DragEventHandler(this.NormalizeAudio_ListView_DragDrop);
+            this.NormalizeAudio_ListView.DragEnter += new System.Windows.Forms.DragEventHandler(this.NormalizeAudio_ListView_DragEnter);
+            this.NormalizeAudio_ListView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MediaList_KeyDown);
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "File";
+            this.columnHeader3.Width = 765;
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "Status";
+            this.columnHeader4.Width = 80;
+            // 
+            // panel102
+            // 
+            this.panel102.Controls.Add(this.label43);
+            this.panel102.Controls.Add(this.label8);
+            this.panel102.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel102.Location = new System.Drawing.Point(0, 0);
+            this.panel102.Name = "panel102";
+            this.panel102.Size = new System.Drawing.Size(919, 44);
+            this.panel102.TabIndex = 8;
+            // 
+            // label43
+            // 
+            this.label43.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
+            this.label43.Location = new System.Drawing.Point(192, 18);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(679, 15);
+            this.label43.TabIndex = 89;
+            this.label43.Text = "Make loudness consistent across audio and video files. Default target: −24 LUFS.";
+            this.label43.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label8
+            // 
+            this.label8.BackColor = System.Drawing.Color.Transparent;
+            this.label8.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label8.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label8.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
+            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
+            this.label8.Location = new System.Drawing.Point(22, 0);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(897, 44);
+            this.label8.TabIndex = 7;
+            this.label8.Text = "NORMALIZE AUDIO";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel103
+            // 
+            this.panel103.BackColor = System.Drawing.Color.White;
+            this.panel103.Controls.Add(this.NormalizeAudio_ResetDefaultButton);
+            this.panel103.Controls.Add(this.NormalizeAudio_OpenOutputDirectory);
+            this.panel103.Controls.Add(this.NormalizeAudio_SetOutputButton);
+            this.panel103.Controls.Add(this.NormalizeAudio_Progressbar);
+            this.panel103.Controls.Add(this.NormalizeAudio_OutputDirectory);
+            this.panel103.Controls.Add(this.NormalizeAudio_StartNormalizingAudioButton);
+            this.panel103.Controls.Add(this.panel104);
+            this.panel103.Location = new System.Drawing.Point(27, 377);
+            this.panel103.Name = "panel103";
+            this.panel103.Size = new System.Drawing.Size(882, 106);
+            this.panel103.TabIndex = 2;
+            // 
+            // NormalizeAudio_ResetDefaultButton
+            // 
+            this.NormalizeAudio_ResetDefaultButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudio_ResetDefaultButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.NormalizeAudio_ResetDefaultButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.NormalizeAudio_ResetDefaultButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.NormalizeAudio_ResetDefaultButton.Location = new System.Drawing.Point(737, 44);
+            this.NormalizeAudio_ResetDefaultButton.Name = "NormalizeAudio_ResetDefaultButton";
+            this.NormalizeAudio_ResetDefaultButton.Size = new System.Drawing.Size(19, 23);
+            this.NormalizeAudio_ResetDefaultButton.TabIndex = 60;
+            this.NormalizeAudio_ResetDefaultButton.Text = "✓";
+            this.NormalizeAudio_ResetDefaultButton.UseVisualStyleBackColor = false;
+            this.NormalizeAudio_ResetDefaultButton.Click += new System.EventHandler(this.NormalizeAudio_ResetDefaultButton_Click);
+            // 
+            // NormalizeAudio_OpenOutputDirectory
+            // 
+            this.NormalizeAudio_OpenOutputDirectory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudio_OpenOutputDirectory.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.NormalizeAudio_OpenOutputDirectory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.NormalizeAudio_OpenOutputDirectory.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
+            this.NormalizeAudio_OpenOutputDirectory.Location = new System.Drawing.Point(713, 44);
+            this.NormalizeAudio_OpenOutputDirectory.Name = "NormalizeAudio_OpenOutputDirectory";
+            this.NormalizeAudio_OpenOutputDirectory.Size = new System.Drawing.Size(19, 23);
+            this.NormalizeAudio_OpenOutputDirectory.TabIndex = 61;
+            this.NormalizeAudio_OpenOutputDirectory.Text = "▶";
+            this.NormalizeAudio_OpenOutputDirectory.UseVisualStyleBackColor = false;
+            this.NormalizeAudio_OpenOutputDirectory.Click += new System.EventHandler(this.NormalizeAudio_OpenOutputDirectory_Click);
+            // 
+            // NormalizeAudio_SetOutputButton
+            // 
+            this.NormalizeAudio_SetOutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudio_SetOutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.NormalizeAudio_SetOutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.NormalizeAudio_SetOutputButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.NormalizeAudio_SetOutputButton.Location = new System.Drawing.Point(762, 44);
+            this.NormalizeAudio_SetOutputButton.Name = "NormalizeAudio_SetOutputButton";
+            this.NormalizeAudio_SetOutputButton.Size = new System.Drawing.Size(117, 23);
+            this.NormalizeAudio_SetOutputButton.TabIndex = 25;
+            this.NormalizeAudio_SetOutputButton.Text = "Set Output Folder";
+            this.NormalizeAudio_SetOutputButton.UseVisualStyleBackColor = false;
+            this.NormalizeAudio_SetOutputButton.Click += new System.EventHandler(this.NormalizeAudio_SetOutputButton_Click);
+            // 
+            // NormalizeAudio_Progressbar
+            // 
+            this.NormalizeAudio_Progressbar.Location = new System.Drawing.Point(6, 75);
+            this.NormalizeAudio_Progressbar.Name = "NormalizeAudio_Progressbar";
+            this.NormalizeAudio_Progressbar.Size = new System.Drawing.Size(762, 20);
+            this.NormalizeAudio_Progressbar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.NormalizeAudio_Progressbar.TabIndex = 24;
+            // 
+            // NormalizeAudio_OutputDirectory
+            // 
+            this.NormalizeAudio_OutputDirectory.Enabled = false;
+            this.NormalizeAudio_OutputDirectory.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
+            this.NormalizeAudio_OutputDirectory.Location = new System.Drawing.Point(6, 45);
+            this.NormalizeAudio_OutputDirectory.Name = "NormalizeAudio_OutputDirectory";
+            this.NormalizeAudio_OutputDirectory.Size = new System.Drawing.Size(701, 23);
+            this.NormalizeAudio_OutputDirectory.TabIndex = 23;
+            // 
+            // NormalizeAudio_StartNormalizingAudioButton
+            // 
+            this.NormalizeAudio_StartNormalizingAudioButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
+            this.NormalizeAudio_StartNormalizingAudioButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
+            this.NormalizeAudio_StartNormalizingAudioButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.NormalizeAudio_StartNormalizingAudioButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
+            this.NormalizeAudio_StartNormalizingAudioButton.Location = new System.Drawing.Point(774, 73);
+            this.NormalizeAudio_StartNormalizingAudioButton.Name = "NormalizeAudio_StartNormalizingAudioButton";
+            this.NormalizeAudio_StartNormalizingAudioButton.Size = new System.Drawing.Size(105, 23);
+            this.NormalizeAudio_StartNormalizingAudioButton.TabIndex = 22;
+            this.NormalizeAudio_StartNormalizingAudioButton.Text = "Start Process";
+            this.NormalizeAudio_StartNormalizingAudioButton.UseVisualStyleBackColor = false;
+            this.NormalizeAudio_StartNormalizingAudioButton.Click += new System.EventHandler(this.NormalizeAudio_StartNormalizingAudioButton_Click);
+            // 
+            // panel104
+            // 
+            this.panel104.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
+            this.panel104.Controls.Add(this.label42);
+            this.panel104.Controls.Add(this.panel105);
+            this.panel104.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel104.Location = new System.Drawing.Point(0, 0);
+            this.panel104.Name = "panel104";
+            this.panel104.Size = new System.Drawing.Size(882, 38);
+            this.panel104.TabIndex = 3;
+            // 
+            // label42
+            // 
+            this.label42.BackColor = System.Drawing.Color.Transparent;
+            this.label42.Cursor = System.Windows.Forms.Cursors.Default;
+            this.label42.Dock = System.Windows.Forms.DockStyle.Left;
+            this.label42.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
+            this.label42.ForeColor = System.Drawing.Color.White;
+            this.label42.Location = new System.Drawing.Point(55, 0);
+            this.label42.Name = "label42";
+            this.label42.Size = new System.Drawing.Size(447, 38);
+            this.label42.TabIndex = 6;
+            this.label42.Text = "Output";
+            this.label42.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel105
+            // 
+            this.panel105.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel105.Location = new System.Drawing.Point(0, 0);
+            this.panel105.Name = "panel105";
+            this.panel105.Size = new System.Drawing.Size(55, 38);
+            this.panel105.TabIndex = 0;
+            // 
+            // panel106
+            // 
+            this.panel106.Location = new System.Drawing.Point(719, 495);
+            this.panel106.Name = "panel106";
+            this.panel106.Size = new System.Drawing.Size(200, 73);
+            this.panel106.TabIndex = 1;
             // 
             // UpdateMainPanel
             // 
@@ -686,18 +920,6 @@
             this.panel97.Size = new System.Drawing.Size(55, 38);
             this.panel97.TabIndex = 0;
             // 
-            // pictureBox11
-            // 
-            this.pictureBox11.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox11.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_question_outline;
-            this.pictureBox11.Location = new System.Drawing.Point(17, 9);
-            this.pictureBox11.Name = "pictureBox11";
-            this.pictureBox11.Size = new System.Drawing.Size(20, 20);
-            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox11.TabIndex = 2;
-            this.pictureBox11.TabStop = false;
-            this.toolTip.SetToolTip(this.pictureBox11, "Software Information Area.");
-            // 
             // panel40
             // 
             this.panel40.BackColor = System.Drawing.Color.White;
@@ -721,7 +943,6 @@
             this.SpeedLabel.TabIndex = 28;
             this.SpeedLabel.Text = "Bytes/s: 0";
             this.SpeedLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.toolTip.SetToolTip(this.SpeedLabel, "Current download speed");
             // 
             // Update_ProgressBar
             // 
@@ -867,7 +1088,6 @@
             this.Update_DownloadButton.Size = new System.Drawing.Size(296, 26);
             this.Update_DownloadButton.TabIndex = 71;
             this.Update_DownloadButton.Text = "Loading...";
-            this.toolTip.SetToolTip(this.Update_DownloadButton, "Automatically update ffmpeg on your system");
             this.Update_DownloadButton.UseVisualStyleBackColor = false;
             this.Update_DownloadButton.Click += new System.EventHandler(this.Update_DownloadButton_Click);
             // 
@@ -1092,7 +1312,6 @@
             this.Encoder_DefaultOutputButton.Size = new System.Drawing.Size(19, 23);
             this.Encoder_DefaultOutputButton.TabIndex = 60;
             this.Encoder_DefaultOutputButton.Text = "✓";
-            this.toolTip.SetToolTip(this.Encoder_DefaultOutputButton, "Reset to default output folder");
             this.Encoder_DefaultOutputButton.UseVisualStyleBackColor = false;
             this.Encoder_DefaultOutputButton.Click += new System.EventHandler(this.Encoder_DefaultOutputButton_Click);
             // 
@@ -1107,7 +1326,6 @@
             this.Encoder_OpenDirectoryButton.Size = new System.Drawing.Size(19, 23);
             this.Encoder_OpenDirectoryButton.TabIndex = 61;
             this.Encoder_OpenDirectoryButton.Text = "▶";
-            this.toolTip.SetToolTip(this.Encoder_OpenDirectoryButton, "Open output folder");
             this.Encoder_OpenDirectoryButton.UseVisualStyleBackColor = false;
             this.Encoder_OpenDirectoryButton.Click += new System.EventHandler(this.Encoder_OpenDirectoryButton_Click);
             // 
@@ -1122,7 +1340,6 @@
             this.Encoder_OutputFolderButton.Size = new System.Drawing.Size(117, 23);
             this.Encoder_OutputFolderButton.TabIndex = 25;
             this.Encoder_OutputFolderButton.Text = "Set Output Folder";
-            this.toolTip.SetToolTip(this.Encoder_OutputFolderButton, "Change output folder");
             this.Encoder_OutputFolderButton.UseVisualStyleBackColor = false;
             this.Encoder_OutputFolderButton.Click += new System.EventHandler(this.Encoder_OutputFolderButton_Click);
             // 
@@ -1133,7 +1350,6 @@
             this.Encoder_ProgressBar.Size = new System.Drawing.Size(647, 20);
             this.Encoder_ProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
             this.Encoder_ProgressBar.TabIndex = 24;
-            this.toolTip.SetToolTip(this.Encoder_ProgressBar, "Total progress indicator");
             // 
             // Encoder_OutputFolderTextBox
             // 
@@ -1143,7 +1359,6 @@
             this.Encoder_OutputFolderTextBox.Name = "Encoder_OutputFolderTextBox";
             this.Encoder_OutputFolderTextBox.Size = new System.Drawing.Size(701, 23);
             this.Encoder_OutputFolderTextBox.TabIndex = 23;
-            this.toolTip.SetToolTip(this.Encoder_OutputFolderTextBox, "Output folder path");
             // 
             // Encoder_StartEncodingProcessButton
             // 
@@ -1156,13 +1371,12 @@
             this.Encoder_StartEncodingProcessButton.Size = new System.Drawing.Size(105, 23);
             this.Encoder_StartEncodingProcessButton.TabIndex = 22;
             this.Encoder_StartEncodingProcessButton.Text = "Start Encoding";
-            this.toolTip.SetToolTip(this.Encoder_StartEncodingProcessButton, "Start processing the encoding list");
             this.Encoder_StartEncodingProcessButton.UseVisualStyleBackColor = false;
             this.Encoder_StartEncodingProcessButton.Click += new System.EventHandler(this.Encoder_StartEncodingProcessButton_Click);
             // 
             // Encoder_ViewCommandButton
             // 
-            this.Encoder_ViewCommandButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(99, 172, 229);
+            this.Encoder_ViewCommandButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
             this.Encoder_ViewCommandButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.Encoder_ViewCommandButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
             this.Encoder_ViewCommandButton.Location = new System.Drawing.Point(659, 73);
@@ -1170,7 +1384,6 @@
             this.Encoder_ViewCommandButton.Size = new System.Drawing.Size(109, 23);
             this.Encoder_ViewCommandButton.TabIndex = 25;
             this.Encoder_ViewCommandButton.Text = "View Command";
-            this.toolTip.SetToolTip(this.Encoder_ViewCommandButton, "Opens the selected file's FFmpeg arguments in the Arguments tab.");
             this.Encoder_ViewCommandButton.Click += new System.EventHandler(this.Encoder_ViewCommandButton_Click);
             // 
             // panel9
@@ -1258,7 +1471,6 @@
             this.Encoder_FilesList.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
             listViewItem2});
             this.Encoder_FilesList.Location = new System.Drawing.Point(6, 95);
-            this.Encoder_FilesList.MultiSelect = true;
             this.Encoder_FilesList.Name = "Encoder_FilesList";
             this.Encoder_FilesList.Size = new System.Drawing.Size(870, 213);
             this.Encoder_FilesList.TabIndex = 43;
@@ -1288,7 +1500,6 @@
             this.Encoder_PlayButton.Size = new System.Drawing.Size(99, 26);
             this.Encoder_PlayButton.TabIndex = 53;
             this.Encoder_PlayButton.Text = "Play Selected ▶";
-            this.toolTip.SetToolTip(this.Encoder_PlayButton, "Preview selected file. ESC to exit/close.");
             this.Encoder_PlayButton.UseVisualStyleBackColor = true;
             this.Encoder_PlayButton.Click += new System.EventHandler(this.Encoder_PlayButton_Click);
             // 
@@ -1301,8 +1512,6 @@
             this.label14.TabIndex = 52;
             this.label14.Text = "Overrides";
             this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.toolTip.SetToolTip(this.label14, "Options past the line are \"overrides.\r\nOverrides will override other options.\r\nLe" +
-        "ave default if you are unsure and let ffmpeg decide.");
             // 
             // panel2
             // 
@@ -1339,7 +1548,6 @@
             this.Encoder_ExtensionBox.Name = "Encoder_ExtensionBox";
             this.Encoder_ExtensionBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_ExtensionBox.TabIndex = 38;
-            this.toolTip.SetToolTip(this.Encoder_ExtensionBox, "Set a prefered output extension");
             this.Encoder_ExtensionBox.SelectedIndexChanged += new System.EventHandler(this.Encoder_ExtensionBox_SelectedIndexChanged);
             // 
             // label6
@@ -1361,7 +1569,6 @@
             this.Encoder_OverwriteBox.Name = "Encoder_OverwriteBox";
             this.Encoder_OverwriteBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_OverwriteBox.TabIndex = 48;
-            this.toolTip.SetToolTip(this.Encoder_OverwriteBox, "Set auto overwrite setting");
             // 
             // label5
             // 
@@ -1382,7 +1589,6 @@
             this.Encoder_FPSBox.Name = "Encoder_FPSBox";
             this.Encoder_FPSBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_FPSBox.TabIndex = 46;
-            this.toolTip.SetToolTip(this.Encoder_FPSBox, "Set FPS preset setting");
             // 
             // label32
             // 
@@ -1446,7 +1652,6 @@
             this.Encoder_AudioCodecBox.Name = "Encoder_AudioCodecBox";
             this.Encoder_AudioCodecBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_AudioCodecBox.TabIndex = 35;
-            this.toolTip.SetToolTip(this.Encoder_AudioCodecBox, "Set audio encoder library setting");
             // 
             // Encoder_ResolutionBox
             // 
@@ -1457,7 +1662,6 @@
             this.Encoder_ResolutionBox.Name = "Encoder_ResolutionBox";
             this.Encoder_ResolutionBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_ResolutionBox.TabIndex = 44;
-            this.toolTip.SetToolTip(this.Encoder_ResolutionBox, "Set resolution preset setting");
             // 
             // label13
             // 
@@ -1478,7 +1682,6 @@
             this.Encoder_TunerBox.Name = "Encoder_TunerBox";
             this.Encoder_TunerBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_TunerBox.TabIndex = 44;
-            this.toolTip.SetToolTip(this.Encoder_TunerBox, "Set optional tuner setting for specific type");
             // 
             // Encoder_VideoCodecBox
             // 
@@ -1489,7 +1692,6 @@
             this.Encoder_VideoCodecBox.Name = "Encoder_VideoCodecBox";
             this.Encoder_VideoCodecBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_VideoCodecBox.TabIndex = 34;
-            this.toolTip.SetToolTip(this.Encoder_VideoCodecBox, "Set encoder library setting");
             // 
             // label12
             // 
@@ -1520,7 +1722,6 @@
             this.Encoder_PresetsBox.Name = "Encoder_PresetsBox";
             this.Encoder_PresetsBox.Size = new System.Drawing.Size(81, 21);
             this.Encoder_PresetsBox.TabIndex = 40;
-            this.toolTip.SetToolTip(this.Encoder_PresetsBox, "Set quality/compression ratio preset setting");
             // 
             // Encoder_HideConsoleToggle
             // 
@@ -1531,7 +1732,6 @@
             this.Encoder_HideConsoleToggle.Size = new System.Drawing.Size(82, 16);
             this.Encoder_HideConsoleToggle.TabIndex = 61;
             this.Encoder_HideConsoleToggle.Text = "Hide Console";
-            this.toolTip.SetToolTip(this.Encoder_HideConsoleToggle, "Set ffmpeg window hidden or visible");
             this.Encoder_HideConsoleToggle.UseVisualStyleBackColor = true;
             // 
             // SettingsMainPanel
@@ -1769,7 +1969,6 @@
             this.Settings_URIServerAutoStart.Size = new System.Drawing.Size(68, 16);
             this.Settings_URIServerAutoStart.TabIndex = 71;
             this.Settings_URIServerAutoStart.Text = "Auto Start";
-            this.toolTip.SetToolTip(this.Settings_URIServerAutoStart, "Set autostart enabled/disabled on startup");
             this.Settings_URIServerAutoStart.UseVisualStyleBackColor = true;
             // 
             // Settings_URIServerPort
@@ -1789,7 +1988,6 @@
             this.Settings_URIServerPort.Name = "Settings_URIServerPort";
             this.Settings_URIServerPort.Size = new System.Drawing.Size(60, 20);
             this.Settings_URIServerPort.TabIndex = 70;
-            this.toolTip.SetToolTip(this.Settings_URIServerPort, "URI Listener port");
             this.Settings_URIServerPort.Value = new decimal(new int[] {
             288,
             0,
@@ -1803,7 +2001,6 @@
             this.Settings_URIServerIndicator.Name = "Settings_URIServerIndicator";
             this.Settings_URIServerIndicator.Size = new System.Drawing.Size(20, 20);
             this.Settings_URIServerIndicator.TabIndex = 69;
-            this.toolTip.SetToolTip(this.Settings_URIServerIndicator, "URI Listener status indicator");
             // 
             // Settings_URIServerCheckbox
             // 
@@ -1814,7 +2011,6 @@
             this.Settings_URIServerCheckbox.Size = new System.Drawing.Size(51, 16);
             this.Settings_URIServerCheckbox.TabIndex = 68;
             this.Settings_URIServerCheckbox.Text = "Active";
-            this.toolTip.SetToolTip(this.Settings_URIServerCheckbox, "Set URI Listener active/disabled");
             this.Settings_URIServerCheckbox.UseVisualStyleBackColor = true;
             this.Settings_URIServerCheckbox.CheckedChanged += new System.EventHandler(this.Settings_URIServerCheckbox_CheckedChanged);
             // 
@@ -1852,20 +2048,6 @@
             this.panel84.Size = new System.Drawing.Size(55, 38);
             this.panel84.TabIndex = 0;
             // 
-            // pictureBox10
-            // 
-            this.pictureBox10.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox10.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_question_outline;
-            this.pictureBox10.Location = new System.Drawing.Point(17, 9);
-            this.pictureBox10.Name = "pictureBox10";
-            this.pictureBox10.Size = new System.Drawing.Size(20, 20);
-            this.pictureBox10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox10.TabIndex = 2;
-            this.pictureBox10.TabStop = false;
-            this.toolTip.SetToolTip(this.pictureBox10, "The URI Listener works with the Chromium browser extension, allowing the browser " +
-        "plugin to send data to the software. This \'data\' refers to the content you choos" +
-        "e to download or stream using ffmpeg.");
-            // 
             // panel44
             // 
             this.panel44.BackColor = System.Drawing.Color.White;
@@ -1893,7 +2075,6 @@
             this.Settings_OverwriteDropdown.Name = "Settings_OverwriteDropdown";
             this.Settings_OverwriteDropdown.Size = new System.Drawing.Size(81, 21);
             this.Settings_OverwriteDropdown.TabIndex = 67;
-            this.toolTip.SetToolTip(this.Settings_OverwriteDropdown, "Set default file overwrite setting");
             // 
             // label21
             // 
@@ -1947,7 +2128,6 @@
             this.Settings_VideoCodecDropdown.Name = "Settings_VideoCodecDropdown";
             this.Settings_VideoCodecDropdown.Size = new System.Drawing.Size(81, 21);
             this.Settings_VideoCodecDropdown.TabIndex = 61;
-            this.toolTip.SetToolTip(this.Settings_VideoCodecDropdown, "Set default encoder setting");
             // 
             // Settings_HideConsoleCheckbox
             // 
@@ -1958,7 +2138,6 @@
             this.Settings_HideConsoleCheckbox.Size = new System.Drawing.Size(82, 16);
             this.Settings_HideConsoleCheckbox.TabIndex = 60;
             this.Settings_HideConsoleCheckbox.Text = "Hide Console";
-            this.toolTip.SetToolTip(this.Settings_HideConsoleCheckbox, "Set default ffmpeg window behaviour");
             this.Settings_HideConsoleCheckbox.UseVisualStyleBackColor = true;
             // 
             // label30
@@ -1990,7 +2169,6 @@
             this.Settings_QualityDropdown.Name = "Settings_QualityDropdown";
             this.Settings_QualityDropdown.Size = new System.Drawing.Size(81, 21);
             this.Settings_QualityDropdown.TabIndex = 65;
-            this.toolTip.SetToolTip(this.Settings_QualityDropdown, "Set default quality preset setting");
             // 
             // Settings_AudioCodecDropdown
             // 
@@ -2001,7 +2179,6 @@
             this.Settings_AudioCodecDropdown.Name = "Settings_AudioCodecDropdown";
             this.Settings_AudioCodecDropdown.Size = new System.Drawing.Size(81, 21);
             this.Settings_AudioCodecDropdown.TabIndex = 63;
-            this.toolTip.SetToolTip(this.Settings_AudioCodecDropdown, "Set default audio encoder setting");
             // 
             // label15
             // 
@@ -2041,7 +2218,6 @@
             this.Settings_OpenDirectoryButton.Size = new System.Drawing.Size(19, 23);
             this.Settings_OpenDirectoryButton.TabIndex = 60;
             this.Settings_OpenDirectoryButton.Text = "▶";
-            this.toolTip.SetToolTip(this.Settings_OpenDirectoryButton, "Open output folder");
             this.Settings_OpenDirectoryButton.UseVisualStyleBackColor = false;
             this.Settings_OpenDirectoryButton.Click += new System.EventHandler(this.Settings_OpenDirectoryButton_Click);
             // 
@@ -2065,7 +2241,6 @@
             this.Settings_DefaultOutputButton.Size = new System.Drawing.Size(153, 23);
             this.Settings_DefaultOutputButton.TabIndex = 55;
             this.Settings_DefaultOutputButton.Text = "Default Output Folder";
-            this.toolTip.SetToolTip(this.Settings_DefaultOutputButton, "Manually set default output folder for all encoding processes");
             this.Settings_DefaultOutputButton.UseVisualStyleBackColor = false;
             this.Settings_DefaultOutputButton.Click += new System.EventHandler(this.Settings_DefaultOutputButton_Click);
             // 
@@ -2122,7 +2297,6 @@
             this.Settings_AutoDefaultOutputButton.Size = new System.Drawing.Size(19, 23);
             this.Settings_AutoDefaultOutputButton.TabIndex = 59;
             this.Settings_AutoDefaultOutputButton.Text = "✓";
-            this.toolTip.SetToolTip(this.Settings_AutoDefaultOutputButton, "Reset to default output folder location");
             this.Settings_AutoDefaultOutputButton.UseVisualStyleBackColor = false;
             this.Settings_AutoDefaultOutputButton.Click += new System.EventHandler(this.Settings_AutoDefaultOutputButton_Click);
             // 
@@ -2146,7 +2320,6 @@
             this.Settings_FFMPEGLocationButton.Size = new System.Drawing.Size(122, 23);
             this.Settings_FFMPEGLocationButton.TabIndex = 51;
             this.Settings_FFMPEGLocationButton.Text = "FFMPEG Location";
-            this.toolTip.SetToolTip(this.Settings_FFMPEGLocationButton, "Manually set ffmpeg location");
             this.Settings_FFMPEGLocationButton.UseVisualStyleBackColor = false;
             this.Settings_FFMPEGLocationButton.Click += new System.EventHandler(this.Settings_FFMPEGLocationButton_Click);
             // 
@@ -2161,7 +2334,6 @@
             this.Settings_FFPLAYLocationButton.Size = new System.Drawing.Size(122, 23);
             this.Settings_FFPLAYLocationButton.TabIndex = 53;
             this.Settings_FFPLAYLocationButton.Text = "FFplay Location";
-            this.toolTip.SetToolTip(this.Settings_FFPLAYLocationButton, "Manually set ffplay location");
             this.Settings_FFPLAYLocationButton.UseVisualStyleBackColor = false;
             this.Settings_FFPLAYLocationButton.Click += new System.EventHandler(this.Settings_FFPLAYLocationButton_Click);
             // 
@@ -2317,7 +2489,6 @@
             this.Merge_MoveItemDown_Button.Size = new System.Drawing.Size(20, 20);
             this.Merge_MoveItemDown_Button.TabIndex = 84;
             this.Merge_MoveItemDown_Button.Text = "▼";
-            this.toolTip.SetToolTip(this.Merge_MoveItemDown_Button, "Re-Arrange selected file down  in the list.");
             this.Merge_MoveItemDown_Button.UseVisualStyleBackColor = false;
             this.Merge_MoveItemDown_Button.Click += new System.EventHandler(this.Merge_MoveItemDown_Button_Click);
             // 
@@ -2331,7 +2502,6 @@
             this.Merge_MoveItemUp_Button.Size = new System.Drawing.Size(20, 20);
             this.Merge_MoveItemUp_Button.TabIndex = 83;
             this.Merge_MoveItemUp_Button.Text = "▲";
-            this.toolTip.SetToolTip(this.Merge_MoveItemUp_Button, "Re-Arrange selected file up in the list.");
             this.Merge_MoveItemUp_Button.UseVisualStyleBackColor = false;
             this.Merge_MoveItemUp_Button.Click += new System.EventHandler(this.Merge_MoveItemUp_Button_Click);
             // 
@@ -2477,7 +2647,6 @@
             this.Merge_listView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
             listViewItem3});
             this.Merge_listView.Location = new System.Drawing.Point(6, 44);
-            this.Merge_listView.MultiSelect = true;
             this.Merge_listView.Name = "Merge_listView";
             this.Merge_listView.Size = new System.Drawing.Size(235, 264);
             this.Merge_listView.TabIndex = 72;
@@ -2692,637 +2861,9 @@
             this.panel61.Size = new System.Drawing.Size(200, 73);
             this.panel61.TabIndex = 1;
             // 
-            // NormalizeAudioMainPanel
-            // 
-            this.NormalizeAudioMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_TargetLabel);
-            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_Target);
-            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_TwoPass);
-            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_ExportFlac);
-            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_HideConsoleCheckbox);
-            this.NormalizeAudioMainPanel.Controls.Add(this.NormalizeAudio_ListView);
-            this.NormalizeAudioMainPanel.Controls.Add(this.panel102);
-            this.NormalizeAudioMainPanel.Controls.Add(this.panel103);
-            this.NormalizeAudioMainPanel.Controls.Add(this.panel106);
-            this.NormalizeAudioMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.NormalizeAudioMainPanel.Location = new System.Drawing.Point(0, 0);
-            this.NormalizeAudioMainPanel.Name = "NormalizeAudioMainPanel";
-            this.NormalizeAudioMainPanel.Size = new System.Drawing.Size(919, 495);
-            this.NormalizeAudioMainPanel.TabIndex = 6;
-            // 
-            // NormalizeAudio_TargetLabel
-            // 
-            this.NormalizeAudio_TargetLabel.AutoSize = true;
-            this.NormalizeAudio_TargetLabel.Location = new System.Drawing.Point(126, 46);
-            this.NormalizeAudio_TargetLabel.Name = "NormalizeAudio_TargetLabel";
-            this.NormalizeAudio_TargetLabel.Text = "Target (LUFS)";
-            this.toolTip.SetToolTip(this.NormalizeAudio_TargetLabel, "Sets the integrated loudness target for each track. Default: −24 LUFS. Values closer to zero are louder.");
-            // 
-            // NormalizeAudio_Target
-            // 
-            this.NormalizeAudio_Target.DecimalPlaces = 1;
-            this.NormalizeAudio_Target.Location = new System.Drawing.Point(210, 42);
-            this.NormalizeAudio_Target.Maximum = new decimal(new int[] { 5, 0, 0, -2147483648 });
-            this.NormalizeAudio_Target.Minimum = new decimal(new int[] { 70, 0, 0, -2147483648 });
-            this.NormalizeAudio_Target.Name = "NormalizeAudio_Target";
-            this.NormalizeAudio_Target.Size = new System.Drawing.Size(63, 23);
-            this.NormalizeAudio_Target.TabIndex = 90;
-            this.NormalizeAudio_Target.Value = new decimal(new int[] { 24, 0, 0, -2147483648 });
-            this.toolTip.SetToolTip(this.NormalizeAudio_Target, "Sets the integrated loudness target for each track. Default: −24 LUFS. Values closer to zero are louder.");
-            // 
-            // NormalizeAudio_TwoPass
-            // 
-            this.NormalizeAudio_TwoPass.AutoSize = true;
-            this.NormalizeAudio_TwoPass.Location = new System.Drawing.Point(289, 44);
-            this.NormalizeAudio_TwoPass.Name = "NormalizeAudio_TwoPass";
-            this.NormalizeAudio_TwoPass.TabIndex = 91;
-            this.NormalizeAudio_TwoPass.Text = "Two-pass normalization";
-            this.NormalizeAudio_TwoPass.UseVisualStyleBackColor = true;
-            this.toolTip.SetToolTip(this.NormalizeAudio_TwoPass, "Measures each track before normalizing it for more consistent loudness. This takes longer than one pass.");
-            // 
-            // NormalizeAudio_ExportFlac
-            // 
-            this.NormalizeAudio_ExportFlac.AutoSize = true;
-            this.NormalizeAudio_ExportFlac.Location = new System.Drawing.Point(455, 44);
-            this.NormalizeAudio_ExportFlac.Name = "NormalizeAudio_ExportFlac";
-            this.NormalizeAudio_ExportFlac.TabIndex = 92;
-            this.NormalizeAudio_ExportFlac.Text = "Export audio as FLAC";
-            this.NormalizeAudio_ExportFlac.UseVisualStyleBackColor = true;
-            this.toolTip.SetToolTip(this.NormalizeAudio_ExportFlac, "Exports one lossless FLAC file per audio track without video. Leave unchecked to use the source format and keep compatible video, subtitles, and chapters.");
-            // 
-            // NormalizeAudio_HideConsoleCheckbox
-            // 
-            this.NormalizeAudio_HideConsoleCheckbox.AutoSize = true;
-            this.NormalizeAudio_HideConsoleCheckbox.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.NormalizeAudio_HideConsoleCheckbox.Location = new System.Drawing.Point(27, 46);
-            this.NormalizeAudio_HideConsoleCheckbox.Name = "NormalizeAudio_HideConsoleCheckbox";
-            this.NormalizeAudio_HideConsoleCheckbox.Size = new System.Drawing.Size(82, 16);
-            this.NormalizeAudio_HideConsoleCheckbox.TabIndex = 89;
-            this.NormalizeAudio_HideConsoleCheckbox.Text = "Hide Console";
-            this.NormalizeAudio_HideConsoleCheckbox.UseVisualStyleBackColor = true;
-            // 
-            // NormalizeAudio_ListView
-            // 
-            this.NormalizeAudio_ListView.AllowDrop = true;
-            this.NormalizeAudio_ListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader3,
-            this.columnHeader4});
-            this.NormalizeAudio_ListView.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.NormalizeAudio_ListView.FullRowSelect = true;
-            this.NormalizeAudio_ListView.GridLines = true;
-            this.NormalizeAudio_ListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.NormalizeAudio_ListView.HideSelection = false;
-            this.NormalizeAudio_ListView.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
-            listViewItem1});
-            this.NormalizeAudio_ListView.Location = new System.Drawing.Point(27, 68);
-            this.NormalizeAudio_ListView.MultiSelect = true;
-            this.NormalizeAudio_ListView.Name = "NormalizeAudio_ListView";
-            this.NormalizeAudio_ListView.ShowItemToolTips = true;
-            this.NormalizeAudio_ListView.Size = new System.Drawing.Size(882, 303);
-            this.NormalizeAudio_ListView.TabIndex = 43;
-            this.NormalizeAudio_ListView.UseCompatibleStateImageBehavior = false;
-            this.NormalizeAudio_ListView.View = System.Windows.Forms.View.Details;
-            this.NormalizeAudio_ListView.DragDrop += new System.Windows.Forms.DragEventHandler(this.NormalizeAudio_ListView_DragDrop);
-            this.NormalizeAudio_ListView.DragEnter += new System.Windows.Forms.DragEventHandler(this.NormalizeAudio_ListView_DragEnter);
-            this.NormalizeAudio_ListView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MediaList_KeyDown);
-            // 
-            // columnHeader3
-            // 
-            this.columnHeader3.Text = "File";
-            this.columnHeader3.Width = 765;
-            // 
-            // columnHeader4
-            // 
-            this.columnHeader4.Text = "Status";
-            this.columnHeader4.Width = 80;
-            // 
-            // panel102
-            // 
-            this.panel102.Controls.Add(this.label43);
-            this.panel102.Controls.Add(this.label8);
-            this.panel102.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel102.Location = new System.Drawing.Point(0, 0);
-            this.panel102.Name = "panel102";
-            this.panel102.Size = new System.Drawing.Size(919, 44);
-            this.panel102.TabIndex = 8;
-            // 
-            // label43
-            // 
-            this.label43.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
-            this.label43.Location = new System.Drawing.Point(192, 18);
-            this.label43.Name = "label43";
-            this.label43.Size = new System.Drawing.Size(679, 15);
-            this.label43.TabIndex = 89;
-            this.label43.Text = "Make loudness consistent across audio and video files. Default target: −24 LUFS.";
-            this.label43.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label8
-            // 
-            this.label8.BackColor = System.Drawing.Color.Transparent;
-            this.label8.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label8.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label8.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
-            this.label8.Location = new System.Drawing.Point(22, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(897, 44);
-            this.label8.TabIndex = 7;
-            this.label8.Text = "NORMALIZE AUDIO";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel103
-            // 
-            this.panel103.BackColor = System.Drawing.Color.White;
-            this.panel103.Controls.Add(this.NormalizeAudio_ResetDefaultButton);
-            this.panel103.Controls.Add(this.NormalizeAudio_OpenOutputDirectory);
-            this.panel103.Controls.Add(this.NormalizeAudio_SetOutputButton);
-            this.panel103.Controls.Add(this.NormalizeAudio_Progressbar);
-            this.panel103.Controls.Add(this.NormalizeAudio_OutputDirectory);
-            this.panel103.Controls.Add(this.NormalizeAudio_StartNormalizingAudioButton);
-            this.panel103.Controls.Add(this.panel104);
-            this.panel103.Location = new System.Drawing.Point(27, 377);
-            this.panel103.Name = "panel103";
-            this.panel103.Size = new System.Drawing.Size(882, 106);
-            this.panel103.TabIndex = 2;
-            // 
-            // NormalizeAudio_ResetDefaultButton
-            // 
-            this.NormalizeAudio_ResetDefaultButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudio_ResetDefaultButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.NormalizeAudio_ResetDefaultButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NormalizeAudio_ResetDefaultButton.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.NormalizeAudio_ResetDefaultButton.Location = new System.Drawing.Point(737, 44);
-            this.NormalizeAudio_ResetDefaultButton.Name = "NormalizeAudio_ResetDefaultButton";
-            this.NormalizeAudio_ResetDefaultButton.Size = new System.Drawing.Size(19, 23);
-            this.NormalizeAudio_ResetDefaultButton.TabIndex = 60;
-            this.NormalizeAudio_ResetDefaultButton.Text = "✓";
-            this.toolTip.SetToolTip(this.NormalizeAudio_ResetDefaultButton, "Reset to default output folder");
-            this.NormalizeAudio_ResetDefaultButton.UseVisualStyleBackColor = false;
-            this.NormalizeAudio_ResetDefaultButton.Click += new System.EventHandler(this.NormalizeAudio_ResetDefaultButton_Click);
-            // 
-            // NormalizeAudio_OpenOutputDirectory
-            // 
-            this.NormalizeAudio_OpenOutputDirectory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudio_OpenOutputDirectory.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.NormalizeAudio_OpenOutputDirectory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NormalizeAudio_OpenOutputDirectory.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.NormalizeAudio_OpenOutputDirectory.Location = new System.Drawing.Point(713, 44);
-            this.NormalizeAudio_OpenOutputDirectory.Name = "NormalizeAudio_OpenOutputDirectory";
-            this.NormalizeAudio_OpenOutputDirectory.Size = new System.Drawing.Size(19, 23);
-            this.NormalizeAudio_OpenOutputDirectory.TabIndex = 61;
-            this.NormalizeAudio_OpenOutputDirectory.Text = "▶";
-            this.toolTip.SetToolTip(this.NormalizeAudio_OpenOutputDirectory, "Open output folder");
-            this.NormalizeAudio_OpenOutputDirectory.UseVisualStyleBackColor = false;
-            this.NormalizeAudio_OpenOutputDirectory.Click += new System.EventHandler(this.NormalizeAudio_OpenOutputDirectory_Click);
-            // 
-            // NormalizeAudio_SetOutputButton
-            // 
-            this.NormalizeAudio_SetOutputButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudio_SetOutputButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.NormalizeAudio_SetOutputButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NormalizeAudio_SetOutputButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.NormalizeAudio_SetOutputButton.Location = new System.Drawing.Point(762, 44);
-            this.NormalizeAudio_SetOutputButton.Name = "NormalizeAudio_SetOutputButton";
-            this.NormalizeAudio_SetOutputButton.Size = new System.Drawing.Size(117, 23);
-            this.NormalizeAudio_SetOutputButton.TabIndex = 25;
-            this.NormalizeAudio_SetOutputButton.Text = "Set Output Folder";
-            this.toolTip.SetToolTip(this.NormalizeAudio_SetOutputButton, "Change output folder");
-            this.NormalizeAudio_SetOutputButton.UseVisualStyleBackColor = false;
-            this.NormalizeAudio_SetOutputButton.Click += new System.EventHandler(this.NormalizeAudio_SetOutputButton_Click);
-            // 
-            // NormalizeAudio_Progressbar
-            // 
-            this.NormalizeAudio_Progressbar.Location = new System.Drawing.Point(6, 75);
-            this.NormalizeAudio_Progressbar.Name = "NormalizeAudio_Progressbar";
-            this.NormalizeAudio_Progressbar.Size = new System.Drawing.Size(762, 20);
-            this.NormalizeAudio_Progressbar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.NormalizeAudio_Progressbar.TabIndex = 24;
-            this.toolTip.SetToolTip(this.NormalizeAudio_Progressbar, "Total progress indicator");
-            // 
-            // NormalizeAudio_OutputDirectory
-            // 
-            this.NormalizeAudio_OutputDirectory.Enabled = false;
-            this.NormalizeAudio_OutputDirectory.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.NormalizeAudio_OutputDirectory.Location = new System.Drawing.Point(6, 45);
-            this.NormalizeAudio_OutputDirectory.Name = "NormalizeAudio_OutputDirectory";
-            this.NormalizeAudio_OutputDirectory.Size = new System.Drawing.Size(701, 23);
-            this.toolTip.SetToolTip(this.NormalizeAudio_OutputDirectory, "Existing files are kept. If a filename is already taken, the normalized file gets a suffix.");
-            this.NormalizeAudio_OutputDirectory.TabIndex = 23;
-            this.toolTip.SetToolTip(this.NormalizeAudio_OutputDirectory, "Output folder path");
-            // 
-            // NormalizeAudio_StartNormalizingAudioButton
-            // 
-            this.NormalizeAudio_StartNormalizingAudioButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.NormalizeAudio_StartNormalizingAudioButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.NormalizeAudio_StartNormalizingAudioButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.NormalizeAudio_StartNormalizingAudioButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.NormalizeAudio_StartNormalizingAudioButton.Location = new System.Drawing.Point(774, 73);
-            this.NormalizeAudio_StartNormalizingAudioButton.Name = "NormalizeAudio_StartNormalizingAudioButton";
-            this.NormalizeAudio_StartNormalizingAudioButton.Size = new System.Drawing.Size(105, 23);
-            this.toolTip.SetToolTip(this.NormalizeAudio_StartNormalizingAudioButton, "Normalizes each audio track independently. Hover over a finished or failed row to see its output paths or error details.");
-            this.NormalizeAudio_StartNormalizingAudioButton.TabIndex = 22;
-            this.NormalizeAudio_StartNormalizingAudioButton.Text = "Start Process";
-            this.toolTip.SetToolTip(this.NormalizeAudio_StartNormalizingAudioButton, "Start processing the encoding list");
-            this.NormalizeAudio_StartNormalizingAudioButton.UseVisualStyleBackColor = false;
-            this.NormalizeAudio_StartNormalizingAudioButton.Click += new System.EventHandler(this.NormalizeAudio_StartNormalizingAudioButton_Click);
-            // 
-            // panel104
-            // 
-            this.panel104.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel104.Controls.Add(this.label42);
-            this.panel104.Controls.Add(this.panel105);
-            this.panel104.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel104.Location = new System.Drawing.Point(0, 0);
-            this.panel104.Name = "panel104";
-            this.panel104.Size = new System.Drawing.Size(882, 38);
-            this.panel104.TabIndex = 3;
-            // 
-            // label42
-            // 
-            this.label42.BackColor = System.Drawing.Color.Transparent;
-            this.label42.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label42.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label42.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label42.ForeColor = System.Drawing.Color.White;
-            this.label42.Location = new System.Drawing.Point(55, 0);
-            this.label42.Name = "label42";
-            this.label42.Size = new System.Drawing.Size(447, 38);
-            this.label42.TabIndex = 6;
-            this.label42.Text = "Output";
-            this.label42.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel105
-            // 
-            this.panel105.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel105.Location = new System.Drawing.Point(0, 0);
-            this.panel105.Name = "panel105";
-            this.panel105.Size = new System.Drawing.Size(55, 38);
-            this.panel105.TabIndex = 0;
-            // 
-            // panel106
-            // 
-            this.panel106.Location = new System.Drawing.Point(719, 495);
-            this.panel106.Name = "panel106";
-            this.panel106.Size = new System.Drawing.Size(200, 73);
-            this.panel106.TabIndex = 1;
-            // 
-            // StreamRecorderMainPanel
-            // 
-            this.StreamRecorderMainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.StreamRecorderMainPanel.Controls.Add(this.button10);
-            this.StreamRecorderMainPanel.Controls.Add(this.numericUpDown2);
-            this.StreamRecorderMainPanel.Controls.Add(this.checkBox1);
-            this.StreamRecorderMainPanel.Controls.Add(this.panel113);
-            this.StreamRecorderMainPanel.Controls.Add(this.checkBox5);
-            this.StreamRecorderMainPanel.Controls.Add(this.button11);
-            this.StreamRecorderMainPanel.Controls.Add(this.button12);
-            this.StreamRecorderMainPanel.Controls.Add(this.button13);
-            this.StreamRecorderMainPanel.Controls.Add(this.button14);
-            this.StreamRecorderMainPanel.Controls.Add(this.checkBox2);
-            this.StreamRecorderMainPanel.Controls.Add(this.listView1);
-            this.StreamRecorderMainPanel.Controls.Add(this.panel99);
-            this.StreamRecorderMainPanel.Controls.Add(this.panel109);
-            this.StreamRecorderMainPanel.Controls.Add(this.panel112);
-            this.StreamRecorderMainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.StreamRecorderMainPanel.Location = new System.Drawing.Point(0, 0);
-            this.StreamRecorderMainPanel.Name = "StreamRecorderMainPanel";
-            this.StreamRecorderMainPanel.Size = new System.Drawing.Size(919, 495);
-            this.StreamRecorderMainPanel.TabIndex = 12;
-            // 
-            // button10
-            // 
-            this.button10.BackColor = System.Drawing.Color.White;
-            this.button10.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button10.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button10.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button10.Location = new System.Drawing.Point(681, 54);
-            this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(117, 24);
-            this.button10.TabIndex = 128;
-            this.button10.Text = "M3U8 Downloader";
-            this.toolTip.SetToolTip(this.button10, "Move selected file to M3U8 downloader");
-            this.button10.UseVisualStyleBackColor = false;
-            // 
-            // numericUpDown2
-            // 
-            this.numericUpDown2.Font = new System.Drawing.Font("Bahnschrift", 8F);
-            this.numericUpDown2.Location = new System.Drawing.Point(486, 57);
-            this.numericUpDown2.Name = "numericUpDown2";
-            this.numericUpDown2.Size = new System.Drawing.Size(60, 20);
-            this.numericUpDown2.TabIndex = 127;
-            this.numericUpDown2.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            // 
-            // checkBox1
-            // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.checkBox1.Location = new System.Drawing.Point(379, 61);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(103, 16);
-            this.checkBox1.TabIndex = 126;
-            this.checkBox1.Text = "Paralell download";
-            this.toolTip.SetToolTip(this.checkBox1, "Hide ffmpeg encoder window from showing");
-            this.checkBox1.UseVisualStyleBackColor = true;
-            // 
-            // panel113
-            // 
-            this.panel113.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel113.Location = new System.Drawing.Point(273, 52);
-            this.panel113.Name = "panel113";
-            this.panel113.Size = new System.Drawing.Size(1, 27);
-            this.panel113.TabIndex = 120;
-            // 
-            // checkBox5
-            // 
-            this.checkBox5.AutoSize = true;
-            this.checkBox5.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.checkBox5.Location = new System.Drawing.Point(555, 63);
-            this.checkBox5.Name = "checkBox5";
-            this.checkBox5.Size = new System.Drawing.Size(82, 16);
-            this.checkBox5.TabIndex = 124;
-            this.checkBox5.Text = "Hide Console";
-            this.toolTip.SetToolTip(this.checkBox5, "Hide ffmpeg encoder window from showing");
-            this.checkBox5.UseVisualStyleBackColor = true;
-            // 
-            // button11
-            // 
-            this.button11.BackColor = System.Drawing.Color.White;
-            this.button11.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button11.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button11.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button11.Location = new System.Drawing.Point(280, 53);
-            this.button11.Name = "button11";
-            this.button11.Size = new System.Drawing.Size(93, 24);
-            this.button11.TabIndex = 125;
-            this.button11.Text = "Clear List";
-            this.toolTip.SetToolTip(this.button11, "Clear the list");
-            this.button11.UseVisualStyleBackColor = false;
-            // 
-            // button12
-            // 
-            this.button12.BackColor = System.Drawing.Color.White;
-            this.button12.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button12.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button12.Location = new System.Drawing.Point(804, 53);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(105, 24);
-            this.button12.TabIndex = 123;
-            this.button12.Text = "Play Selected ▶";
-            this.toolTip.SetToolTip(this.button12, "Play selected HLS/M3U8");
-            this.button12.UseVisualStyleBackColor = false;
-            // 
-            // button13
-            // 
-            this.button13.BackColor = System.Drawing.Color.White;
-            this.button13.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.button13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button13.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button13.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button13.Location = new System.Drawing.Point(150, 53);
-            this.button13.Name = "button13";
-            this.button13.Size = new System.Drawing.Size(117, 24);
-            this.button13.TabIndex = 122;
-            this.button13.Text = "Remove Selected";
-            this.toolTip.SetToolTip(this.button13, "Remove selected item from the list");
-            this.button13.UseVisualStyleBackColor = false;
-            // 
-            // button14
-            // 
-            this.button14.BackColor = System.Drawing.Color.White;
-            this.button14.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button14.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button14.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button14.Location = new System.Drawing.Point(27, 53);
-            this.button14.Name = "button14";
-            this.button14.Size = new System.Drawing.Size(117, 24);
-            this.button14.TabIndex = 121;
-            this.button14.Text = "Add HLS/M3U8 URL";
-            this.toolTip.SetToolTip(this.button14, "Manually add HLS/M3U8 information");
-            this.button14.UseVisualStyleBackColor = false;
-            // 
-            // checkBox2
-            // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Font = new System.Drawing.Font("Bahnschrift", 7.5F);
-            this.checkBox2.Location = new System.Drawing.Point(555, 48);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(111, 16);
-            this.checkBox2.TabIndex = 110;
-            this.checkBox2.Text = "Segment  download";
-            this.toolTip.SetToolTip(this.checkBox2, "Set ffmpeg window hidden or visible");
-            this.checkBox2.UseVisualStyleBackColor = true;
-            // 
-            // listView1
-            // 
-            this.listView1.AllowDrop = true;
-            this.listView1.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader5,
-            this.columnHeader6,
-            this.columnHeader13});
-            this.listView1.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.listView1.FullRowSelect = true;
-            this.listView1.GridLines = true;
-            this.listView1.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.listView1.HideSelection = false;
-            this.listView1.Location = new System.Drawing.Point(27, 85);
-            this.listView1.MultiSelect = false;
-            this.listView1.Name = "listView1";
-            this.listView1.Size = new System.Drawing.Size(882, 286);
-            this.listView1.TabIndex = 112;
-            this.listView1.UseCompatibleStateImageBehavior = false;
-            this.listView1.View = System.Windows.Forms.View.Details;
-            // 
-            // columnHeader5
-            // 
-            this.columnHeader5.Text = "Name";
-            this.columnHeader5.Width = 130;
-            // 
-            // columnHeader6
-            // 
-            this.columnHeader6.Text = "URL";
-            this.columnHeader6.Width = 655;
-            // 
-            // columnHeader13
-            // 
-            this.columnHeader13.Text = "Status";
-            this.columnHeader13.Width = 70;
-            // 
-            // panel99
-            // 
-            this.panel99.Controls.Add(this.label57);
-            this.panel99.Controls.Add(this.label58);
-            this.panel99.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel99.Location = new System.Drawing.Point(0, 0);
-            this.panel99.Name = "panel99";
-            this.panel99.Size = new System.Drawing.Size(919, 44);
-            this.panel99.TabIndex = 8;
-            // 
-            // label57
-            // 
-            this.label57.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F);
-            this.label57.Location = new System.Drawing.Point(207, 18);
-            this.label57.Name = "label57";
-            this.label57.Size = new System.Drawing.Size(664, 15);
-            this.label57.TabIndex = 89;
-            this.label57.Text = "Record livestreams using M3U8 or HLS streams.";
-            this.label57.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label58
-            // 
-            this.label58.BackColor = System.Drawing.Color.Transparent;
-            this.label58.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label58.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label58.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 16F, System.Drawing.FontStyle.Bold);
-            this.label58.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(126)))), ((int)(((byte)(148)))));
-            this.label58.Location = new System.Drawing.Point(22, 0);
-            this.label58.Name = "label58";
-            this.label58.Size = new System.Drawing.Size(897, 44);
-            this.label58.TabIndex = 7;
-            this.label58.Text = "STREAM RECORDER";
-            this.label58.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel109
-            // 
-            this.panel109.BackColor = System.Drawing.Color.White;
-            this.panel109.Controls.Add(this.button5);
-            this.panel109.Controls.Add(this.button6);
-            this.panel109.Controls.Add(this.button7);
-            this.panel109.Controls.Add(this.progressBar1);
-            this.panel109.Controls.Add(this.textBox1);
-            this.panel109.Controls.Add(this.button8);
-            this.panel109.Controls.Add(this.panel110);
-            this.panel109.Location = new System.Drawing.Point(27, 377);
-            this.panel109.Name = "panel109";
-            this.panel109.Size = new System.Drawing.Size(882, 106);
-            this.panel109.TabIndex = 2;
-            // 
-            // button5
-            // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.button5.Location = new System.Drawing.Point(737, 44);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(19, 23);
-            this.button5.TabIndex = 60;
-            this.button5.Text = "✓";
-            this.toolTip.SetToolTip(this.button5, "Reset to default output folder");
-            this.button5.UseVisualStyleBackColor = false;
-            // 
-            // button6
-            // 
-            this.button6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button6.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button6.Font = new System.Drawing.Font("Bahnschrift Condensed", 9F, System.Drawing.FontStyle.Bold);
-            this.button6.Location = new System.Drawing.Point(713, 44);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(19, 23);
-            this.button6.TabIndex = 61;
-            this.button6.Text = "▶";
-            this.toolTip.SetToolTip(this.button6, "Open output folder");
-            this.button6.UseVisualStyleBackColor = false;
-            // 
-            // button7
-            // 
-            this.button7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button7.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button7.Location = new System.Drawing.Point(762, 44);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(117, 23);
-            this.button7.TabIndex = 25;
-            this.button7.Text = "Set Output Folder";
-            this.toolTip.SetToolTip(this.button7, "Change output folder");
-            this.button7.UseVisualStyleBackColor = false;
-            // 
-            // progressBar1
-            // 
-            this.progressBar1.Location = new System.Drawing.Point(6, 75);
-            this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(762, 20);
-            this.progressBar1.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
-            this.progressBar1.TabIndex = 24;
-            this.toolTip.SetToolTip(this.progressBar1, "Total progress indicator");
-            // 
-            // textBox1
-            // 
-            this.textBox1.Enabled = false;
-            this.textBox1.Font = new System.Drawing.Font("Bahnschrift", 9.75F);
-            this.textBox1.Location = new System.Drawing.Point(6, 45);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(701, 23);
-            this.textBox1.TabIndex = 23;
-            this.toolTip.SetToolTip(this.textBox1, "Output folder path");
-            // 
-            // button8
-            // 
-            this.button8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.button8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button8.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button8.Location = new System.Drawing.Point(774, 73);
-            this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(105, 23);
-            this.button8.TabIndex = 22;
-            this.button8.Text = "Start Process";
-            this.toolTip.SetToolTip(this.button8, "Start processing the encoding list");
-            this.button8.UseVisualStyleBackColor = false;
-            // 
-            // panel110
-            // 
-            this.panel110.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(126)))), ((int)(((byte)(149)))));
-            this.panel110.Controls.Add(this.label59);
-            this.panel110.Controls.Add(this.panel111);
-            this.panel110.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel110.Location = new System.Drawing.Point(0, 0);
-            this.panel110.Name = "panel110";
-            this.panel110.Size = new System.Drawing.Size(882, 38);
-            this.panel110.TabIndex = 3;
-            // 
-            // label59
-            // 
-            this.label59.BackColor = System.Drawing.Color.Transparent;
-            this.label59.Cursor = System.Windows.Forms.Cursors.Default;
-            this.label59.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label59.Font = new System.Drawing.Font("Bahnschrift SemiCondensed", 14.25F, System.Drawing.FontStyle.Bold);
-            this.label59.ForeColor = System.Drawing.Color.White;
-            this.label59.Location = new System.Drawing.Point(55, 0);
-            this.label59.Name = "label59";
-            this.label59.Size = new System.Drawing.Size(447, 38);
-            this.label59.TabIndex = 6;
-            this.label59.Text = "Output";
-            this.label59.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel111
-            // 
-            this.panel111.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel111.Location = new System.Drawing.Point(0, 0);
-            this.panel111.Name = "panel111";
-            this.panel111.Size = new System.Drawing.Size(55, 38);
-            this.panel111.TabIndex = 0;
-            // 
-            // panel112
-            // 
-            this.panel112.Location = new System.Drawing.Point(719, 495);
-            this.panel112.Name = "panel112";
-            this.panel112.Size = new System.Drawing.Size(200, 73);
-            this.panel112.TabIndex = 1;
-            // 
             // M3U8MainPanel
             // 
             this.M3U8MainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
-            this.M3U8MainPanel.Controls.Add(this.button4);
             this.M3U8MainPanel.Controls.Add(this.M3U8_NumDownloadsAsync);
             this.M3U8MainPanel.Controls.Add(this.M3U8_MultiDownload_CheckBox);
             this.M3U8MainPanel.Controls.Add(this.panel98);
@@ -3340,21 +2881,6 @@
             this.M3U8MainPanel.Name = "M3U8MainPanel";
             this.M3U8MainPanel.Size = new System.Drawing.Size(919, 495);
             this.M3U8MainPanel.TabIndex = 8;
-            // 
-            // button4
-            // 
-            this.button4.BackColor = System.Drawing.Color.White;
-            this.button4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
-            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button4.Location = new System.Drawing.Point(691, 48);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(107, 24);
-            this.button4.TabIndex = 83;
-            this.button4.Text = "Stream Recorder";
-            this.toolTip.SetToolTip(this.button4, "Move selected file to Stream Recorder");
-            this.button4.UseVisualStyleBackColor = false;
             // 
             // M3U8_NumDownloadsAsync
             // 
@@ -3378,7 +2904,6 @@
             this.M3U8_MultiDownload_CheckBox.Size = new System.Drawing.Size(103, 16);
             this.M3U8_MultiDownload_CheckBox.TabIndex = 81;
             this.M3U8_MultiDownload_CheckBox.Text = "Paralell download";
-            this.toolTip.SetToolTip(this.M3U8_MultiDownload_CheckBox, "Hide ffmpeg encoder window from showing");
             this.M3U8_MultiDownload_CheckBox.UseVisualStyleBackColor = true;
             this.M3U8_MultiDownload_CheckBox.CheckedChanged += new System.EventHandler(this.M3U8_MultiDownload_CheckBox_CheckedChanged);
             // 
@@ -3399,7 +2924,6 @@
             this.M3U8_HideConsoleCheckbox.Size = new System.Drawing.Size(82, 16);
             this.M3U8_HideConsoleCheckbox.TabIndex = 80;
             this.M3U8_HideConsoleCheckbox.Text = "Hide Console";
-            this.toolTip.SetToolTip(this.M3U8_HideConsoleCheckbox, "Hide ffmpeg encoder window from showing");
             this.M3U8_HideConsoleCheckbox.UseVisualStyleBackColor = true;
             // 
             // M3U8_button_clear
@@ -3414,7 +2938,6 @@
             this.M3U8_button_clear.Size = new System.Drawing.Size(93, 24);
             this.M3U8_button_clear.TabIndex = 80;
             this.M3U8_button_clear.Text = "Clear List";
-            this.toolTip.SetToolTip(this.M3U8_button_clear, "Clear the list");
             this.M3U8_button_clear.UseVisualStyleBackColor = false;
             this.M3U8_button_clear.Click += new System.EventHandler(this.M3U8_button_clear_Click);
             // 
@@ -3429,7 +2952,6 @@
             this.M3U8_PlayButton.Size = new System.Drawing.Size(105, 24);
             this.M3U8_PlayButton.TabIndex = 79;
             this.M3U8_PlayButton.Text = "Play Selected ▶";
-            this.toolTip.SetToolTip(this.M3U8_PlayButton, "Play selected HLS/M3U8");
             this.M3U8_PlayButton.UseVisualStyleBackColor = false;
             this.M3U8_PlayButton.Click += new System.EventHandler(this.HLS_PlayButton_Click);
             // 
@@ -3445,7 +2967,6 @@
             this.M3U8_RemoveM3U8Button.Size = new System.Drawing.Size(117, 24);
             this.M3U8_RemoveM3U8Button.TabIndex = 72;
             this.M3U8_RemoveM3U8Button.Text = "Remove Selected";
-            this.toolTip.SetToolTip(this.M3U8_RemoveM3U8Button, "Remove selected item from the list");
             this.M3U8_RemoveM3U8Button.UseVisualStyleBackColor = false;
             this.M3U8_RemoveM3U8Button.Click += new System.EventHandler(this.HLS_RemoveHLSButton_Click);
             // 
@@ -3461,7 +2982,6 @@
             this.M3U8_AddM3U8Button.Size = new System.Drawing.Size(117, 24);
             this.M3U8_AddM3U8Button.TabIndex = 71;
             this.M3U8_AddM3U8Button.Text = "Add HLS/M3U8 URL";
-            this.toolTip.SetToolTip(this.M3U8_AddM3U8Button, "Manually add HLS/M3U8 information");
             this.M3U8_AddM3U8Button.UseVisualStyleBackColor = false;
             this.M3U8_AddM3U8Button.Click += new System.EventHandler(this.M3U8_AddM3U8Button_Click);
             // 
@@ -3478,14 +2998,13 @@
             this.M3U8_listView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
             this.M3U8_listView.HideSelection = false;
             this.M3U8_listView.Location = new System.Drawing.Point(27, 77);
-            this.M3U8_listView.MultiSelect = true;
             this.M3U8_listView.Name = "M3U8_listView";
             this.M3U8_listView.Size = new System.Drawing.Size(882, 293);
             this.M3U8_listView.TabIndex = 70;
             this.M3U8_listView.UseCompatibleStateImageBehavior = false;
             this.M3U8_listView.View = System.Windows.Forms.View.Details;
-            this.M3U8_listView.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.M3U8_listView_MouseDoubleClick);
             this.M3U8_listView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MediaList_KeyDown);
+            this.M3U8_listView.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.M3U8_listView_MouseDoubleClick);
             // 
             // columnHeader7
             // 
@@ -3562,7 +3081,6 @@
             this.M3U8_DefaultOutputButton.Size = new System.Drawing.Size(19, 23);
             this.M3U8_DefaultOutputButton.TabIndex = 65;
             this.M3U8_DefaultOutputButton.Text = "✓";
-            this.toolTip.SetToolTip(this.M3U8_DefaultOutputButton, "Reset to default output folder");
             this.M3U8_DefaultOutputButton.UseVisualStyleBackColor = false;
             this.M3U8_DefaultOutputButton.Click += new System.EventHandler(this.M3U8_DefaultOutputButton_Click);
             // 
@@ -3577,7 +3095,6 @@
             this.M3U8_OpenDirectoryButton.Size = new System.Drawing.Size(19, 23);
             this.M3U8_OpenDirectoryButton.TabIndex = 64;
             this.M3U8_OpenDirectoryButton.Text = "▶";
-            this.toolTip.SetToolTip(this.M3U8_OpenDirectoryButton, "Open output folder");
             this.M3U8_OpenDirectoryButton.UseVisualStyleBackColor = false;
             this.M3U8_OpenDirectoryButton.Click += new System.EventHandler(this.M3U8_OpenDirectoryButton_Click);
             // 
@@ -3592,7 +3109,6 @@
             this.M3U8_OutputButton.Size = new System.Drawing.Size(116, 23);
             this.M3U8_OutputButton.TabIndex = 25;
             this.M3U8_OutputButton.Text = "Set Output Folder";
-            this.toolTip.SetToolTip(this.M3U8_OutputButton, "Change output folder");
             this.M3U8_OutputButton.UseVisualStyleBackColor = false;
             this.M3U8_OutputButton.Click += new System.EventHandler(this.M3U8_OutputButton_Click);
             // 
@@ -3624,7 +3140,6 @@
             this.M3U8_StartButton.Size = new System.Drawing.Size(105, 23);
             this.M3U8_StartButton.TabIndex = 22;
             this.M3U8_StartButton.Text = "Start M3U8";
-            this.toolTip.SetToolTip(this.M3U8_StartButton, "Start processing the HLS/M3U8 list");
             this.M3U8_StartButton.UseVisualStyleBackColor = false;
             this.M3U8_StartButton.Click += new System.EventHandler(this.M3U8_StartButton_Click);
             // 
@@ -3821,7 +3336,6 @@
             this.Cut_listView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
             this.Cut_listView.HideSelection = false;
             this.Cut_listView.Location = new System.Drawing.Point(3, 69);
-            this.Cut_listView.MultiSelect = true;
             this.Cut_listView.Name = "Cut_listView";
             this.Cut_listView.Size = new System.Drawing.Size(129, 212);
             this.Cut_listView.TabIndex = 72;
@@ -3983,7 +3497,7 @@
             this.Cut_PreviewLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
             this.Cut_PreviewLabel.Location = new System.Drawing.Point(155, 133);
             this.Cut_PreviewLabel.Name = "Cut_PreviewLabel";
-            this.Cut_PreviewLabel.Size = new System.Drawing.Size(149, 14);
+            this.Cut_PreviewLabel.Size = new System.Drawing.Size(163, 14);
             this.Cut_PreviewLabel.TabIndex = 47;
             this.Cut_PreviewLabel.Text = "00:00:00.000 - 00:00:00.000";
             // 
@@ -4375,7 +3889,7 @@
             // Argument_CopyCommandButton
             // 
             this.Argument_CopyCommandButton.BackColor = System.Drawing.Color.White;
-            this.Argument_CopyCommandButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(99, 172, 229);
+            this.Argument_CopyCommandButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(99)))), ((int)(((byte)(172)))), ((int)(((byte)(229)))));
             this.Argument_CopyCommandButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.Argument_CopyCommandButton.Font = new System.Drawing.Font("Bahnschrift SemiBold", 9F, System.Drawing.FontStyle.Bold);
             this.Argument_CopyCommandButton.Location = new System.Drawing.Point(618, 47);
@@ -4384,7 +3898,6 @@
             this.Argument_CopyCommandButton.TabIndex = 76;
             this.Argument_CopyCommandButton.Text = "Copy Command";
             this.Argument_CopyCommandButton.UseVisualStyleBackColor = false;
-            this.toolTip.SetToolTip(this.Argument_CopyCommandButton, "Copies the FFmpeg arguments shown below.");
             this.Argument_CopyCommandButton.Click += new System.EventHandler(this.Argument_CopyCommandButton_Click);
             // 
             // Argument_ShowM3U8Button
@@ -4459,7 +3972,6 @@
             this.Argument_ShowEncodeButton.Size = new System.Drawing.Size(93, 24);
             this.Argument_ShowEncodeButton.TabIndex = 70;
             this.Argument_ShowEncodeButton.Text = "Show Encode";
-            this.toolTip.SetToolTip(this.Argument_ShowEncodeButton, "Shows the arguments for the selected Encoder file, or an example if no file is selected.");
             this.Argument_ShowEncodeButton.UseVisualStyleBackColor = false;
             this.Argument_ShowEncodeButton.Click += new System.EventHandler(this.Argument_ShowEncodeButton_Click);
             // 
@@ -4568,7 +4080,6 @@
             this.MenuPanel.Controls.Add(this.panel33);
             this.MenuPanel.Controls.Add(this.Menu_SettingsTab);
             this.MenuPanel.Controls.Add(this.Menu_ArgumentsTab);
-            this.MenuPanel.Controls.Add(this.Menu_StreamRecorderTab);
             this.MenuPanel.Controls.Add(this.Menu_M3U8Tab);
             this.MenuPanel.Controls.Add(this.Menu_MergeTab);
             this.MenuPanel.Controls.Add(this.Menu_CutTab);
@@ -4619,19 +4130,6 @@
             this.panel38.Name = "panel38";
             this.panel38.Size = new System.Drawing.Size(31, 40);
             this.panel38.TabIndex = 2;
-            // 
-            // pictureBox9
-            // 
-            this.pictureBox9.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox9.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox9.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_language_outline;
-            this.pictureBox9.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox9.Name = "pictureBox9";
-            this.pictureBox9.Size = new System.Drawing.Size(31, 40);
-            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox9.TabIndex = 0;
-            this.pictureBox9.TabStop = false;
-            this.pictureBox9.Click += new System.EventHandler(this.Menu_UpdatesTabIndicator_Click);
             // 
             // panel39
             // 
@@ -4732,19 +4230,6 @@
             this.panel19.Size = new System.Drawing.Size(31, 40);
             this.panel19.TabIndex = 2;
             // 
-            // pictureBox5
-            // 
-            this.pictureBox5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox5.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_settings_outline;
-            this.pictureBox5.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(31, 40);
-            this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox5.TabIndex = 0;
-            this.pictureBox5.TabStop = false;
-            this.pictureBox5.Click += new System.EventHandler(this.Menu_SettingsTabIndicator_Click);
-            // 
             // panel20
             // 
             this.panel20.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -4803,19 +4288,6 @@
             this.panel15.Size = new System.Drawing.Size(31, 40);
             this.panel15.TabIndex = 2;
             // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox4.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_edit_outline;
-            this.pictureBox4.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(31, 40);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox4.TabIndex = 0;
-            this.pictureBox4.TabStop = false;
-            this.pictureBox4.Click += new System.EventHandler(this.Menu_ArgumentsTabIndicator_Click);
-            // 
             // panel16
             // 
             this.panel16.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -4836,77 +4308,6 @@
             this.Menu_ArgumentsTabIndicator.Size = new System.Drawing.Size(5, 40);
             this.Menu_ArgumentsTabIndicator.TabIndex = 0;
             this.Menu_ArgumentsTabIndicator.Click += new System.EventHandler(this.Menu_ArgumentsTabIndicator_Click);
-            // 
-            // Menu_StreamRecorderTab
-            // 
-            this.Menu_StreamRecorderTab.Controls.Add(this.Menu_StreamRecorderLabel);
-            this.Menu_StreamRecorderTab.Controls.Add(this.panel107);
-            this.Menu_StreamRecorderTab.Controls.Add(this.panel108);
-            this.Menu_StreamRecorderTab.Controls.Add(this.Menu_StreamRecorderIndicator);
-            this.Menu_StreamRecorderTab.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.Menu_StreamRecorderTab.Dock = System.Windows.Forms.DockStyle.Top;
-            this.Menu_StreamRecorderTab.Location = new System.Drawing.Point(0, 211);
-            this.Menu_StreamRecorderTab.Name = "Menu_StreamRecorderTab";
-            this.Menu_StreamRecorderTab.Size = new System.Drawing.Size(159, 40);
-            this.Menu_StreamRecorderTab.TabIndex = 18;
-            // 
-            // Menu_StreamRecorderLabel
-            // 
-            this.Menu_StreamRecorderLabel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(64)))), ((int)(((byte)(82)))));
-            this.Menu_StreamRecorderLabel.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.Menu_StreamRecorderLabel.Dock = System.Windows.Forms.DockStyle.Left;
-            this.Menu_StreamRecorderLabel.Font = new System.Drawing.Font("Bahnschrift Condensed", 10F, System.Drawing.FontStyle.Bold);
-            this.Menu_StreamRecorderLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(168)))), ((int)(((byte)(179)))));
-            this.Menu_StreamRecorderLabel.Location = new System.Drawing.Point(51, 0);
-            this.Menu_StreamRecorderLabel.Name = "Menu_StreamRecorderLabel";
-            this.Menu_StreamRecorderLabel.Size = new System.Drawing.Size(97, 40);
-            this.Menu_StreamRecorderLabel.TabIndex = 3;
-            this.Menu_StreamRecorderLabel.Text = "STREAM RECORDER";
-            this.Menu_StreamRecorderLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.Menu_StreamRecorderLabel.Click += new System.EventHandler(this.Menu_StreamRecorderIndicator_Click);
-            // 
-            // panel107
-            // 
-            this.panel107.Controls.Add(this.Menu_StreamRecorderIcon);
-            this.panel107.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel107.Location = new System.Drawing.Point(20, 0);
-            this.panel107.Name = "panel107";
-            this.panel107.Size = new System.Drawing.Size(31, 40);
-            this.panel107.TabIndex = 2;
-            // 
-            // Menu_StreamRecorderIcon
-            // 
-            this.Menu_StreamRecorderIcon.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.Menu_StreamRecorderIcon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Menu_StreamRecorderIcon.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_play_outline;
-            this.Menu_StreamRecorderIcon.Location = new System.Drawing.Point(0, 0);
-            this.Menu_StreamRecorderIcon.Name = "Menu_StreamRecorderIcon";
-            this.Menu_StreamRecorderIcon.Size = new System.Drawing.Size(31, 40);
-            this.Menu_StreamRecorderIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.Menu_StreamRecorderIcon.TabIndex = 0;
-            this.Menu_StreamRecorderIcon.TabStop = false;
-            this.Menu_StreamRecorderIcon.Click += new System.EventHandler(this.Menu_StreamRecorderIndicator_Click);
-            // 
-            // panel108
-            // 
-            this.panel108.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.panel108.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel108.Location = new System.Drawing.Point(5, 0);
-            this.panel108.Name = "panel108";
-            this.panel108.Size = new System.Drawing.Size(15, 40);
-            this.panel108.TabIndex = 1;
-            this.panel108.Click += new System.EventHandler(this.Menu_StreamRecorderIndicator_Click);
-            // 
-            // Menu_StreamRecorderIndicator
-            // 
-            this.Menu_StreamRecorderIndicator.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(64)))), ((int)(((byte)(82)))));
-            this.Menu_StreamRecorderIndicator.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.Menu_StreamRecorderIndicator.Dock = System.Windows.Forms.DockStyle.Left;
-            this.Menu_StreamRecorderIndicator.Location = new System.Drawing.Point(0, 0);
-            this.Menu_StreamRecorderIndicator.Name = "Menu_StreamRecorderIndicator";
-            this.Menu_StreamRecorderIndicator.Size = new System.Drawing.Size(5, 40);
-            this.Menu_StreamRecorderIndicator.TabIndex = 0;
-            this.Menu_StreamRecorderIndicator.Click += new System.EventHandler(this.Menu_StreamRecorderIndicator_Click);
             // 
             // Menu_M3U8Tab
             // 
@@ -4944,19 +4345,6 @@
             this.panel11.Name = "panel11";
             this.panel11.Size = new System.Drawing.Size(31, 40);
             this.panel11.TabIndex = 2;
-            // 
-            // pictureBox3
-            // 
-            this.pictureBox3.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox3.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_download_outline;
-            this.pictureBox3.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(31, 40);
-            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox3.TabIndex = 0;
-            this.pictureBox3.TabStop = false;
-            this.pictureBox3.Click += new System.EventHandler(this.Menu_M3U8TabIndicator_Click);
             // 
             // panel12
             // 
@@ -5016,19 +4404,6 @@
             this.panel29.Size = new System.Drawing.Size(31, 23);
             this.panel29.TabIndex = 2;
             // 
-            // pictureBox7
-            // 
-            this.pictureBox7.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox7.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox7.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_menu_point_h_outline;
-            this.pictureBox7.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(31, 23);
-            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox7.TabIndex = 0;
-            this.pictureBox7.TabStop = false;
-            this.pictureBox7.Click += new System.EventHandler(this.Menu_MergeTabIndicator_Click);
-            // 
             // panel30
             // 
             this.panel30.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -5086,19 +4461,6 @@
             this.panel25.Name = "panel25";
             this.panel25.Size = new System.Drawing.Size(31, 23);
             this.panel25.TabIndex = 2;
-            // 
-            // pictureBox6
-            // 
-            this.pictureBox6.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox6.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox6.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_divide_outline;
-            this.pictureBox6.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(31, 23);
-            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox6.TabIndex = 0;
-            this.pictureBox6.TabStop = false;
-            this.pictureBox6.Click += new System.EventHandler(this.Menu_CutTabIndicator_Click);
             // 
             // panel26
             // 
@@ -5158,19 +4520,6 @@
             this.panel7.Size = new System.Drawing.Size(31, 40);
             this.panel7.TabIndex = 2;
             // 
-            // pictureBox2
-            // 
-            this.pictureBox2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox2.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_apps_outline;
-            this.pictureBox2.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(31, 40);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox2.TabIndex = 0;
-            this.pictureBox2.TabStop = false;
-            this.pictureBox2.Click += new System.EventHandler(this.Menu_CutMergeTabIndicator_Click);
-            // 
             // panel8
             // 
             this.panel8.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -5228,19 +4577,6 @@
             this.panel100.Name = "panel100";
             this.panel100.Size = new System.Drawing.Size(31, 40);
             this.panel100.TabIndex = 2;
-            // 
-            // pictureBox12
-            // 
-            this.pictureBox12.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox12.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox12.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_filter;
-            this.pictureBox12.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox12.Name = "pictureBox12";
-            this.pictureBox12.Size = new System.Drawing.Size(31, 40);
-            this.pictureBox12.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox12.TabIndex = 0;
-            this.pictureBox12.TabStop = false;
-            this.pictureBox12.Click += new System.EventHandler(this.Menu_NormalizeAudioIndicator_Click);
             // 
             // panel101
             // 
@@ -5300,19 +4636,6 @@
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(31, 40);
             this.panel5.TabIndex = 2;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox1.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_reload_outline;
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(31, 40);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.Menu_EncoderTabIndicator_Click);
             // 
             // panel4
             // 
@@ -5409,21 +4732,7 @@
             this.InfoText.TabIndex = 4;
             this.InfoText.Text = "Information";
             this.InfoText.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.toolTip.SetToolTip(this.InfoText, "Click to view more information!");
             this.InfoText.Click += new System.EventHandler(this.InfoIcon_Click);
-            // 
-            // InfoIcon
-            // 
-            this.InfoIcon.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.InfoIcon.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_question_outline;
-            this.InfoIcon.Location = new System.Drawing.Point(2, 2);
-            this.InfoIcon.Name = "InfoIcon";
-            this.InfoIcon.Size = new System.Drawing.Size(20, 20);
-            this.InfoIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.InfoIcon.TabIndex = 1;
-            this.InfoIcon.TabStop = false;
-            this.toolTip.SetToolTip(this.InfoIcon, "Click to view more information!");
-            this.InfoIcon.Click += new System.EventHandler(this.InfoIcon_Click);
             // 
             // FooterPanel
             // 
@@ -5458,17 +4767,6 @@
             this.label11.TabIndex = 6;
             this.label11.Text = "V2 Edition";
             this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // pictureBox8
-            // 
-            this.pictureBox8.Cursor = System.Windows.Forms.Cursors.Default;
-            this.pictureBox8.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_love_solid;
-            this.pictureBox8.Location = new System.Drawing.Point(86, 24);
-            this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(24, 25);
-            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox8.TabIndex = 2;
-            this.pictureBox8.TabStop = false;
             // 
             // label10
             // 
@@ -5507,6 +4805,7 @@
             // 
             // TopPanel
             // 
+            this.TopPanel.Controls.Add(this.ToNotificationButton);
             this.TopPanel.Controls.Add(this.label1);
             this.TopPanel.Controls.Add(this.ToTrayButton);
             this.TopPanel.Controls.Add(this.ApplicationMinimizeButton);
@@ -5529,19 +4828,6 @@
             this.label1.Text = "Alpha Build";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.label1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.TopLogo_MouseDown);
-            // 
-            // ToTrayButton
-            // 
-            this.ToTrayButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.ToTrayButton.Image = global::FFmpeg_Utilizer.Properties.Resources.TrayIcon;
-            this.ToTrayButton.Location = new System.Drawing.Point(1001, 0);
-            this.ToTrayButton.Name = "ToTrayButton";
-            this.ToTrayButton.Size = new System.Drawing.Size(29, 27);
-            this.ToTrayButton.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.ToTrayButton.TabIndex = 8;
-            this.ToTrayButton.TabStop = false;
-            this.toolTip.SetToolTip(this.ToTrayButton, "Minimize to tray");
-            this.ToTrayButton.Click += new System.EventHandler(this.ToTrayButton_Click);
             // 
             // ApplicationMinimizeButton
             // 
@@ -5572,18 +4858,6 @@
             this.ApplicationCloseButton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.ApplicationCloseButton.Click += new System.EventHandler(this.SoftwareCloseButton_Click);
             // 
-            // TopLogo
-            // 
-            this.TopLogo.Dock = System.Windows.Forms.DockStyle.Left;
-            this.TopLogo.Image = global::FFmpeg_Utilizer.Properties.Resources.ffmpegUtilizerLogo;
-            this.TopLogo.Location = new System.Drawing.Point(0, 0);
-            this.TopLogo.Name = "TopLogo";
-            this.TopLogo.Size = new System.Drawing.Size(200, 27);
-            this.TopLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.TopLogo.TabIndex = 0;
-            this.TopLogo.TabStop = false;
-            this.TopLogo.MouseDown += new System.Windows.Forms.MouseEventHandler(this.TopLogo_MouseDown);
-            // 
             // toolTip
             // 
             this.toolTip.AutomaticDelay = 250;
@@ -5596,6 +4870,205 @@
             this.TraySystem.Icon = ((System.Drawing.Icon)(resources.GetObject("TraySystem.Icon")));
             this.TraySystem.Text = "FFmpeg Utilizer";
             this.TraySystem.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.TraySystem_MouseDoubleClick);
+            // 
+            // pictureBox11
+            // 
+            this.pictureBox11.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox11.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_question_outline;
+            this.pictureBox11.Location = new System.Drawing.Point(17, 9);
+            this.pictureBox11.Name = "pictureBox11";
+            this.pictureBox11.Size = new System.Drawing.Size(20, 20);
+            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox11.TabIndex = 2;
+            this.pictureBox11.TabStop = false;
+            // 
+            // pictureBox10
+            // 
+            this.pictureBox10.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox10.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_question_outline;
+            this.pictureBox10.Location = new System.Drawing.Point(17, 9);
+            this.pictureBox10.Name = "pictureBox10";
+            this.pictureBox10.Size = new System.Drawing.Size(20, 20);
+            this.pictureBox10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox10.TabIndex = 2;
+            this.pictureBox10.TabStop = false;
+            // 
+            // pictureBox9
+            // 
+            this.pictureBox9.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox9.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox9.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_language_outline;
+            this.pictureBox9.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox9.Name = "pictureBox9";
+            this.pictureBox9.Size = new System.Drawing.Size(31, 40);
+            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox9.TabIndex = 0;
+            this.pictureBox9.TabStop = false;
+            this.pictureBox9.Click += new System.EventHandler(this.Menu_UpdatesTabIndicator_Click);
+            // 
+            // pictureBox5
+            // 
+            this.pictureBox5.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox5.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_settings_outline;
+            this.pictureBox5.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox5.Name = "pictureBox5";
+            this.pictureBox5.Size = new System.Drawing.Size(31, 40);
+            this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox5.TabIndex = 0;
+            this.pictureBox5.TabStop = false;
+            this.pictureBox5.Click += new System.EventHandler(this.Menu_SettingsTabIndicator_Click);
+            // 
+            // pictureBox4
+            // 
+            this.pictureBox4.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox4.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_edit_outline;
+            this.pictureBox4.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox4.Name = "pictureBox4";
+            this.pictureBox4.Size = new System.Drawing.Size(31, 40);
+            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox4.TabIndex = 0;
+            this.pictureBox4.TabStop = false;
+            this.pictureBox4.Click += new System.EventHandler(this.Menu_ArgumentsTabIndicator_Click);
+            // 
+            // pictureBox3
+            // 
+            this.pictureBox3.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox3.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_download_outline;
+            this.pictureBox3.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(31, 40);
+            this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox3.TabIndex = 0;
+            this.pictureBox3.TabStop = false;
+            this.pictureBox3.Click += new System.EventHandler(this.Menu_M3U8TabIndicator_Click);
+            // 
+            // pictureBox7
+            // 
+            this.pictureBox7.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox7.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox7.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_menu_point_h_outline;
+            this.pictureBox7.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox7.Name = "pictureBox7";
+            this.pictureBox7.Size = new System.Drawing.Size(31, 23);
+            this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox7.TabIndex = 0;
+            this.pictureBox7.TabStop = false;
+            this.pictureBox7.Click += new System.EventHandler(this.Menu_MergeTabIndicator_Click);
+            // 
+            // pictureBox6
+            // 
+            this.pictureBox6.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox6.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox6.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_divide_outline;
+            this.pictureBox6.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox6.Name = "pictureBox6";
+            this.pictureBox6.Size = new System.Drawing.Size(31, 23);
+            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox6.TabIndex = 0;
+            this.pictureBox6.TabStop = false;
+            this.pictureBox6.Click += new System.EventHandler(this.Menu_CutTabIndicator_Click);
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox2.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_apps_outline;
+            this.pictureBox2.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(31, 40);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.TabIndex = 0;
+            this.pictureBox2.TabStop = false;
+            this.pictureBox2.Click += new System.EventHandler(this.Menu_CutMergeTabIndicator_Click);
+            // 
+            // pictureBox12
+            // 
+            this.pictureBox12.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox12.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox12.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_filter;
+            this.pictureBox12.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox12.Name = "pictureBox12";
+            this.pictureBox12.Size = new System.Drawing.Size(31, 40);
+            this.pictureBox12.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox12.TabIndex = 0;
+            this.pictureBox12.TabStop = false;
+            this.pictureBox12.Click += new System.EventHandler(this.Menu_NormalizeAudioIndicator_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox1.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_reload_outline;
+            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(31, 40);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.Menu_EncoderTabIndicator_Click);
+            // 
+            // InfoIcon
+            // 
+            this.InfoIcon.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.InfoIcon.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_question_outline;
+            this.InfoIcon.Location = new System.Drawing.Point(2, 2);
+            this.InfoIcon.Name = "InfoIcon";
+            this.InfoIcon.Size = new System.Drawing.Size(20, 20);
+            this.InfoIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.InfoIcon.TabIndex = 1;
+            this.InfoIcon.TabStop = false;
+            this.InfoIcon.Click += new System.EventHandler(this.InfoIcon_Click);
+            // 
+            // pictureBox8
+            // 
+            this.pictureBox8.Cursor = System.Windows.Forms.Cursors.Default;
+            this.pictureBox8.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_love_solid;
+            this.pictureBox8.Location = new System.Drawing.Point(86, 24);
+            this.pictureBox8.Name = "pictureBox8";
+            this.pictureBox8.Size = new System.Drawing.Size(24, 25);
+            this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox8.TabIndex = 2;
+            this.pictureBox8.TabStop = false;
+            // 
+            // ToNotificationButton
+            // 
+            this.ToNotificationButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ToNotificationButton.Image = global::FFmpeg_Utilizer.Properties.Resources.Icon_notification_outline;
+            this.ToNotificationButton.Location = new System.Drawing.Point(971, 0);
+            this.ToNotificationButton.Name = "ToNotificationButton";
+            this.ToNotificationButton.Size = new System.Drawing.Size(29, 27);
+            this.ToNotificationButton.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ToNotificationButton.TabIndex = 90;
+            this.ToNotificationButton.TabStop = false;
+            this.ToNotificationButton.AccessibleName = "Notifications";
+            this.ToNotificationButton.Click += new System.EventHandler(this.ToNotificationButton_Click);
+            // 
+            // ToTrayButton
+            // 
+            this.ToTrayButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.ToTrayButton.Image = global::FFmpeg_Utilizer.Properties.Resources.TrayIcon;
+            this.ToTrayButton.Location = new System.Drawing.Point(1001, 0);
+            this.ToTrayButton.Name = "ToTrayButton";
+            this.ToTrayButton.Size = new System.Drawing.Size(29, 27);
+            this.ToTrayButton.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.ToTrayButton.TabIndex = 8;
+            this.ToTrayButton.TabStop = false;
+            this.ToTrayButton.Click += new System.EventHandler(this.ToTrayButton_Click);
+            // 
+            // TopLogo
+            // 
+            this.TopLogo.Dock = System.Windows.Forms.DockStyle.Left;
+            this.TopLogo.Image = global::FFmpeg_Utilizer.Properties.Resources.ffmpegUtilizerLogo;
+            this.TopLogo.Location = new System.Drawing.Point(0, 0);
+            this.TopLogo.Name = "TopLogo";
+            this.TopLogo.Size = new System.Drawing.Size(200, 27);
+            this.TopLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.TopLogo.TabIndex = 0;
+            this.TopLogo.TabStop = false;
+            this.TopLogo.MouseDown += new System.Windows.Forms.MouseEventHandler(this.TopLogo_MouseDown);
             // 
             // Main
             // 
@@ -5613,11 +5086,17 @@
             this.Load += new System.EventHandler(this.Main_Load);
             this.FullPanel.ResumeLayout(false);
             this.ContainerPanel.ResumeLayout(false);
+            this.NormalizeAudioMainPanel.ResumeLayout(false);
+            this.NormalizeAudioMainPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NormalizeAudio_Target)).EndInit();
+            this.panel102.ResumeLayout(false);
+            this.panel103.ResumeLayout(false);
+            this.panel103.PerformLayout();
+            this.panel104.ResumeLayout(false);
             this.UpdateMainPanel.ResumeLayout(false);
             this.panel94.ResumeLayout(false);
             this.panel96.ResumeLayout(false);
             this.panel97.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
             this.panel40.ResumeLayout(false);
             this.panel42.ResumeLayout(false);
             this.panel73.ResumeLayout(false);
@@ -5653,7 +5132,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.Settings_URIServerPort)).EndInit();
             this.panel83.ResumeLayout(false);
             this.panel84.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).EndInit();
             this.panel44.ResumeLayout(false);
             this.panel44.PerformLayout();
             this.panel78.ResumeLayout(false);
@@ -5671,20 +5149,6 @@
             this.panel58.PerformLayout();
             this.panel59.ResumeLayout(false);
             this.panel57.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.NormalizeAudio_Target)).EndInit();
-            this.NormalizeAudioMainPanel.ResumeLayout(false);
-            this.NormalizeAudioMainPanel.PerformLayout();
-            this.panel102.ResumeLayout(false);
-            this.panel103.ResumeLayout(false);
-            this.panel103.PerformLayout();
-            this.panel104.ResumeLayout(false);
-            this.StreamRecorderMainPanel.ResumeLayout(false);
-            this.StreamRecorderMainPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).EndInit();
-            this.panel99.ResumeLayout(false);
-            this.panel109.ResumeLayout(false);
-            this.panel109.PerformLayout();
-            this.panel110.ResumeLayout(false);
             this.M3U8MainPanel.ResumeLayout(false);
             this.M3U8MainPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.M3U8_NumDownloadsAsync)).EndInit();
@@ -5717,42 +5181,42 @@
             this.MenuPanel.ResumeLayout(false);
             this.Menu_UpdatesTab.ResumeLayout(false);
             this.panel38.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             this.panel33.ResumeLayout(false);
             this.Menu_SettingsTab.ResumeLayout(false);
             this.panel19.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.Menu_ArgumentsTab.ResumeLayout(false);
             this.panel15.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-            this.Menu_StreamRecorderTab.ResumeLayout(false);
-            this.panel107.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.Menu_StreamRecorderIcon)).EndInit();
             this.Menu_M3U8Tab.ResumeLayout(false);
             this.panel11.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.Menu_MergeTab.ResumeLayout(false);
             this.panel29.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
             this.Menu_CutTab.ResumeLayout(false);
             this.panel25.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             this.Menu_CutMergeTab.ResumeLayout(false);
             this.panel7.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.Menu_NormalizeAudioTab.ResumeLayout(false);
             this.panel100.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).EndInit();
             this.Menu_EncoderTab.ResumeLayout(false);
             this.panel5.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel3.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.InfoIcon)).EndInit();
             this.FooterPanel.ResumeLayout(false);
             this.BottomRightPanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
             this.panel22.ResumeLayout(false);
             this.TopPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.InfoIcon)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ToNotificationButton)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ToTrayButton)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.TopLogo)).EndInit();
             this.ResumeLayout(false);
@@ -6145,42 +5609,7 @@
         private System.Windows.Forms.Label label49;
         private System.Windows.Forms.Label label55;
         internal System.Windows.Forms.CheckBox NormalizeAudio_HideConsoleCheckbox;
-        private System.Windows.Forms.Panel Menu_StreamRecorderTab;
-        private System.Windows.Forms.Label Menu_StreamRecorderLabel;
-        private System.Windows.Forms.Panel panel107;
-        private System.Windows.Forms.PictureBox Menu_StreamRecorderIcon;
-        private System.Windows.Forms.Panel panel108;
-        private System.Windows.Forms.Panel Menu_StreamRecorderIndicator;
-        private System.Windows.Forms.Panel StreamRecorderMainPanel;
-        private System.Windows.Forms.Panel panel99;
-        private System.Windows.Forms.Label label57;
-        private System.Windows.Forms.Label label58;
-        private System.Windows.Forms.Panel panel109;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.Button button7;
-        public System.Windows.Forms.ProgressBar progressBar1;
-        private System.Windows.Forms.TextBox textBox1;
-        public System.Windows.Forms.Button button8;
-        private System.Windows.Forms.Panel panel110;
-        private System.Windows.Forms.Label label59;
-        private System.Windows.Forms.Panel panel111;
-        private System.Windows.Forms.Panel panel112;
-        private System.Windows.Forms.CheckBox checkBox2;
-        internal System.Windows.Forms.ListView listView1;
-        private System.Windows.Forms.ColumnHeader columnHeader5;
-        private System.Windows.Forms.ColumnHeader columnHeader6;
-        private System.Windows.Forms.ColumnHeader columnHeader13;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button10;
-        private System.Windows.Forms.NumericUpDown numericUpDown2;
-        private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.Panel panel113;
-        private System.Windows.Forms.CheckBox checkBox5;
-        private System.Windows.Forms.Button button11;
-        private System.Windows.Forms.Button button12;
-        private System.Windows.Forms.Button button13;
-        private System.Windows.Forms.Button button14;
+        private System.Windows.Forms.PictureBox ToNotificationButton;
     }
 }
 

@@ -1,4 +1,4 @@
-﻿using FFmpeg_Utilizer.Data;
+using FFmpeg_Utilizer.Data;
 using FFmpeg_Utilizer.Modules;
 using System;
 using System.Collections.Generic;
@@ -27,7 +27,7 @@ namespace FFmpeg_Utilizer
         public static BuildTypes buildType = BuildTypes.Alpha;
         public static int majorVersion = 0;
         public static int minorVersion = 2;
-        public static int buildVersion = 2;
+        public static int buildVersion = 3;
 
         public enum BuildTypes
         {
@@ -214,31 +214,7 @@ namespace FFmpeg_Utilizer
             catch { return false; }
         }
 
-        public static string GetUTCTime()
-        {
-            System.Int32 unixTimestamp = (System.Int32)(System.DateTime.UtcNow.Subtract(new System.DateTime(1970, 1, 1))).TotalSeconds;
-            return unixTimestamp.ToString();
-        }
-
         #endregion Network
-
-        #region External FFmpeg Builds
-
-        /*
-         * To query the latest available versions, visit the URLs below and parse the single-line plain-text files received:
-        https://www.gyan.dev/ffmpeg/builds/git-version
-        https://www.gyan.dev/ffmpeg/builds/release-version
-        https://www.gyan.dev/ffmpeg/builds/tools-version
-        https://www.gyan.dev/ffmpeg/builds/last-build-update
-        https://www.gyan.dev/ffmpeg/builds/next-build-update
-        https://www.gyan.dev/ffmpeg/builds/changelog-counter
-
-        https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip // Essential release
-         */
-        public static string FFmpeg64BitURLDownload = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip";
-        public static string FFmpeg64BitURLVersion = "https://www.gyan.dev/ffmpeg/builds/release-version";
-
-        #endregion External FFmpeg Builds
 
         #region Word Notation
 
@@ -309,8 +285,7 @@ namespace FFmpeg_Utilizer
             Argument = 5,
             Settings = 6,
             Updater = 7,
-            NormalizeAudio = 8,
-            RecordStream = 9
+            NormalizeAudio = 8
         }
 
         public enum TabColor

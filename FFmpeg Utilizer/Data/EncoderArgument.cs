@@ -38,21 +38,7 @@ namespace FFmpeg_Utilizer.Data
 
         public string ExecuteArgs()
         {
-            string args = "";
-
-            switch (overwrite)
-            {
-                case Libs.Overwrite.Yes:
-                    args += "-y";
-                    break;
-
-                case Libs.Overwrite.No:
-                    args += "-n";
-                    break;
-
-                default:
-                    break;
-            }
+            string args = OverwriteArgument();
 
             if (inputFile != null)
                 args += " -i \"" + inputFile.FullName + "\"";
@@ -112,7 +98,17 @@ namespace FFmpeg_Utilizer.Data
             }
 
             string inputPath = inputFile?.FullName ?? @"C:\inputfile.avi";
-            return $"-y -i \"{inputPath}\" -vn -acodec {audioEncoder} \"{outputFolder}\\{outputName}.{outputExtension}\" -report";
+            return $"{OverwriteArgument()} -i \"{inputPath}\" -vn -acodec {audioEncoder} \"{outputFolder}\\{outputName}.{outputExtension}\" -report";
+        }
+
+        private string OverwriteArgument()
+        {
+            switch (overwrite)
+            {
+                case Libs.Overwrite.Yes: return "-y";
+                case Libs.Overwrite.No: return "-n";
+                default: return "";
+            }
         }
     }
 }

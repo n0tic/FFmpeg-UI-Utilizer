@@ -1,222 +1,111 @@
 ﻿using FFmpeg_Utilizer.Data;
 using FFMPEG_Utilizer.Data;
 using System;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Media;
 using System.Threading;
 using System.Windows.Forms;
 
-/*
- * This is a stupid class that I wrote under duress. I apologize to all affected.
- * Those with heart conditions are advised to not continue
- *
- * ---> Because this is the reincarnation of a system I had to re-invent after an accidental deletion of this entire folder structure using SHIFT+DEL on windows.
- * I had no version control or backup. No File History or File Recovery could do it for me. Sadface - FML.
- */
-
 namespace FFmpeg_Utilizer.Modules
 {
     public class EncodingProcessor
     {
-        public Main main;
+        private readonly Main main;
+        private CancellationTokenSource cancellation;
+        internal bool encodingInProcess => cancellation != null;
 
-        internal bool encodingInProcess = false;
+        public EncodingProcessor(Main main) => this.main = main;
 
-        private EncodeProcesserData processQueue;
-
-        internal Thread encodingThread;
-        internal Thread queueThread;
-
-        private Process encodingProcess;
-
-        public EncodingProcessor(Main _main) => main = _main;
-
-        internal void ProcessFileQueue(EncodeProcesserData data)
+        internal async void ProcessFileQueue(EncodeProcesserData data)
         {
             if (encodingInProcess)
             {
+                cancellation.Cancel();
+                return;
+            }
+
+            string executable = main.settings.ffmpegPath;
+            if (!File.Exists(executable))
+            {
+                main.notice.SetNotice("You need to specify a location of \"ffmpeg.exe\" to use this function.", NoticeModule.TypeNotice.Error);
+                return;
+            }
+
+            var button = main.Encoder_StartEncodingProcessButton;
+            main.Encoder_ProgressBar.Value = 0;
+            main.Encoder_ProgressBar.Maximum = data.queue.Count;
+            button.Text = "Stop Encoding";
+            button.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 128);
+            main.Encoder_FilesList.ShowItemToolTips = true;
+            using (var source = new CancellationTokenSource())
+            {
+                cancellation = source;
+                int failed = 0;
+                int skipped = 0;
                 try
                 {
-                    if (processQueue.queue.Count > 0)
+                    foreach (var job in data.queue)
                     {
-                        ListView.ListViewItemCollection items = main.Encoder_FilesList.Items;
-                        foreach (ListViewItem item in items)
+                        source.Token.ThrowIfCancellationRequested();
+                        var row = main.Encoder_FilesList.FindItemWithText(job.inputFile.FullName, false, 0, false);
+                        try
                         {
-                            switch (item.SubItems[1].Text)
+                            string arguments = job.BuildProcessArguments();
+                            if (row != null) row.Tag = arguments;
+                            string output = Path.Combine(job.outputFolder, job.outputName + "." + job.outputExtension);
+                            if (job.overwrite == Libs.Overwrite.No && File.Exists(output))
                             {
-                                case "Working...":
-                                    item.SubItems[1].Text = "✗ Aborted";
-                                    break;
-
-                                case "✗ Aborted":
-                                    item.SubItems[1].Text = "• Waiting";
-                                    break;
-
-                                case "✗ Failed":
-                                    item.SubItems[1].Text = "• Waiting";
-                                    break;
+                                skipped++;
+                                SetRow(row, "Skipped", Color.FromArgb(255, 239, 191), "Output already exists and overwrite is disabled.");
+                            }
+                            else
+                            {
+                                SetRow(row, "Working...", main.Encoder_FilesList.BackColor, "");
+                                await FFmpegJob.RunAsync(executable, arguments, output, data.hideConsole, source.Token);
+                                SetRow(row, "✓ Finished", Color.FromArgb(192, 255, 192), "");
                             }
                         }
-                    }
-
-                    encodingProcess.Kill();
-                }
-                catch (Win32Exception) { }
-                catch (NotSupportedException) { }
-                catch (InvalidOperationException) { }
-
-                KillThreads();
-
-                main.Encoder_ProgressBar.Value = 0;
-                main.Encoder_StartEncodingProcessButton.Text = "Start Encoding";
-                main.Encoder_StartEncodingProcessButton.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229); // 99, 172, 229 blue | 255, 128, 128 red
-            }
-            else
-            {
-                if (!File.Exists(main.settings.ffmpegPath))
-                {
-                    main.notice.SetNotice("You need to specify a location of \"ffmpeg.exe\" to use this function.", NoticeModule.TypeNotice.Error);
-                    return;
-                }
-
-                processQueue = data;
-                foreach (EncoderArgument job in data.queue)
-                {
-                    var item = main.Encoder_FilesList.FindItemWithText(job.inputFile.FullName, false, 0, false);
-                    if (item != null)
-                        item.Tag = job.BuildProcessArguments();
-                }
-
-                main.Encoder_ProgressBar.Value = 0;
-                main.Encoder_ProgressBar.Maximum = data.queue.Count;
-
-                queueThread = new Thread(() => StartQueueProcess());
-                queueThread.Start();
-
-                encodingInProcess = true;
-                main.Encoder_StartEncodingProcessButton.Text = "Stop Encoding";
-                main.Encoder_StartEncodingProcessButton.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 128);
-            }
-        }
-
-        private void StartQueueProcess()
-        {
-            bool queueProcess = true;
-            while (queueProcess)
-            {
-                main.Invoke(new Action(() =>
-                {
-                    var item = main.Encoder_FilesList.FindItemWithText(processQueue.queue.Peek().inputFile.FullName);
-                    item.SubItems[1].Text = "Working...";
-                }));
-
-                encodingThread = new Thread(() => StartEncodingProcess());
-                encodingThread.Start();
-
-                //Give time for application to start. Is it needed?
-                Thread.Sleep(100);
-
-                while (encodingProcess != null) Thread.Sleep(25);
-
-                FileInfo file = new FileInfo(processQueue.outputFolder + @"\" + processQueue.queue.Peek().outputName + "." + processQueue.queue.Peek().outputExtension);
-
-                if (File.Exists(file.FullName))
-                {
-                    if (file.Length > 0)
-                    {
-                        main.Invoke(new Action(() =>
+                        catch (OperationCanceledException)
                         {
-                            var item = main.Encoder_FilesList.FindItemWithText(processQueue.queue.Peek().inputFile.FullName);
-                            item.SubItems[1].Text = "✓ Finished";
-                            item.SubItems[1].BackColor = Color.FromArgb(192, 255, 192);
-                        }));
-                    }
-                    else
-                    {
-                        main.Invoke(new Action(() =>
+                            SetRow(row, "Cancelled", main.Encoder_FilesList.BackColor, "Encoding cancelled.");
+                            throw;
+                        }
+                        catch (Exception ex)
                         {
-                            var item = main.Encoder_FilesList.FindItemWithText(processQueue.queue.Peek().inputFile.FullName);
-                            item.SubItems[1].Text = "✗ Failed";
-                            item.SubItems[1].BackColor = Color.FromArgb(255, 192, 192);
-                        }));
+                            failed++;
+                            SetRow(row, "✗ Failed", Color.FromArgb(255, 192, 192), ex.Message);
+                            main.notice.Log("Encoder", ex.Message, NoticeModule.TypeNotice.Error);
+                        }
+
+                        main.Encoder_ProgressBar.Value++;
                     }
+
+                    int finished = data.queue.Count - failed - skipped;
+                    if (failed == 0 && finished > 0) SystemSounds.Exclamation.Play();
+                    main.notice.SetNotice($"Encoding complete: {finished} finished, {skipped} skipped, {failed} failed.",
+                        failed > 0 ? NoticeModule.TypeNotice.Warning : NoticeModule.TypeNotice.Info);
                 }
-                else
+                catch (OperationCanceledException)
                 {
-                    main.Invoke(new Action(() =>
-                    {
-                        var item = main.Encoder_FilesList.FindItemWithText(processQueue.queue.Peek().inputFile.FullName);
-                        item.SubItems[1].Text = "✗ Failed";
-                        item.SubItems[1].BackColor = Color.FromArgb(255, 192, 192);
-                    }));
+                    main.notice.SetNotice("Encoding cancelled.", NoticeModule.TypeNotice.Info);
                 }
-
-                main.Invoke(new Action(() =>
+                finally
                 {
-                    main.Encoder_ProgressBar.Value++;
-                }));
-
-                processQueue.queue.Dequeue();
-
-                if (processQueue.queue.Count < 1) queueProcess = false;
+                    cancellation = null;
+                    button.Text = "Start Encoding";
+                    button.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229);
+                }
             }
-
-            main.Invoke(new Action(() =>
-            {
-                //Don't reset if successful.
-                SystemSounds.Exclamation.Play();
-                main.Encoder_StartEncodingProcessButton.Text = "Start Encoding";
-                main.Encoder_StartEncodingProcessButton.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229);
-            }));
-
-            encodingInProcess = false;
         }
 
-        private void StartEncodingProcess()
+        private static void SetRow(ListViewItem row, string status, Color color, string details)
         {
-            string args = processQueue.queue.Peek().BuildProcessArguments();
-
-            Console.WriteLine($"args: {args}");
-
-            encodingProcess = new Process
-            {
-                StartInfo =
-                {
-                    FileName = main.settings.ffmpegPath,
-                    Arguments = args,
-                    UseShellExecute = false
-                }
-            };
-
-            if (processQueue.hideConsole) encodingProcess.StartInfo.CreateNoWindow = true;
-
-            try
-            {
-                encodingProcess.Start();
-                encodingProcess.WaitForExit();
-            }
-            catch (ObjectDisposedException x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
-            catch (InvalidOperationException x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
-            catch (Win32Exception x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
-            catch (PlatformNotSupportedException x) { main.notice.SetNotice(x.Message, NoticeModule.TypeNotice.Error); }
-            finally { encodingProcess = null; }
-        }
-
-        internal void KillThreads()
-        {
-            try
-            {
-                queueThread?.Abort();
-                encodingThread?.Abort();
-            }
-            catch (PlatformNotSupportedException) { }
-            catch (System.Security.SecurityException) { }
-            catch (ThreadStateException) { }
-
-            encodingInProcess = false;
+            if (row == null) return;
+            row.UseItemStyleForSubItems = false;
+            row.SubItems[1].Text = status;
+            row.SubItems[1].BackColor = color;
+            row.ToolTipText = details;
         }
     }
 }

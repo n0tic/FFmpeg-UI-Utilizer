@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "FFmpeg Utilizer Media Detector",
-  "version": "0.1.8",
+  "version": "0.1.11",
   "description": "Detect and download videos/streams from any webpage using webRequest API for FFmpeg Utilizer processing.",
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
   },
   "permissions": [
     "activeTab",
+    "alarms",
     "storage", 
     "webRequest",
     "webNavigation"

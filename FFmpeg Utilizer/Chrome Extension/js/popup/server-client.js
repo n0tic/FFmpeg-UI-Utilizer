@@ -1,6 +1,6 @@
 (function (root) {
   class ServerClient {
-    constructor({ minPort = 275, maxPort = 300, timeout = 1500 } = {}) { this.minPort = minPort; this.maxPort = maxPort; this.timeout = timeout; this.controllers = new Set(); this.qualityPorts = new Set(); this.contextPorts = new Set(); this.credentialPorts = new Set(); }
+    constructor({ minPort = 275, maxPort = 300, timeout = 1500 } = {}) { this.minPort = minPort; this.maxPort = maxPort; this.timeout = timeout; this.controllers = new Set(); this.qualityPorts = new Set(); this.contextPorts = new Set(); this.credentialPorts = new Set(); this.requestIdPorts = new Set(); }
     cancel() { for (const controller of this.controllers) controller.abort(); this.controllers.clear(); }
     validPort(value) { const port = Number(value); return Number.isInteger(port) && port >= this.minPort && port <= this.maxPort ? port : null; }
     async request(port, path, { timeout = this.timeout, verifyHealth = false, method = 'GET', headers } = {}) {
@@ -19,6 +19,7 @@
           if (health.hlsQuality === true) this.qualityPorts.add(Number(port));
           if (health.requestContext === true) this.contextPorts.add(Number(port));
           if (health.mediaCredentials === true) this.credentialPorts.add(Number(port));
+          if (health.sendRequestIds === true) this.requestIdPorts.add(Number(port));
         }
         return { ok: true, status: response.status, reason: 'ok' };
       } catch (error) { return { ok: false, reason: error.name === 'AbortError' ? 'timeout' : 'network-error' }; }
@@ -28,6 +29,7 @@
       this.qualityPorts.delete(Number(port));
       this.contextPorts.delete(Number(port));
       this.credentialPorts.delete(Number(port));
+      this.requestIdPorts.delete(Number(port));
       return this.request(port, '/health', { timeout: 800, verifyHealth: true });
     }
     contextHeaders(port, media) {
@@ -49,10 +51,11 @@
       if (!this.qualityPorts.has(Number(port))) throw new Error('Update the FFmpeg Utilizer desktop app or choose Auto.');
       return `&program=${media.program}`;
     }
-    submit(port, media) {
+    supportsSendRetry(port) { return this.requestIdPorts.has(Number(port)); }
+    submit(port, media, requestId = crypto.randomUUID()) {
       // Older listeners also infer the media type from the submitted name.
       const name = media.name + MediaState.sourceSuffix(media.format);
-      return this.request(port, `/?addName=${encodeURIComponent(name)}&addURL=${encodeURIComponent(media.url)}${this.qualityParameter(port, media)}`, {
+      return this.request(port, `/?addName=${encodeURIComponent(name)}&addURL=${encodeURIComponent(media.url)}&requestId=${encodeURIComponent(requestId)}${this.qualityParameter(port, media)}`, {
         headers: this.contextHeaders(port, media), timeout: 4000
       });
     }

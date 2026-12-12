@@ -7,7 +7,8 @@ class MediaPopup {
     this.cachedServerPort = null;
     this.mediaLimit = MediaState.MAX_MEDIA_PER_TAB;
     this.bulkSendRate = 5;
-    this.bulkSending = false;
+    this.bulkStarting = false;
+    this.bulkState = null;
     this.storageListener = null;
     this.serverClient = new ServerClient();
     this.renderer = null;
@@ -34,6 +35,8 @@ class MediaPopup {
       const saved = await chrome.storage.session.get(this.qualityStorageKey());
       this.qualities = new Map(saved[this.qualityStorageKey()] || []);
       this.listenForCommits();
+      const { bulkSendState } = await chrome.storage.session.get('bulkSendState');
+      this.bulkState = bulkSendState;
       await this.refresh();
     } catch (error) {
       this.showMediaStatus(error.message || 'Could not connect to the extension background service.', 'error', true);
@@ -107,6 +110,11 @@ class MediaPopup {
 
   listenForCommits() {
     this.storageListener = (changes, area) => {
+      if (area === 'session' && changes.bulkSendState) {
+        this.bulkState = changes.bulkSendState.newValue;
+        this.renderBulkStatus();
+        return;
+      }
       if (area !== 'local') return;
       const change = changes[MediaState.storageKey(this.tabId)];
       if (change?.newValue) this.applyState(change.newValue);
@@ -146,12 +154,8 @@ class MediaPopup {
 
   render() {
     const settingsOpen = this.filter === 'settings';
-    const sendAllButton = document.getElementById('sendAllBtn');
-    const visibleMedia = settingsOpen ? [] : this.filtered();
     document.getElementById('settingsPanel').hidden = !settingsOpen;
-    sendAllButton.style.display = settingsOpen ? 'none' : 'block';
-    sendAllButton.disabled = this.bulkSending || !visibleMedia.length;
-    if (!this.bulkSending) sendAllButton.textContent = `Send all ${visibleMedia.length} visible item${visibleMedia.length === 1 ? '' : 's'} to FFmpeg Utilizer`;
+    this.renderBulkStatus();
     const hasMediaStatus = document.getElementById('mediaStatusMessage').textContent !== '';
     document.getElementById('mediaStatus').style.display = !settingsOpen && hasMediaStatus ? 'flex' : 'none';
     document.getElementById('noVideos').style.display = 'none';
@@ -163,6 +167,25 @@ class MediaPopup {
     const list = document.getElementById('videoList');
     list.style.display = 'block';
     this.renderer.render(media, this.qualities);
+  }
+
+  renderBulkStatus() {
+    const settingsOpen = this.filter === 'settings';
+    const button = document.getElementById('sendAllBtn');
+    const status = document.getElementById('bulkSendStatus');
+    const count = this.filtered().length;
+    const batch = this.bulkState;
+    const running = batch?.status === 'running';
+    button.style.display = settingsOpen ? 'none' : 'block';
+    button.disabled = this.bulkStarting || running || !count;
+    button.textContent = this.bulkStarting ? 'Starting…' : running
+      ? `Sending ${batch.processed} of ${batch.total}…`
+      : `Send all ${count} visible item${count === 1 ? '' : 's'} to FFmpeg Utilizer`;
+    status.hidden = settingsOpen || batch?.status !== 'complete';
+    if (!status.hidden) {
+      const countText = `Sent ${batch.sent} of ${batch.total} items.`;
+      status.textContent = batch.error ? `${countText} ${batch.error}` : countText;
+    }
   }
 
   renderEmpty(message) {
@@ -263,36 +286,23 @@ class MediaPopup {
   validBulkSendRate(value, fallback) { const rate = Number(value); return Number.isInteger(rate) && rate >= 1 && rate <= 10 ? rate : fallback; }
 
   async sendAllVisible() {
-    if (this.bulkSending) return;
+    if (this.bulkStarting || this.bulkState?.status === 'running') return;
     const media = this.filtered().map(item => this.withQuality(item));
     if (!media.length) return;
-    const button = document.getElementById('sendAllBtn');
-    this.bulkSending = true;
-    button.disabled = true;
-    let sent = 0;
+    this.bulkStarting = true;
+    this.renderBulkStatus();
     try {
-      let port = this.cachedServerPort;
-      if (!port || !await this.probe(port)) port = await this.findServer();
-      if (!port) throw new Error('No FFmpeg Utilizer server was found on ports 275–300.');
-      this.serverPort = port;
-      this.cachedServerPort = port;
-      document.getElementById('portInput').value = port;
-      await this.saveSettings();
-      const delay = Math.ceil(1000 / this.bulkSendRate);
-      for (let index = 0; index < media.length; index += 1) {
-        button.textContent = `Sending ${index + 1} of ${media.length}…`;
-        if (await this.submit(port, media[index])) sent += 1;
-        if (index < media.length - 1) await new Promise(resolve => setTimeout(resolve, delay));
-      }
-      if (sent !== media.length) this.toast(`Sent ${sent} of ${media.length} items.`, 'error');
-      else this.toast(`Sent ${sent} item${sent === 1 ? '' : 's'} to the local application.`);
+      const result = await chrome.runtime.sendMessage({
+        action: 'startBulkSend', tabId: this.tabId, media, rate: this.bulkSendRate,
+        port: this.cachedServerPort || this.serverPort,
+        useCredentials: Boolean(this.siteCredentialsKey && document.getElementById('siteCredentials').checked)
+      });
+      if (!result?.success) throw new Error(result?.error || 'Could not start Send All.');
     } catch (error) {
-      this.cachedServerPort = null;
-      await this.saveSettings();
-      this.toast(error.message || `Bulk sending stopped after ${sent} items.`, 'error');
+      this.toast(error.message, 'error');
     } finally {
-      this.bulkSending = false;
-      this.render();
+      this.bulkStarting = false;
+      this.renderBulkStatus();
     }
   }
 
@@ -300,11 +310,18 @@ class MediaPopup {
     this.loadingButton(button, true);
     try {
       let port = this.cachedServerPort;
-      if (port && await this.probe(port) && await this.submit(port, media)) return this.toast('Sent to the local application.');
-      this.cachedServerPort = null;
-      port = await this.findServer();
+      if (!port || !await this.probe(port)) {
+        this.cachedServerPort = null;
+        port = await this.findServer();
+      }
       if (!port) throw new Error('No FFmpeg Utilizer server was found on ports 275–300.');
-      if (!await this.submit(port, media)) throw new Error('Response not confirmed.');
+      const requestId = crypto.randomUUID();
+      let result = await this.submit(port, media, requestId);
+      if (!result.ok && ['timeout', 'network-error'].includes(result.reason) && this.serverClient.supportsSendRetry(port)) {
+        result = await this.submit(port, media, requestId);
+      }
+      if (!result.ok) throw new Error(result.status ? `Desktop app returned HTTP ${result.status}.`
+        : 'Response not confirmed. Check the desktop queue before sending again.');
       this.serverPort = port; this.cachedServerPort = port; await this.saveSettings();
       this.toast('Sent to the local application.');
     } catch (error) { this.toast(error.message || 'Sending failed.', 'error'); }
@@ -340,8 +357,8 @@ class MediaPopup {
     } finally { this.loadingButton(button, false); }
   }
 
-  async submit(port, media) {
-    return (await this.serverClient.submit(port, await this.withCredentials(media))).ok;
+  async submit(port, media, requestId) {
+    return this.serverClient.submit(port, await this.withCredentials(media), requestId);
   }
 
   async withCredentials(media) {

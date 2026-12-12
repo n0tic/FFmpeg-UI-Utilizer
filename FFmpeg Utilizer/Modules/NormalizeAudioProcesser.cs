@@ -69,6 +69,8 @@ namespace FFmpeg_Utilizer.Modules
 
         private void ProcessQueue(NormalizeAudioData data, string ffmpegPath, CancellationTokenSource source)
         {
+            int finished = 0;
+            int failed = 0;
             try
             {
                 foreach (FileInfo input in data.queue)
@@ -80,6 +82,7 @@ namespace FFmpeg_Utilizer.Modules
                     try
                     {
                         string[] outputs = NormalizeFile(input, data, ffmpegPath, source.Token);
+                        finished++;
                         UpdateUi(() => SetItemStatus(input.FullName, "Finished", Color.Honeydew, string.Join("\n", outputs)));
                     }
                     catch (OperationCanceledException)
@@ -89,6 +92,7 @@ namespace FFmpeg_Utilizer.Modules
                     }
                     catch (Exception ex)
                     {
+                        failed++;
                         UpdateUi(() => SetItemStatus(input.FullName, "Failed", Color.MistyRose, ex.Message));
                     }
 
@@ -104,8 +108,13 @@ namespace FFmpeg_Utilizer.Modules
                     source.Dispose();
                     main.NormalizeAudio_StartNormalizingAudioButton.Text = "Start Process";
                     main.NormalizeAudio_StartNormalizingAudioButton.FlatAppearance.BorderColor = Color.FromArgb(99, 172, 229);
-                    if (!stopped)
+                    if (!stopped && failed == 0 && finished > 0)
                         SystemSounds.Exclamation.Play();
+                    string outcome = stopped ? "cancelled" : "complete";
+                    var level = stopped ? NoticeModule.TypeNotice.Info
+                        : failed == 0 ? NoticeModule.TypeNotice.Success
+                        : finished == 0 ? NoticeModule.TypeNotice.Error : NoticeModule.TypeNotice.Warning;
+                    main.notice.SetNotice($"Normalize Audio {outcome}: {finished} finished, {failed} failed.", level);
                 });
             }
         }

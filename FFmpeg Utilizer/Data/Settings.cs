@@ -1,6 +1,7 @@
 ﻿using FFmpeg_Utilizer.Modules;
 using Microsoft.Win32;
 using System;
+using System.Globalization;
 using System.Security;
 
 namespace FFmpeg_Utilizer.Data
@@ -70,8 +71,7 @@ namespace FFmpeg_Utilizer.Data
 
                 if (key != null)
                 {
-                    object lastUpdateObject = key.GetValue("ffmpeg_lastUpdate");
-                    if (lastUpdateObject != null && lastUpdateObject.ToString() != "") lastUpdate = DateTime.Parse(lastUpdateObject.ToString());
+                    lastUpdate = ParseLastUpdate(key.GetValue("ffmpeg_lastUpdate")?.ToString());
 
                     object ffVersionObject = key.GetValue("ffVersion");
                     if (ffVersionObject != null) ffVersion = ffVersionObject.ToString();
@@ -107,16 +107,24 @@ namespace FFmpeg_Utilizer.Data
             catch (Exception) { }
         }
 
-        public void SaveSettings()
+        private static DateTime? ParseLastUpdate(string value)
+        {
+            if (DateTime.TryParseExact(value, "o", CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var date) ||
+                DateTime.TryParse(value, CultureInfo.CurrentCulture, DateTimeStyles.None, out date))
+                return date;
+            return null;
+        }
+
+        public void SaveSettings() => TrySaveSettings();
+
+        internal bool TrySaveSettings()
         {
             try
             {
-                RegistryKey key = Registry.CurrentUser.CreateSubKey(registryLocation);
-
-                if (key != null)
+                using (RegistryKey key = Registry.CurrentUser.CreateSubKey(registryLocation))
                 {
-                    key.SetValue("ffmpeg_lastUpdate", lastUpdate.ToString(), RegistryValueKind.String);
-                    key.SetValue("ffVersion", ffVersion, RegistryValueKind.String);
+                    if (key == null) return false;
+                    key.SetValue("ffmpeg_lastUpdate", lastUpdate?.ToString("o", CultureInfo.InvariantCulture) ?? "", RegistryValueKind.String);
 
                     key.SetValue("ffmpeg_location", ffmpegPath, RegistryValueKind.String);
                     key.SetValue("ffplay_location", ffplayPath, RegistryValueKind.String);
@@ -133,10 +141,11 @@ namespace FFmpeg_Utilizer.Data
                     if (URIautoStart) key.SetValue("autoStart", "1", RegistryValueKind.String);
                     else key.SetValue("autoStart", "0", RegistryValueKind.String);
 
-                    key.Close();
+                    key.SetValue("ffVersion", ffVersion, RegistryValueKind.String);
+                    return true;
                 }
             }
-            catch (Exception) { }
+            catch (Exception) { return false; }
         }
 
         public enum UpdateType
